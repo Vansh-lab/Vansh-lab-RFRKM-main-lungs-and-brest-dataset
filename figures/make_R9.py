@@ -91,13 +91,15 @@ def make():
             else:
                 ax.imshow(placeholder(row_labels[ri]))
             ax.axis('off')
-            if ci == 0:
-                ax.set_ylabel(row_labels[ri], fontsize=7, fontfamily='serif',
-                               rotation=0, ha='right', va='center',
-                               labelpad=60)
 
     plt.tight_layout()
-    plt.subplots_adjust(left=0.14, top=0.88)
+    plt.subplots_adjust(left=0.20, top=0.88)
+
+    # Row labels via fig.text so they're never clipped by tight_layout
+    row_y_positions = [0.76, 0.57, 0.37, 0.17]
+    for label, ypos in zip(row_labels, row_y_positions):
+        fig.text(0.01, ypos, label, fontsize=7, fontfamily='serif',
+                 rotation=0, ha='left', va='center')
     out_png = os.path.join(HERE, 'R9_preprocessing.png')
     out_pdf = os.path.join(HERE, 'R9_preprocessing.pdf')
     fig.savefig(out_png, dpi=300, bbox_inches='tight')

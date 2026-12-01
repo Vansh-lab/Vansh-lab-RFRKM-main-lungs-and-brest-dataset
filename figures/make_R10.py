@@ -37,9 +37,9 @@ def make():
     ax.add_patch(p_bb)
     ax.text(5.15, 4.3, 'Frozen Pre-trained Backbone', ha='center', fontsize=8,
             fontfamily='serif', color='#555', fontstyle='italic', zorder=3)
-    for ci, (clabel, cx) in enumerate([('Conv+ReLU', 3.3), ('Conv+ReLU', 4.5),
-                                        ('MaxPool', 5.6), ('...', 6.5), ('GAP', 7.5)]):
-        box(cx, 2.75, 0.85, 1.2, clabel, '#FFF9C4', fs=6.5)
+    for ci, (clabel, cx) in enumerate([('Conv\n+ReLU', 3.3), ('Conv\n+ReLU', 4.5),
+                                        ('Max\nPool', 5.6), ('...', 6.5), ('GAP', 7.5)]):
+        box(cx, 2.75, 0.92, 1.4, clabel, '#FFF9C4', fs=6.0)
         if ci < 4:
             ax.annotate('', xy=(cx + 0.5, 2.75), xytext=(cx - 0.5 + 0.9, 2.75),
                         arrowprops=dict(arrowstyle='->', color='#777', lw=0.8), zorder=4)

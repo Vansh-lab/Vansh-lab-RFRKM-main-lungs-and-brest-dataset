@@ -43,6 +43,20 @@ def make():
     fig.suptitle('Efficiency Analysis — RFRKM-final vs Baselines (ResNet-50 features, BI Dataset)',
                  fontsize=9.5, fontweight='bold', fontfamily='serif')
 
+    # Manual y-offsets to avoid overlapping labels (positive=above, negative=below)
+    _label_offsets = {
+        'RFRKM-final': 0.55,
+        'LogReg':      -0.55,
+        'SVM-RBF':      0.45,
+        'SVM-Linear':  -0.45,
+        'KNN':          0.35,
+        'GaussianNB':  -0.35,
+        'RandomForest': 0.45,
+        'GradBoost':   -0.45,
+        'AdaBoost':     0.35,
+        'DecisionTree': -0.35,
+    }
+
     for ax, (xcol, xlabel) in zip(axes, [
         ('fit_s_median', 'Fit time (s, log scale)'),
         ('params_kept_at_inference', 'Parameters kept (log scale)')
@@ -56,10 +70,10 @@ def make():
                        color='#CC2222' if is_rf else '#5B9BD5',
                        zorder=4 if is_rf else 3,
                        alpha=0.9, edgecolors='white', linewidths=0.5)
-            va = 'bottom' if is_rf else 'top'
-            offset = 0.2 if is_rf else -0.2
+            offset = _label_offsets.get(row['model'], 0.3 if is_rf else -0.3)
+            va = 'bottom' if offset > 0 else 'top'
             ax.annotate(row['model'], (x_val, y_val + offset),
-                        fontsize=6.5, fontfamily='serif', ha='center',
+                        fontsize=6.5, fontfamily='serif', ha='center', va=va,
                         color='#CC2222' if is_rf else '#333')
 
         ax.set_xscale('log')

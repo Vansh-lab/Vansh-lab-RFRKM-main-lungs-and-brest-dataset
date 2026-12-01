@@ -1,19 +1,46 @@
-\documentclass[journal]{IEEEtran}
-\usepackage{amsmath,amssymb}
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[top=1.8cm,bottom=2.0cm,left=1.6cm,right=1.6cm]{geometry}
+\setlength{\columnsep}{4.5mm}
+\usepackage{amsmath}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{xcolor}
+\usepackage{colortbl}
 \usepackage{cite}
 \usepackage{url}
+\usepackage{fancyhdr}
+\usepackage[framemethod=default]{mdframed}
+\usepackage{enumitem}
+\usepackage[labelfont=bf,labelsep=period,font=small]{caption}
+\usepackage{microtype}
+\usepackage{subfigure}
+\newcommand{\circled}[1]{\textcircled{\small#1}}
+\renewcommand{\figurename}{Fig.}
 \newcommand{\pending}[1]{\textcolor{red}{\textit{[PENDING: #1]}}}
-\newcommand{\verify}{\textcolor{red}{[VERIFY]}}
+% (unused marker command removed)
 \hyphenation{RFRKM}
-
+%% Section numbering: 1. / 1.1.
+\renewcommand{\thesection}{\arabic{section}.}
+\renewcommand{\thesubsection}{\arabic{section}.\arabic{subsection}.}
+%% Running header (page 2+); plain style for page 1
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small\itshape RFRKM on deep image features: a controlled evaluation}
+\fancyfoot[C]{\small\thepage}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\AtBeginDocument{\thispagestyle{plain}}
+%% RFRKM table row shading
+\definecolor{rfrkm@bg}{RGB}{215,228,245}
+\newcommand{\rfrkmrow}{\rowcolor{rfrkm@bg}}
+%% Paper title for supplement extraction (not typeset here)
+\title{Random Feature-Driven Restricted Kernel Machines on Deep Image Features: A Controlled Evaluation for Medical Image Classification}
 \begin{document}
 \makeatletter\renewcommand{\thefigure}{S\arabic{figure}}\renewcommand{\thetable}{S\arabic{table}}\makeatother
 \title{Supplementary Material: Random Feature-Driven Restricted Kernel Machines on Deep Image Features: A Controlled Evaluation for Medical Image Classification}
-\author{\IEEEauthorblockN{[Author names and affiliations to be added]}}
+\author{[Author names and affiliations to be added]}
 \maketitle
 \noindent This supplement holds the figures and tables that were moved out of the main paper to respect its page limit. Every number comes from the result files of the project (\texttt{results/*.csv}) through the same scripts as the main paper; nothing here was tuned or selected differently.
 
@@ -48,6 +75,13 @@
 \label{fig:f7}
 \end{figure*}
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../figures/R12_confusion.pdf}
+\caption{Confusion matrices for RFRKM-final on the lung dataset (DenseNet-121 features, three seeds: 42, 70, 165). Counts and class-level sensitivity/specificity are shown per seed. Positive class = cancerous.}
+\label{fig:r12s}
+\end{figure}
+
 \subsection{Radar chart of all metrics}
 Figure~\ref{fig:f9} shows ten metrics for the five best models per backbone. The polygons overlap strongly: all metrics of the leading models are within the fold-to-fold variation.
 
@@ -67,7 +101,7 @@ Figure~\ref{fig:f9} shows ten metrics for the five best models per backbone. The
 \end{figure}
 
 \subsection{Feature space and error analysis}\label{sec:error}
-Figure~\ref{fig:f15} shows t-SNE embeddings of the standardized features. The t-SNE plots are qualitative; we draw no conclusion from them beyond noting that the two classes overlap in all four embeddings, which is consistent with the moderate accuracies reported above (the fine-tuned training features come from a network that has seen those images). Figure~\ref{fig:f18} shows the test images that RFRKM-final misclassifies most often with frozen DenseNet-121 features in the paper-style protocol; 9 of the 36 test images were misclassified by RFRKM-final in at least one of the five seeds and 6 in all five seeds, and we do not attempt a clinical interpretation, which would require a pathologist. Figure~\ref{fig:f3} and Figure~\ref{fig:f4} show example images and the class balance. Sample images and class distributions of BreakHis are in \texttt{figures/FB3\_sample\_images} and \texttt{FB4\_class\_distribution}; lung figure FL1 is in the main paper, FL2 is in the supplement (Figure~\ref{fig:fl2}), and the critical-difference diagram is \texttt{figures/FL3\_lung\_cd\_diagram}.
+Figure~\ref{fig:f15} shows t-SNE embeddings of the standardized features. The t-SNE plots are qualitative; we draw no conclusion from them beyond noting that the two classes overlap in all four embeddings, which is consistent with the moderate accuracies reported above (the fine-tuned training features come from a network that has seen those images). Figure~\ref{fig:r13} shows the t-SNE of DenseNet-121 features with class coloring. Figure~\ref{fig:f18} shows the test images that RFRKM-final misclassifies most often with frozen DenseNet-121 features in the paper-style protocol; 9 of the 36 test images were misclassified by RFRKM-final in at least one of the five seeds and 6 in all five seeds, and we do not attempt a clinical interpretation, which would require a pathologist. Figure~\ref{fig:f3} and Figure~\ref{fig:f4} show example images and the class balance. Sample images of BreakHis and BI datasets are shown in Figures~\ref{fig:r5} and \ref{fig:r6}. Figure~\ref{fig:r14} shows gradient saliency maps. Sample images and class distributions of BreakHis are in \texttt{figures/FB3\_sample\_images} and \texttt{FB4\_class\_distribution}; lung figure FL1 is in the main paper, FL2 is in the supplement (Figure~\ref{fig:fl2}), and the critical-difference diagram is \texttt{figures/FL3\_lung\_cd\_diagram}.
 
 \begin{figure*}[t]
 \centering
@@ -78,9 +112,37 @@ Figure~\ref{fig:f15} shows t-SNE embeddings of the standardized features. The t-
 
 \begin{figure*}[t]
 \centering
+\includegraphics[width=0.8\textwidth]{../figures/R13_tsne.pdf}
+\caption{t-SNE of DenseNet-121 features (BI training set, up to 500 points, perplexity 30, seed 42). Left: coloured by class (benign/malignant). Right: coloured by distance from class centroid (darker = farther from centroid, indicating harder cases). Classes are largely separable in feature space.}
+\label{fig:r13}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
 \includegraphics[width=0.8\textwidth]{../figures/F18_error_analysis.pdf}
 \caption{BI test images most often misclassified by RFRKM-final (frozen DenseNet-121, paper-style, five seeds).}
 \label{fig:f18}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/R5_samples.pdf}
+\caption{Sample images. Top two rows: BreakHis benign (B) and malignant (M) at four magnifications (40$\times$, 100$\times$, 200$\times$, 400$\times$). Bottom row: Bioimaging2015 (BI) benign and malignant. Selected by fixed seed 42, deterministic index; not cherry-picked. BreakHis images shown as colour stand-ins if the dataset path was unavailable at build time.}
+\label{fig:r5}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/R6_predictions.pdf}
+\caption{First 12 BI test images with RFRKM and SVM-RBF predictions (DenseNet-121 features, best hyperparameters from paper-style tuning logs). Tick = correct, cross = wrong. Not cherry-picked: first 12 images in the test file list (seed 42 ordering).}
+\label{fig:r6}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{../figures/R14_saliency.pdf}
+\caption{Input-gradient saliency on the frozen DenseNet-121 backbone (gradient magnitude averaged over colour channels, overlaid on the original image). Rows: (a) lung non-cancerous CT, (b) BI benign histology, (c) lung cancerous CT, (d) BI malignant histology. This is an explanation aid only: it shows which input regions most influence the frozen backbone features used by the RFRKM head. It is \emph{not} evidence of clinical localisation and is \emph{not} a Grad-CAM++ reproduction; it uses vanilla input gradients w.r.t.\ the backbone output.}
+\label{fig:r14}
 \end{figure*}
 
 \begin{figure}[t]
@@ -97,7 +159,7 @@ Figure~\ref{fig:f15} shows t-SNE embeddings of the standardized features. The t-
 \label{fig:f4}
 \end{figure}
 
-\appendices
+\appendix
 \section{Full ten-metric results (robust protocol)}\label{app:allmet}
 Tables~\ref{tab:all_frozen_robust_resnet50}--\ref{tab:all_ft_robust_densenet121} list all ten metrics of the main results for the robust protocol (10 outer folds). The metrics for the paper-style protocol are in the result files (\texttt{results/BI\_summary.csv}, \texttt{results/BI\_ft\_summary.csv}).
 
@@ -112,7 +174,7 @@ Model & Acc & BalAcc & Prec & Rec & Spec & F1 & G-mean & MCC & AUC & PR-AUC \\
 \midrule
 RFRKM & 76.42$\pm$3.64 & 76.43$\pm$3.66 & 77.38$\pm$4.84 & 75.39$\pm$6.01 & 77.46$\pm$6.47 & 76.19$\pm$3.85 & 76.27$\pm$3.67 & 0.531$\pm$0.073 & 0.853$\pm$0.043 & 0.862$\pm$0.048 \\
 RFRKM-scaled & 76.98$\pm$3.58 & 76.99$\pm$3.59 & 78.06$\pm$4.43 & 75.67$\pm$6.84 & 78.31$\pm$5.76 & 76.65$\pm$4.05 & 76.82$\pm$3.60 & 0.543$\pm$0.072 & 0.852$\pm$0.036 & 0.863$\pm$0.043 \\
-RFRKM-final & 76.77$\pm$3.32 & 76.78$\pm$3.33 & 78.26$\pm$4.56 & 74.83$\pm$6.40 & 78.73$\pm$6.03 & 76.30$\pm$3.73 & 76.59$\pm$3.34 & 0.539$\pm$0.067 & 0.854$\pm$0.039 & 0.865$\pm$0.045 \\
+\rfrkmrow RFRKM-final (proposed) & 76.77$\pm$3.32 & 76.78$\pm$3.33 & 78.26$\pm$4.56 & 74.83$\pm$6.40 & 78.73$\pm$6.03 & 76.30$\pm$3.73 & 76.59$\pm$3.34 & 0.539$\pm$0.067 & 0.854$\pm$0.039 & 0.865$\pm$0.045 \\
 SVM-RBF & 77.97$\pm$2.58 & 77.97$\pm$2.59 & 78.64$\pm$4.11 & 77.63$\pm$6.92 & 78.31$\pm$6.41 & 77.86$\pm$3.11 & 77.75$\pm$2.65 & 0.563$\pm$0.051 & 0.862$\pm$0.025 & 0.877$\pm$0.024 \\
 SVM-linear & 76.35$\pm$3.89 & 76.35$\pm$3.90 & 76.64$\pm$4.08 & 76.23$\pm$6.04 & 76.48$\pm$5.10 & 76.33$\pm$4.22 & 76.26$\pm$3.94 & 0.529$\pm$0.078 & 0.845$\pm$0.035 & 0.856$\pm$0.039 \\
 LogReg & 77.62$\pm$2.83 & 77.62$\pm$2.84 & 78.39$\pm$3.95 & 76.93$\pm$6.20 & 78.31$\pm$5.87 & 77.46$\pm$3.23 & 77.45$\pm$2.89 & 0.555$\pm$0.056 & 0.861$\pm$0.028 & 0.869$\pm$0.031 \\
@@ -134,7 +196,7 @@ Model & Acc & BalAcc & Prec & Rec & Spec & F1 & G-mean & MCC & AUC & PR-AUC \\
 \midrule
 RFRKM & 76.07$\pm$1.80 & 76.08$\pm$1.80 & 76.74$\pm$1.84 & 75.12$\pm$3.25 & 77.04$\pm$2.30 & 75.88$\pm$2.07 & 76.04$\pm$1.82 & 0.522$\pm$0.036 & 0.839$\pm$0.019 & 0.844$\pm$0.021 \\
 RFRKM-scaled & 76.77$\pm$2.25 & 76.78$\pm$2.25 & 78.07$\pm$2.86 & 74.84$\pm$3.45 & 78.73$\pm$3.60 & 76.36$\pm$2.40 & 76.72$\pm$2.28 & 0.537$\pm$0.045 & 0.845$\pm$0.024 & 0.850$\pm$0.023 \\
-RFRKM-final & 76.77$\pm$2.25 & 76.78$\pm$2.25 & 77.99$\pm$2.90 & 74.97$\pm$3.09 & 78.59$\pm$3.56 & 76.41$\pm$2.31 & 76.73$\pm$2.26 & 0.537$\pm$0.045 & 0.845$\pm$0.023 & 0.850$\pm$0.023 \\
+\rfrkmrow RFRKM-final (proposed) & 76.77$\pm$2.25 & 76.78$\pm$2.25 & 77.99$\pm$2.90 & 74.97$\pm$3.09 & 78.59$\pm$3.56 & 76.41$\pm$2.31 & 76.73$\pm$2.26 & 0.537$\pm$0.045 & 0.845$\pm$0.023 & 0.850$\pm$0.023 \\
 SVM-RBF & 76.91$\pm$2.85 & 76.92$\pm$2.86 & 78.03$\pm$3.95 & 75.39$\pm$3.38 & 78.45$\pm$4.65 & 76.63$\pm$2.79 & 76.86$\pm$2.82 & 0.540$\pm$0.058 & 0.851$\pm$0.027 & 0.852$\pm$0.027 \\
 SVM-linear & 75.09$\pm$2.34 & 75.10$\pm$2.33 & 76.06$\pm$2.74 & 73.58$\pm$3.30 & 76.62$\pm$3.27 & 74.76$\pm$2.46 & 75.05$\pm$2.34 & 0.503$\pm$0.047 & 0.833$\pm$0.021 & 0.838$\pm$0.022 \\
 LogReg & 76.56$\pm$2.49 & 76.57$\pm$2.49 & 77.45$\pm$2.85 & 75.25$\pm$3.32 & 77.89$\pm$3.32 & 76.30$\pm$2.61 & 76.53$\pm$2.51 & 0.532$\pm$0.050 & 0.844$\pm$0.020 & 0.849$\pm$0.023 \\
@@ -156,7 +218,7 @@ Model & Acc & BalAcc & Prec & Rec & Spec & F1 & G-mean & MCC & AUC & PR-AUC \\
 \midrule
 RFRKM & 80.57$\pm$2.16 & 80.58$\pm$2.15 & 82.10$\pm$2.20 & 78.48$\pm$4.86 & 82.68$\pm$2.97 & 80.16$\pm$2.49 & 80.49$\pm$2.12 & 0.613$\pm$0.044 & 0.881$\pm$0.025 & 0.893$\pm$0.027 \\
 RFRKM-scaled & 82.25$\pm$2.48 & 82.26$\pm$2.48 & 84.13$\pm$3.77 & 79.87$\pm$3.63 & 84.65$\pm$4.22 & 81.87$\pm$2.44 & 82.18$\pm$2.42 & 0.647$\pm$0.051 & 0.901$\pm$0.033 & 0.910$\pm$0.032 \\
-RFRKM-final & 82.25$\pm$2.48 & 82.26$\pm$2.48 & 84.13$\pm$3.77 & 79.87$\pm$3.63 & 84.65$\pm$4.22 & 81.87$\pm$2.44 & 82.18$\pm$2.42 & 0.647$\pm$0.051 & 0.901$\pm$0.033 & 0.910$\pm$0.032 \\
+\rfrkmrow RFRKM-final (proposed) & 82.25$\pm$2.48 & 82.26$\pm$2.48 & 84.13$\pm$3.77 & 79.87$\pm$3.63 & 84.65$\pm$4.22 & 81.87$\pm$2.44 & 82.18$\pm$2.42 & 0.647$\pm$0.051 & 0.901$\pm$0.033 & 0.910$\pm$0.032 \\
 SVM-RBF & 81.97$\pm$2.26 & 81.98$\pm$2.25 & 83.70$\pm$2.55 & 79.74$\pm$5.68 & 84.23$\pm$3.37 & 81.54$\pm$2.72 & 81.86$\pm$2.25 & 0.642$\pm$0.045 & 0.897$\pm$0.035 & 0.908$\pm$0.031 \\
 SVM-linear & 80.28$\pm$1.78 & 80.30$\pm$1.78 & 82.18$\pm$3.61 & 77.92$\pm$4.92 & 82.68$\pm$5.06 & 79.83$\pm$1.98 & 80.14$\pm$1.77 & 0.609$\pm$0.036 & 0.878$\pm$0.025 & 0.890$\pm$0.026 \\
 LogReg & 80.21$\pm$2.72 & 80.22$\pm$2.72 & 81.28$\pm$3.54 & 78.89$\pm$4.67 & 81.55$\pm$4.27 & 79.97$\pm$2.90 & 80.14$\pm$2.69 & 0.606$\pm$0.055 & 0.882$\pm$0.032 & 0.894$\pm$0.031 \\
@@ -178,7 +240,7 @@ Model & Acc & BalAcc & Prec & Rec & Spec & F1 & G-mean & MCC & AUC & PR-AUC \\
 \midrule
 RFRKM & 76.64$\pm$4.31 & 76.64$\pm$4.30 & 77.41$\pm$5.70 & 76.10$\pm$7.19 & 77.18$\pm$7.45 & 76.50$\pm$4.73 & 76.43$\pm$4.39 & 0.536$\pm$0.086 & 0.851$\pm$0.032 & 0.864$\pm$0.030 \\
 RFRKM-scaled & 76.29$\pm$4.68 & 76.29$\pm$4.65 & 77.19$\pm$4.98 & 75.12$\pm$9.06 & 77.46$\pm$6.23 & 75.87$\pm$5.95 & 76.04$\pm$4.93 & 0.529$\pm$0.091 & 0.849$\pm$0.038 & 0.862$\pm$0.032 \\
-RFRKM-final & 76.29$\pm$4.88 & 76.29$\pm$4.85 & 77.22$\pm$5.41 & 75.13$\pm$9.01 & 77.46$\pm$6.61 & 75.89$\pm$6.07 & 76.04$\pm$5.12 & 0.529$\pm$0.096 & 0.849$\pm$0.039 & 0.862$\pm$0.033 \\
+\rfrkmrow RFRKM-final (proposed) & 76.29$\pm$4.88 & 76.29$\pm$4.85 & 77.22$\pm$5.41 & 75.13$\pm$9.01 & 77.46$\pm$6.61 & 75.89$\pm$6.07 & 76.04$\pm$5.12 & 0.529$\pm$0.096 & 0.849$\pm$0.039 & 0.862$\pm$0.033 \\
 SVM-RBF & 78.18$\pm$3.87 & 78.19$\pm$3.86 & 79.19$\pm$5.38 & 77.22$\pm$5.40 & 79.15$\pm$6.93 & 78.02$\pm$3.86 & 78.04$\pm$3.90 & 0.566$\pm$0.077 & 0.865$\pm$0.025 & 0.874$\pm$0.025 \\
 SVM-linear & 77.83$\pm$3.43 & 77.83$\pm$3.43 & 78.44$\pm$5.21 & 77.63$\pm$5.25 & 78.03$\pm$7.28 & 77.84$\pm$3.28 & 77.66$\pm$3.48 & 0.559$\pm$0.068 & 0.852$\pm$0.027 & 0.863$\pm$0.026 \\
 LogReg & 76.15$\pm$5.63 & 76.16$\pm$5.62 & 77.36$\pm$6.11 & 74.43$\pm$8.82 & 77.89$\pm$6.90 & 75.64$\pm$6.61 & 75.94$\pm$5.84 & 0.526$\pm$0.111 & 0.847$\pm$0.039 & 0.860$\pm$0.032 \\
@@ -200,7 +262,7 @@ Model & Acc & BalAcc & Prec & Rec & Spec & F1 & G-mean & MCC & AUC & PR-AUC \\
 \midrule
 RFRKM & 81.41$\pm$2.00 & 81.41$\pm$2.00 & 81.76$\pm$2.79 & 81.27$\pm$5.25 & 81.55$\pm$4.12 & 81.39$\pm$2.23 & 81.31$\pm$1.91 & 0.630$\pm$0.043 & 0.883$\pm$0.016 & 0.892$\pm$0.021 \\
 RFRKM-scaled & 82.04$\pm$1.81 & 82.04$\pm$1.81 & 82.61$\pm$2.52 & 81.55$\pm$5.27 & 82.54$\pm$3.83 & 81.95$\pm$2.16 & 81.95$\pm$1.74 & 0.643$\pm$0.038 & 0.892$\pm$0.019 & 0.902$\pm$0.020 \\
-RFRKM-final & 82.04$\pm$1.81 & 82.04$\pm$1.81 & 82.61$\pm$2.52 & 81.55$\pm$5.27 & 82.54$\pm$3.83 & 81.95$\pm$2.16 & 81.95$\pm$1.74 & 0.643$\pm$0.038 & 0.891$\pm$0.019 & 0.902$\pm$0.020 \\
+\rfrkmrow RFRKM-final (proposed) & 82.04$\pm$1.81 & 82.04$\pm$1.81 & 82.61$\pm$2.52 & 81.55$\pm$5.27 & 82.54$\pm$3.83 & 81.95$\pm$2.16 & 81.95$\pm$1.74 & 0.643$\pm$0.038 & 0.891$\pm$0.019 & 0.902$\pm$0.020 \\
 SVM-RBF & 81.97$\pm$2.37 & 81.98$\pm$2.37 & 82.68$\pm$2.76 & 81.28$\pm$6.10 & 82.68$\pm$3.87 & 81.82$\pm$2.79 & 81.86$\pm$2.31 & 0.642$\pm$0.049 & 0.892$\pm$0.013 & 0.904$\pm$0.016 \\
 SVM-linear & 81.34$\pm$2.37 & 81.34$\pm$2.36 & 81.80$\pm$2.97 & 80.99$\pm$5.23 & 81.69$\pm$4.25 & 81.28$\pm$2.66 & 81.25$\pm$2.37 & 0.629$\pm$0.048 & 0.884$\pm$0.016 & 0.895$\pm$0.020 \\
 LogReg & 81.20$\pm$1.99 & 81.20$\pm$1.98 & 81.65$\pm$1.93 & 80.86$\pm$6.69 & 81.55$\pm$3.54 & 81.07$\pm$2.75 & 81.07$\pm$1.93 & 0.627$\pm$0.041 & 0.886$\pm$0.013 & 0.896$\pm$0.021 \\

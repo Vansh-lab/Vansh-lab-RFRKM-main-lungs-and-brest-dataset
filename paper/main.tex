@@ -1,31 +1,95 @@
-\documentclass[journal]{IEEEtran}
-\usepackage{amsmath,amssymb}
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[top=1.8cm,bottom=2.0cm,left=1.6cm,right=1.6cm]{geometry}
+\setlength{\columnsep}{4.5mm}
+\usepackage{amsmath}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{xcolor}
+\usepackage{colortbl}
 \usepackage{cite}
 \usepackage{url}
+\usepackage{fancyhdr}
+\usepackage[framemethod=default]{mdframed}
+\usepackage{enumitem}
+\usepackage[labelfont=bf,labelsep=period,font=small]{caption}
+\usepackage{microtype}
+\usepackage{subfigure}
+\newcommand{\circled}[1]{\textcircled{\small#1}}
+\renewcommand{\figurename}{Fig.}
 \newcommand{\pending}[1]{\textcolor{red}{\textit{[PENDING: #1]}}}
-\newcommand{\verify}{\textcolor{red}{[VERIFY]}}
+% (unused marker command removed)
 \hyphenation{RFRKM}
-
+%% Section numbering: 1. / 1.1.
+\renewcommand{\thesection}{\arabic{section}.}
+\renewcommand{\thesubsection}{\arabic{section}.\arabic{subsection}.}
+%% Running header (page 2+); plain style for page 1
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small\itshape RFRKM on deep image features: a controlled evaluation}
+\fancyfoot[C]{\small\thepage}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\AtBeginDocument{\thispagestyle{plain}}
+%% RFRKM table row shading
+\definecolor{rfrkm@bg}{RGB}{215,228,245}
+\newcommand{\rfrkmrow}{\rowcolor{rfrkm@bg}}
+%% Paper title for supplement extraction (not typeset here)
+\title{Random Feature-Driven Restricted Kernel Machines on Deep Image Features: A Controlled Evaluation for Medical Image Classification}
 \begin{document}
 
-\title{Random Feature-Driven Restricted Kernel Machines on Deep Image Features: A Controlled Evaluation for Medical Image Classification}
-\author{\IEEEauthorblockN{[Author names and affiliations to be added]}}
-\maketitle
+\thispagestyle{plain}
+\twocolumn[{%%
+\centering
+{\Large\bfseries Random Feature-Driven Restricted Kernel Machines on Deep Image Features: A Controlled Evaluation for Medical Image Classification}\\[6pt]
+{\normalsize [Author names and affiliations to be added]}
+\vspace{8pt}
 
-\begin{abstract}
+\noindent\rule{\textwidth}{0.4pt}
+\vspace{6pt}
+
+\begin{mdframed}[linewidth=0.8pt,innertopmargin=5pt,innerbottommargin=5pt,
+                  innerleftmargin=8pt,innerrightmargin=8pt,
+                  skipabove=0pt,skipbelow=0pt]
+\textbf{HIGHLIGHTS}
+\begin{itemize}[topsep=1pt,itemsep=0pt,leftmargin=14pt,label=\textbullet]
+\item RFRKM and seven baselines get identical features, splits and 60 tuning configurations.
+\item Only the product $Cc_1$ matters; a $1/\sqrt{d}$-scaled variant is chosen on validation data only.
+\item RFRKM-final is competitive but not significantly better than the best baseline on breast images.
+\item Lung images saturate near 100\% accuracy; exact duplicates are present in the test split.
+\end{itemize}
+\end{mdframed}
+\vspace{6pt}
+
+\noindent\rule{\textwidth}{0.4pt}
+\vspace{6pt}
+
+\noindent
+\begin{minipage}[t]{0.26\textwidth}
+\raggedright
+\textbf{KEYWORDS}\\[5pt]
+restricted kernel machines\\
+random features\\
+kernel ridge regression\\
+histopathology\\
+transfer learning\\
+model comparison
+\end{minipage}%
+\hfill%
+\begin{minipage}[t]{0.72\textwidth}
+\raggedright
+\textbf{ABSTRACT}\\[5pt]
 Random feature-driven restricted kernel machines (RFRKM) were proposed for hyperspectral image classification, and their behaviour on features of medical images has not been examined. We study the public RFRKM implementation as a closed-form classification head on features of convolutional networks (ResNet-50, EfficientNet-B0, DenseNet-121; frozen or fine-tuned) for benign-versus-malignant breast histology: Bioimaging2015 (BI, 285 images) and BreakHis (7{,}909 images, 82 patients, four magnifications). RFRKM and seven standard baselines receive identical features, splits and 60 tuning configurations; tuning uses training or validation data only and the test set is used once per run. BI is evaluated with the given 249/36 split and with a 5$\times$2 repeated cross-validation that repeats fine-tuning inside every fold; BreakHis is evaluated with a patient-wise 3:1:1 split in which no patient is shared between training, validation and test (five splits), and separately with a random image-level split. We also show that only the product $Cc_1$ of two regularisation parameters matters and that, on standardized features with more than 1000 dimensions, the linear kernel term dominates the RBF term; this motivates a $1/\sqrt{d}$-scaled variant chosen against the original on validation data only. On BI with frozen DenseNet-121 features RFRKM reaches 82.25\% accuracy, statistically tied with the best baseline SVM-RBF. On BreakHis (patient-wise, frozen features) its mean accuracy is 89.36\% with DenseNet-121 (best baseline Ridge: 89.18\%), 85.20\% with ResNet-50 and 83.23\% with EfficientNet-B0; it is never significantly better than the best baseline, and it ranks 6 of 8 on EfficientNet-B0. RFRKM fits 249 samples in under a second without back-propagation. On lung images (17{,}461, frozen features, own 35/35/30 split) all eight heads reach 99.57--99.94\% mean accuracy (DenseNet-121: RFRKM-final 99.91\%, SVM-RBF 99.94\%, statistically tied); the comparison is saturated, and 7.8--8.1\% of the test images have a byte-identical copy in the training or validation part.
-\end{abstract}
+\end{minipage}
+\vspace{10pt}
 
-\begin{IEEEkeywords}
-restricted kernel machines, random features, kernel ridge regression, histopathology, transfer learning, model comparison
-\end{IEEEkeywords}
+\noindent\rule{\textwidth}{0.4pt}
+\vspace{12pt}
+}]
 
 \section{Introduction}
-\IEEEPARstart{C}{omputer-aided} diagnosis from histopathology and radiology images is dominated by convolutional networks that are either trained end to end or used as feature extractors \cite{litjens2017,yosinski2014,razavian2014}. Once a network has produced a feature vector for every image, the final classifier can be any learner. Kernel methods are a natural choice in the small-sample regime that is typical for medical data, because their solution is available in closed form and they have few hyperparameters \cite{scholkopf2002,suykens2002}. Restricted kernel machines (RKM) \cite{suykens2017} derive kernel models from a duality that resembles a restricted Boltzmann machine, and Quadir \emph{et al.}\ combined this view with random features for hyperspectral image classification \cite{quadir2026}. Random-feature and random-weight networks have a long history \cite{schmidt1992,pao1992,igelnik1995,huang2006,rahimi2007}. Whether such a head is competitive on deep features of medical images has, to our knowledge, not been tested under a protocol that gives every competitor the same data and tuning effort.
+Computer-aided diagnosis from histopathology and radiology images is dominated by convolutional networks that are either trained end to end or used as feature extractors \cite{litjens2017,yosinski2014,razavian2014}. Once a network has produced a feature vector for every image, the final classifier can be any learner. Kernel methods are a natural choice in the small-sample regime that is typical for medical data, because their solution is available in closed form and they have few hyperparameters \cite{scholkopf2002,suykens2002}. Restricted kernel machines (RKM) \cite{suykens2017} derive kernel models from a duality that resembles a restricted Boltzmann machine, and Quadir \emph{et al.}\ combined this view with random features for hyperspectral image classification \cite{quadir2026}. Random-feature and random-weight networks have a long history \cite{schmidt1992,pao1992,igelnik1995,huang2006,rahimi2007}. Whether such a head is competitive on deep features of medical images has, to our knowledge, not been tested under a protocol that gives every competitor the same data and tuning effort.
 
 Comparisons in the medical-image literature can be hard to interpret when baselines are tuned differently from the proposed model or when only a single split of a small test set is reported. Two recent examples that motivate our choice of data are ResQ, a hybrid classical--quantum network for breast cancer images \cite{guha2025}, and Distill-FusionNet, a distilled lightweight network for lung cancer \cite{tomal2026}. Both are trained networks evaluated on their own splits. A closed-form kernel head on (frozen or fine-tuned) features is a cheap alternative, and it is useful to know when it is enough.
 
@@ -65,12 +129,12 @@ BreakHis \cite{spanhol2016} is a widely used breast histopathology benchmark. Re
 
 \section{Method}\label{sec:method}
 \subsection{Pipeline}
-Figure~\ref{fig:f1} shows the pipeline used in all experiments: an image is mapped to a feature vector by a CNN with ImageNet weights, either frozen or fine-tuned on the training part of the data; features are standardized with training statistics only; optionally multiplied by $1/\sqrt{d}$; and passed to a classifier that is tuned on validation data.
+Figures~\ref{fig:f1}--\ref{fig:r10} illustrate the pipeline and architecture (details in Supplementary Figs.~\ref{fig:r2}, \ref{fig:r8}, \ref{fig:r9}, \ref{fig:r11}). Figure~\ref{fig:f1} shows the pipeline used in all experiments: an image is mapped to a feature vector by a CNN with ImageNet weights, either frozen or fine-tuned on the training part of the data; features are standardized with training statistics only; optionally multiplied by $1/\sqrt{d}$; and passed to a classifier that is tuned on validation data.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.95\textwidth]{../figures/F1_workflow.pdf}
-\caption{Workflow of the study. The classifier (RFRKM or one of seven baselines) is tuned with 60 configurations on training or validation data; the test data are used once per run. RFRKM-final denotes the variant (RFRKM or RFRKM-scaled) selected per run on validation data.}
+\includegraphics[width=0.95\textwidth]{../figures/R1_pipeline.pdf}
+\caption{RFRKM evaluation pipeline. Datasets are split into train/validation and test; images are preprocessed and passed through a frozen ImageNet backbone; the RFRKM head is fitted in closed form ($\beta=(K/C+c_1 I)^{-1}Y$) and tuned on validation data only; the test set is used once per run. RFRKM-final denotes the variant (RFRKM or RFRKM-scaled) chosen per run on validation data.}
 \label{fig:f1}
 \end{figure*}
 
@@ -93,8 +157,8 @@ Our implementation (\texttt{src/rfrkm.py}) changes only the numerics of the orig
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{../figures/F2_rfrkm_formulation.pdf}
-\caption{RFRKM formulation as implemented: RBF and linear kernels are summed, one linear system is solved for $\beta$ (no back-propagation), and scores are obtained from kernel evaluations against the stored training samples.}
+\includegraphics[width=\columnwidth]{../figures/R3_closed_form.pdf}
+\caption{RFRKM closed-form solution (left) versus iterative gradient methods (right). $K=\text{RBF}(X,X)+XX^\top$, $\beta=(K/C+c_1 I)^{-1}Y$; score $=k_\text{test}\beta$. No back-propagation; solution computed in a single linear-system solve.}
 \label{fig:f2}
 \end{figure}
 
@@ -109,7 +173,7 @@ Building $K$ costs $O(N^2 d)$, solving the system $O(N^3)$, and storing $K$ take
 
 \section{Experimental Setup}\label{sec:setup}
 \subsection{Datasets}
-\textbf{Bioimaging2015 (BI)} consists of 285 H\&E breast histology images of $2048\times1536$ pixels with two classes (benign and malignant). The folders we used contain 249 training images (124 benign, 125 malignant) and 36 test images (18 per class); there is no validation split. \textbf{BreakHis} \cite{spanhol2016} contains 7{,}909 images of 82 patients (24 benign, 58 malignant; every patient has a single class) at four magnifications (40$\times$, 100$\times$, 200$\times$, 400$\times$). The patient is read from the file name (file names have the form SOB-type-subtype-year-slide-magnification-number); we build, for each of five seeds, a patient-wise split with about 60\%/20\%/20\% of the \emph{patients} for training/validation/test (stratified by class, i.e.\ roughly 3:1:1; 49, 16 and 17 patients), the same patients for all four magnifications, and the code asserts that the three sets share no patient. This split differs from the exact split of the ResQ paper \cite{guha2025}, which we do not have; its numbers are listed separately (Section~\ref{sec:results}). As a secondary protocol (patients overlap between training and test, which makes the task easier) we also use a random image-level 3:1:1 split. A \textbf{lung cancer dataset} (used by \cite{tomal2026}) contains 17{,}461 images in two classes (11{,}584 cancerous, 5{,}877 non-cancerous). We reproduce the notebooks' 35/35/30 split \emph{sizes} (6{,}111/6{,}111/5{,}239) with the notebooks' own code and seed 42 (the notebooks' seed; seeds 70 and 165 are our addition -- the Distill-FusionNet paper uses them as training seeds on one fixed partition), but the image assignment differs because the notebooks' split depends on an unrecoverable file-system order (Section~\ref{sec:lung}); we therefore use frozen ImageNet features only and do not use the released teacher. Positive class is always malignant (cancerous).
+\textbf{Bioimaging2015 (BI)}\footnote{Available at \url{https://bioimaging.inesctec.pt/challenge.html}.} consists of 285 H\&E breast histology images of $2048\times1536$ pixels with two classes (benign and malignant). The folders we used contain 249 training images (124 benign, 125 malignant) and 36 test images (18 per class); there is no validation split. \textbf{BreakHis}\footnote{Available at \url{https://web.inf.ufpr.br/vri/databases/breast-cancer-histopathological-database-breakhis/}.} \cite{spanhol2016} contains 7{,}909 images of 82 patients (24 benign, 58 malignant; every patient has a single class) at four magnifications (40$\times$, 100$\times$, 200$\times$, 400$\times$). The patient is read from the file name (file names have the form SOB-type-subtype-year-slide-magnification-number); we build, for each of five seeds, a patient-wise split with about 60\%/20\%/20\% of the \emph{patients} for training/validation/test (stratified by class, i.e.\ roughly 3:1:1; 49, 16 and 17 patients), the same patients for all four magnifications, and the code asserts that the three sets share no patient. This split differs from the exact split of the ResQ paper \cite{guha2025}, which we do not have; its numbers are listed separately (Section~\ref{sec:results}). As a secondary protocol (patients overlap between training and test, which makes the task easier) we also use a random image-level 3:1:1 split. A \textbf{lung cancer dataset}\footnote{Lung and colon histopathological image dataset, available at \url{https://www.kaggle.com/datasets/andrewmvd/lung-and-colon-cancer-histopathological-images}.} (used by \cite{tomal2026}) contains 17{,}461 images in two classes (11{,}584 cancerous, 5{,}877 non-cancerous). We reproduce the notebooks' 35/35/30 split \emph{sizes} (6{,}111/6{,}111/5{,}239) with the notebooks' own code and seed 42 (the notebooks' seed; seeds 70 and 165 are our addition -- the Distill-FusionNet paper uses them as training seeds on one fixed partition), but the image assignment differs because the notebooks' split depends on an unrecoverable file-system order (Section~\ref{sec:lung}); we therefore use frozen ImageNet features only and do not use the released teacher. Positive class is always malignant (cancerous).
 
 \begin{table}[t]
 \centering
@@ -130,7 +194,7 @@ Lung (two-class)$^\ddagger$ & 6{,}111 & 6{,}111 & 5{,}239 & run \\
 \subsection{Features}
 \emph{Frozen:} ResNet-50, EfficientNet-B0 and DenseNet-121 with torchvision ImageNet weights, final classifier removed, global-pooled features of dimension 2048, 1280 and 1024. Preprocessing: resize to 256, centre crop 224, ImageNet normalisation, no augmentation, identical for all splits (lung dataset: direct resize to 224$\times$224 without centre crop, as in the Distill-FusionNet notebooks).
 
-\emph{Fine-tuned:} ResNet-50 and DenseNet-121 are fine-tuned on training images only (full network trainable, new two-class head; SGD with learning rate $10^{-3}$, momentum 0.9, StepLR(7, 0.1), cross-entropy; at most 30 epochs; early stopping on the validation loss with patience 5; RandomResizedCrop(224) and horizontal flip on training images only, as in the ResQ code). A stratified 20\% of the training images is held out as validation for early stopping. Batch size is 16 (ResQ uses 64; we have about 200 training images and a CPU), and images are cached at 512 pixels short side before cropping. Features are the penultimate layer outputs (2048-d and 1024-d) for all images, extracted with the same evaluation transform as the frozen features. In the paper-style protocol the network is fine-tuned once per backbone (seed 0; ResNet-50 stopped after 10 epochs, DenseNet-121 after 21). In the robust protocol it is fine-tuned inside every fold on that fold's outer-training images only (about 114 of them for fine-tuning and 28--29 for early stopping), so that no information from the outer-test fold reaches the features; this took on average 14.1 (ResNet-50) and 15.1 (DenseNet-121) epochs per fold.
+\emph{Fine-tuned:} The two backbone variants (frozen and fine-tuned) are illustrated in Supplementary Figure~\ref{fig:r2}. Supplementary Figure~\ref{fig:r7} shows training and validation loss during fine-tuning. ResNet-50 and DenseNet-121 are fine-tuned on training images only (full network trainable, new two-class head; SGD with learning rate $10^{-3}$, momentum 0.9, StepLR(7, 0.1), cross-entropy; at most 30 epochs; early stopping on the validation loss with patience 5; RandomResizedCrop(224) and horizontal flip on training images only, as in the ResQ code). A stratified 20\% of the training images is held out as validation for early stopping. Batch size is 16 (ResQ uses 64; we have about 200 training images and a CPU), and images are cached at 512 pixels short side before cropping. Features are the penultimate layer outputs (2048-d and 1024-d) for all images, extracted with the same evaluation transform as the frozen features. In the paper-style protocol the network is fine-tuned once per backbone (seed 0; ResNet-50 stopped after 10 epochs, DenseNet-121 after 21). In the robust protocol it is fine-tuned inside every fold on that fold's outer-training images only (about 114 of them for fine-tuning and 28--29 for early stopping), so that no information from the outer-test fold reaches the features; this took on average 14.1 (ResNet-50) and 15.1 (DenseNet-121) epochs per fold.
 
 \emph{BreakHis:} frozen features of all three backbones are extracted once for all 7{,}909 images with the same transform. Fine-tuned features are used for ResNet-50 only and for patient split 0 (one fine-tuning run per magnification, as in ResQ: SGD, learning rate $10^{-3}$, StepLR(7, 0.1), batch 16, early stopping with patience 5 on the validation split of the given split, at most 30 epochs); the fine-tuned network never sees the test patients. Because there is one run per magnification, fine-tuned BreakHis results carry no standard deviation and no significance test.
 
@@ -151,7 +215,7 @@ Baselines (scikit-learn \cite{pedregosa2011}): SVM with RBF kernel, linear SVM, 
 \toprule
 Model & Space \\
 \midrule
-RFRKM, RFRKM-scaled & $C\in10^{[-6,4]}$, $c_1\in10^{[-6,2]}$, $\sigma\in2^{[-4,14]}$ (grid, 60 sampled) \\
+\rfrkmrow RFRKM (proposed), RFRKM-scaled & $C\in10^{[-6,4]}$, $c_1\in10^{[-6,2]}$, $\sigma\in2^{[-4,14]}$ (grid, 60 sampled) \\
 SVM-RBF & $C\sim$ loguniform$[10^{-2},10^{4}]$, $\gamma\sim$ loguniform$[10^{-6},10^{-1}]$ \\
 SVM-linear, LogReg & $C\sim$ loguniform$[10^{-6},10^{2}]$ \\
 Ridge & $\alpha\sim$ loguniform$[10^{-3},10^{6}]$ \\
@@ -180,7 +244,7 @@ Model & \multicolumn{2}{c}{ResNet-50} & \multicolumn{2}{c}{EfficientNet-B0} & \m
 \midrule
 RFRKM & 76.42$\pm$3.64 & 0.853 & 76.07$\pm$1.80 & 0.839 & 80.57$\pm$2.16 & 0.881 \\
 RFRKM-scaled & 76.98$\pm$3.58 & 0.852 & 76.77$\pm$2.25 & 0.845 & \textbf{82.25$\pm$2.48} & 0.901 \\
-RFRKM-final & 76.77$\pm$3.32 & 0.854 & 76.77$\pm$2.25 & 0.845 & 82.25$\pm$2.48 & 0.901 \\
+\rfrkmrow RFRKM-final (proposed) & 76.77$\pm$3.32 & 0.854 & 76.77$\pm$2.25 & 0.845 & 82.25$\pm$2.48 & 0.901 \\
 \midrule
 SVM-RBF & \textbf{77.97$\pm$2.58} & 0.862 & \textbf{76.91$\pm$2.85} & 0.851 & 81.97$\pm$2.26 & 0.897 \\
 SVM-linear & 76.35$\pm$3.89 & 0.845 & 75.09$\pm$2.34 & 0.833 & 80.28$\pm$1.78 & 0.878 \\
@@ -194,7 +258,7 @@ RVFL & 76.07$\pm$3.48 & 0.850 & 76.77$\pm$2.30 & 0.841 & 80.22$\pm$2.40 & 0.881 
 \end{table*}
 
 \subsection{Frozen features, robust protocol}
-Table~\ref{tab:frozen_robust} shows the results of the 10 outer folds. With DenseNet-121 features RFRKM-final obtains 82.25$\pm$2.48\% (ROC-AUC 0.901$\pm$0.033), the highest mean accuracy, followed by SVM-RBF at 81.97$\pm$2.26\%. The paired difference to SVM-RBF is +0.28 points with a 95\% bootstrap interval [-0.63, +1.20], so the two are not significantly different; Wilcoxon p after Holm correction is 0.578. The validation rule picked RFRKM-scaled in 10/10 folds. Against 5 other baselines the difference is significant after Holm correction (LogReg, RandomForest, KNN, Ridge, RVFL; Table~\ref{tab:holm}). With EfficientNet-B0 and ResNet-50, SVM-RBF has the highest mean accuracy (76.91\% and 77.97\%); RFRKM-final obtains 76.77$\pm$2.25\% and 76.77$\pm$3.32\%, differences of -0.14 and -1.20 points to SVM-RBF with intervals [-1.34, +1.12] and [-3.66, +1.12] that include zero. On EfficientNet-B0 RFRKM-final is significantly better than KNN only. DenseNet-121 features give the highest mean accuracy among the three backbones (82.25\% for RFRKM-final against 76.77\% and 76.77\% for the other two), and the classifiers are most clearly separated on them. Overall RFRKM-final is competitive: it is within the Nemenyi critical difference of the best-ranked model in 9 of 10 configurations of Table~\ref{tab:holm}, but the data do not show it to be better than SVM-RBF anywhere.
+Table~\ref{tab:frozen_robust} shows the results of the 10 outer folds. With DenseNet-121 features RFRKM-final obtains 82.25$\pm$2.48\% (ROC-AUC 0.901$\pm$0.033), the highest mean accuracy, followed by SVM-RBF at 81.97$\pm$2.26\%. The paired difference to SVM-RBF is +0.28 points with a 95\% bootstrap interval [-0.63, +1.20], so the two are not significantly different; Wilcoxon p after Holm correction is 0.578. The validation rule picked RFRKM-scaled in 10/10 folds. Against 5 other baselines the difference is significant after Holm correction (LogReg, RandomForest, KNN, Ridge, RVFL; Table~\ref{tab:holm}). With EfficientNet-B0 and ResNet-50, SVM-RBF has the highest mean accuracy (76.91\% and 77.97\%); RFRKM-final obtains 76.77$\pm$2.25\% and 76.77$\pm$3.32\%, differences of -0.14 and -1.20 points to SVM-RBF with intervals [-1.34, +1.12] and [-3.66, +1.12] that include zero. On EfficientNet-B0 RFRKM-final is significantly better than KNN only. DenseNet-121 features give the highest mean accuracy among the three backbones (82.25\% for RFRKM-final against 76.77\% and 76.77\% for the other two), and the classifiers are most clearly separated on them (Supplementary Figure~\ref{fig:r16} shows four metrics side by side). Overall RFRKM-final is competitive: it is within the Nemenyi critical difference of the best-ranked model in 9 of 10 configurations of Table~\ref{tab:holm}, but the data do not show it to be better than SVM-RBF anywhere.
 
 \begin{table*}[t]
 \centering
@@ -208,7 +272,7 @@ Model & \multicolumn{2}{c}{ResNet-50} & \multicolumn{2}{c}{EfficientNet-B0} & \m
 \midrule
 RFRKM & 76.67$\pm$3.73 & 0.871 & 71.67$\pm$1.24 & 0.834 & \textbf{83.33$\pm$0.00} & 0.898 \\
 RFRKM-scaled & 74.44$\pm$3.04 & 0.883 & 69.44$\pm$0.00 & 0.841 & 79.44$\pm$1.52 & 0.910 \\
-RFRKM-final & 74.44$\pm$3.04 & 0.883 & 69.44$\pm$0.00 & 0.841 & 79.44$\pm$1.52 & 0.910 \\
+\rfrkmrow RFRKM-final (proposed) & 74.44$\pm$3.04 & 0.883 & 69.44$\pm$0.00 & 0.841 & 79.44$\pm$1.52 & 0.910 \\
 \midrule
 SVM-RBF & \textbf{77.78$\pm$0.00} & 0.872 & 72.22$\pm$2.78 & 0.833 & 80.56$\pm$1.96 & 0.897 \\
 SVM-linear & 72.78$\pm$3.04 & 0.855 & 72.22$\pm$0.00 & 0.836 & 82.22$\pm$2.48 & 0.902 \\
@@ -236,7 +300,7 @@ Model & \multicolumn{2}{c}{ResNet-50} & \multicolumn{2}{c}{DenseNet-121} \\
 \midrule
 RFRKM & 76.64$\pm$4.31 & 0.851 & 81.41$\pm$2.00 & 0.883 \\
 RFRKM-scaled & 76.29$\pm$4.68 & 0.849 & \textbf{82.04$\pm$1.81} & 0.892 \\
-RFRKM-final & 76.29$\pm$4.88 & 0.849 & 82.04$\pm$1.81 & 0.891 \\
+\rfrkmrow RFRKM-final (proposed) & 76.29$\pm$4.88 & 0.849 & 82.04$\pm$1.81 & 0.891 \\
 \midrule
 SVM-RBF & \textbf{78.18$\pm$3.87} & 0.865 & 81.97$\pm$2.37 & 0.892 \\
 SVM-linear & 77.83$\pm$3.43 & 0.852 & 81.34$\pm$2.37 & 0.884 \\
@@ -264,7 +328,7 @@ Model & \multicolumn{2}{c}{ResNet-50} & \multicolumn{2}{c}{DenseNet-121} \\
 \midrule
 RFRKM & 72.22$\pm$0.00 & 0.812 & 77.22$\pm$4.56 & 0.890 \\
 RFRKM-scaled & 69.44$\pm$2.78 & 0.809 & 78.89$\pm$3.73 & 0.893 \\
-RFRKM-final & 70.56$\pm$2.48 & 0.811 & 78.89$\pm$3.73 & 0.893 \\
+\rfrkmrow RFRKM-final (proposed) & 70.56$\pm$2.48 & 0.811 & 78.89$\pm$3.73 & 0.893 \\
 \midrule
 SVM-RBF & \textbf{75.00$\pm$3.40} & 0.854 & \textbf{81.67$\pm$1.52} & 0.896 \\
 SVM-linear & 72.22$\pm$2.78 & 0.823 & 78.33$\pm$1.24 & 0.898 \\
@@ -374,8 +438,8 @@ our\_run & RFRKM-final, fine-tuned DenseNet-121, robust & 82.04$\pm$1.81 \\
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.85\textwidth]{../figures/F17_reported_vs_ours.pdf}
-\caption{BI accuracy: ResQ-paper numbers (hatched, label \texttt{reported\_in\_paper}) next to our RFRKM-final runs (label \texttt{our\_run}); different protocols, not like-for-like.}
+\includegraphics[width=0.95\textwidth]{../figures/R18_comparison.pdf}
+\caption{BI accuracy comparison. Left (a): results reported in the ResQ paper (hatched, label \texttt{reported\_in\_paper}). Right (b): our RFRKM-final results under our own protocol. Different protocols; not like-for-like. See Table~\ref{tab:reported} for exact numbers.}
 \label{fig:f17}
 \end{figure*}
 
@@ -433,6 +497,15 @@ DenseNet-121 & 400X & 86.84$\pm$3.46 & 87.37$\pm$4.03 & 87.17$\pm$4.51 & \textbf
 \bottomrule
 \end{tabular}
 \end{table*}
+
+Figure~\ref{fig:r4} shows the per-magnification breakdown of RFRKM-final for each backbone. Performance is broadly consistent across magnifications (within 2--4 points per backbone), with DenseNet-121 giving the highest accuracy at every magnification.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/R4_breakhis_mag.pdf}
+\caption{BreakHis per-magnification performance of RFRKM-final (patient-wise protocol, frozen features). Four panels (40$\times$, 100$\times$, 200$\times$, 400$\times$); grouped bars show accuracy, precision, recall and F1 for three backbones (mean $\pm$ std over five splits). EfficientNet-B0 is abbreviated EffNet-B0.}
+\label{fig:r4}
+\end{figure*}
 
 \begin{figure*}[t]
 \centering
@@ -562,6 +635,13 @@ RVFL & 99.82$\pm$0.03 & 0.9997 & 99.78$\pm$0.13 & 0.9995 & 99.85$\pm$0.02 & 0.99
 \end{tabular}
 \end{table*}
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../figures/R12_confusion.pdf}
+\caption{Confusion matrices for RFRKM-final on the lung dataset (DenseNet-121 features, frozen, three seeds). Rows = true class, columns = predicted class; sensitivity (true-positive rate) and specificity (true-negative rate) stated per seed in the caption of Supplementary Figure~\ref{fig:r12s}.}
+\label{fig:r12}
+\end{figure}
+
 \emph{Saturation and duplicates.} All eight heads have mean accuracies between 99.57\% and 99.94\%, so a single test image (0.019 points) is a visible part of the differences between the top heads, and the comparison is close to saturated. The lung data also contain duplicate images: 1{,}882 of the 17{,}461 images lie in 879 groups of byte-identical files, and no group spans both classes. In our three splits, 408--426 of the 5{,}239 test images (7.8--8.1\%) have a byte-identical copy among the training or validation images and 707--743 (13.5--14.2\%) have a near duplicate (16$\times$16 average hash, Hamming distance $\le 8$, the rule used for BreakHis); for every such image the nearest training or validation image has the same label. The data carry no patient identifiers, so a patient-wise split as for BreakHis is not possible, and whether this inflates the accuracies above is not settled by the analysis below. As a \emph{post-hoc} sensitivity analysis (Table~\ref{tab:lung_clean}; the saved predictions are re-scored, nothing is re-tuned, and Table~\ref{tab:lung_main} remains the primary result) we compute accuracy on the hash-filtered subset of each test part, i.e. the test images with no exact or near duplicate (average hash) in training or validation; flipped or rotated copies are not removed (4{,}496 of 5{,}239 for seed 42). Relative to the full test part, the accuracy of RFRKM-final changes by +0.02, +0.02 and +0.00 points (ResNet-50/EfficientNet-B0/DenseNet-121); on the hash-filtered subset the eight heads range from 99.63 to 99.93\%, and RFRKM-final has average rank 2.28 of 8 over the nine blocks (Friedman $p$-value $<$0.0001).
 
 \begin{table*}[t]
@@ -589,7 +669,7 @@ Test images (mean over seeds) & 5{,}239 & 4{,}512 & 5{,}239 & 4{,}512 & 5{,}239 
 \end{tabular}
 \end{table*}
 
-Table~\ref{tab:lung_rep} lists the numbers reported in the Distill-FusionNet material next to ours. The notebooks' fine-tuned CNNs reach 92.21--99.75\% test accuracy on \emph{their} split (ResNet-50 99.08\%, EfficientNet-B0 99.71\%, DenseNet-121 98.95\%) and the distilled student 99.58\% in the paper, whereas our frozen-feature heads are at 99.57--99.94\% on our split. We do not read this as frozen features matching fine-tuned networks: the splits and test images differ, the data contain duplicates, and every head we tried, including the linear ones, is at or above 99.57\%, so this dataset separates methods very little (the numbers are plotted in Supplementary Figure~S6). One data-handling note: the notebooks print the test confusion matrix with the class names ``Non-Cancerous''/``Cancerous'', but the class with about 3{,}476 test images is \texttt{lung-cancerous} (label 0), so the printed per-class names appear swapped relative to the folder labels; we keep the folder labels and set the positive class to cancerous.
+Table~\ref{tab:lung_rep} lists the numbers reported in the Distill-FusionNet material next to ours. The notebooks' fine-tuned CNNs reach 92.21--99.75\% test accuracy on \emph{their} split (ResNet-50 99.08\%, EfficientNet-B0 99.71\%, DenseNet-121 98.95\%) and the distilled student 99.58\% in the paper, whereas our frozen-feature heads are at 99.57--99.94\% on our split. We do not read this as frozen features matching fine-tuned networks: the splits and test images differ, the data contain duplicates, and every head we tried, including the linear ones, is at or above 99.57\%, so this dataset separates methods very little (the numbers are plotted in Supplementary Figure~S7). One data-handling note: the notebooks print the test confusion matrix with the class names ``Non-Cancerous''/``Cancerous'', but the class with about 3{,}476 test images is \texttt{lung-cancerous} (label 0), so the printed per-class names appear swapped relative to the folder labels; we keep the folder labels and set the positive class to cancerous.
 
 \begin{table}[t]
 \centering
@@ -649,8 +729,8 @@ fine-tuned / paper-style / DenseNet-121 & 77.22 $\pm$ 4.56 & 78.89 $\pm$ 3.73 & 
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.7\textwidth]{../figures/F14_hyper_sensitivity.pdf}
-\caption{Validation accuracy (5-fold CV on the training set, paper-style tuning logs of 5 seeds $\times$ 60 sampled configurations) versus $\log_{10}(Cc_1)$ (top) and $\log_2\sigma$ (bottom); mean $\pm$ std over configurations sharing the $x$ value.}
+\includegraphics[width=0.92\textwidth]{../figures/R19_sensitivity.pdf}
+\caption{Sensitivity analysis (BI, paper-style, 5 seeds $\times$ 60 configurations, ResNet-50 features; validation data only). (a) Validation accuracy heatmap over $C$ and $\sigma$. (b) Validation AUC heatmap. (c) Effect of combined regularisation $Cc_1$ on validation accuracy. (d) Training-set size sensitivity requires re-running on subsets; see \texttt{figures/SKIPPED.md}.}
 \label{fig:f14}
 \end{figure*}
 
@@ -752,8 +832,8 @@ RVFL & 0.368 & 1.88 & 4{,}200{,}449 \\
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.95\textwidth]{../figures/F13_time_accuracy.pdf}
-\caption{Accuracy (robust protocol, frozen features) versus fit time of each model's selected configuration (249 samples, single thread, log axis).}
+\includegraphics[width=0.95\textwidth]{../figures/R17_efficiency.pdf}
+\caption{Efficiency analysis. Left: accuracy (robust protocol, frozen ResNet-50 features) versus fit time (log scale, 249 samples, single thread). Right: accuracy versus number of parameters kept at inference (log scale). RFRKM-final highlighted in red.}
 \label{fig:f13}
 \end{figure*}
 
@@ -777,7 +857,7 @@ RVFL & 0.368 & 1.88 & 4{,}200{,}449 \\
 With the validation-selected feature scaling we added (RFRKM-scaled), the public RFRKM code is a competitive closed-form head on CNN features of breast histology images: with frozen DenseNet-121 features RFRKM-final has the highest mean accuracy in the robust protocol and is significantly better than five of the seven baselines after Holm correction, but it is statistically tied with SVM-RBF there, it is slightly below SVM-RBF on the other two backbones, and in the paper-style protocol on 36 images it ranks in the lower half. Fine-tuning the backbone does not change this picture. On unscaled high-dimensional features the model behaves like linear kernel ridge regression; a $1/\sqrt{d}$ scaling makes the RBF term matter and helped on some backbones post hoc (e.g.\ BreakHis EfficientNet-B0, CI [1.95, 5.30] over the original), but gave no clear gain over SVM-RBF. RFRKM is cheap to train (a fraction of a second on 249 samples). On BreakHis with a patient-wise split the picture is the same: first by mean accuracy with frozen DenseNet-121 features (89.36\%) but tied with the best baseline, mid-table on ResNet-50, below the best baselines on EfficientNet-B0, and, after Holm correction, not significantly different from the best baseline. \textbf{Lung.} On the lung dataset (frozen features, our own 35/35/30 split) all eight heads are within 99.57--99.94\% mean accuracy; RFRKM-final is significantly better than 5 of the seven baselines and significantly worse than 0 of them (Holm), on data that contain duplicate images (Section~\ref{sec:lung}). Whether these conclusions hold on still larger datasets, and under the exact published lung split, remains open.
 
 
-\appendices
+\appendix
 \section{Reproducibility}\label{app:repro}
 Software: Python 3.13.9, NumPy 2.2.6, SciPy 1.15.3, scikit-learn 1.8.0, PyTorch 2.11.0, torchvision 0.26.0, scikit-posthocs 0.18.0; CPU-only machine (Intel i5-13500H, 15.7 GB RAM), single BLAS thread for timing. Seeds: BI tuning seeds 0--4 (paper-style), fold index divided by two (robust); BreakHis split and model seeds 0--4; BreakHis fine-tuning seed 0 (split 0 only); lung split seeds 42, 70 and 165; fine-tuning seeds 0 (BI paper-style) and fold index (BI robust); bootstrap seed 0 with 10,000 resamples; the hyperparameter search uses a fixed random seed (12345) so that every model sees the same 60 configurations in every run; bootstrap seed 0 with 10{,}000 resamples. Every run writes its configuration, selected hyperparameters, all metrics and test scores to result files, and all runs are resumable. Frozen ImageNet weights are the torchvision \texttt{IMAGENET1K\_V1} checkpoints. The scripts that generate each table, figure and this paper are listed in the project README.
 

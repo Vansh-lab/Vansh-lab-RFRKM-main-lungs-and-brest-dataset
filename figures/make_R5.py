@@ -81,9 +81,10 @@ def make():
             ax.set_title(f'{cls}\n{mag}', fontsize=7, fontfamily='serif')
             ax.axis('off')
 
-    # BI row
+    # BI row — centered: use cols 1 and 2 (positions 10 and 11), hide 9 and 12
+    fig.add_subplot(3, 4, 9).axis('off')   # left spacer
     for ci, (cls, files) in enumerate([('Benign', bi_b_files), ('Malignant', bi_m_files)]):
-        ax = fig.add_subplot(3, 4, 9 + ci)
+        ax = fig.add_subplot(3, 4, 10 + ci)
         if files:
             f = pick_fixed(files.copy(), seed=42, idx=0)
             img, _ = load_or_placeholder(f, f'BI {cls}')
@@ -93,10 +94,7 @@ def make():
         ax.imshow(img, cmap='gray' if img.ndim == 2 else None)
         ax.set_title(f'BI {cls}', fontsize=7, fontfamily='serif')
         ax.axis('off')
-
-    # Hide unused subplots
-    for i in range(11, 13):
-        fig.add_subplot(3, 4, i).axis('off')
+    fig.add_subplot(3, 4, 12).axis('off')  # right spacer
 
     plt.tight_layout()
     out_png = os.path.join(HERE, 'R5_samples.png')

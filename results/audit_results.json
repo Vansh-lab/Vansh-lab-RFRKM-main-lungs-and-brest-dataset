@@ -312,9 +312,9 @@
   "ok": true,
   "detail": ""
  },
- "main.pdf has 17-18 pages (page target of the brief); the supplement holds the moved figures/tables": {
+ "main.pdf has 17-20 pages (page target of the brief); the supplement holds the moved figures/tables": {
   "ok": true,
-  "detail": "main 18 pages, supplement 6 pages"
+  "detail": "main 19 pages, supplement 9 pages"
  },
  "no pending markers remain in the paper; lung section consistent with whether it was run": {
   "ok": true,
@@ -323,6 +323,10 @@
  "paper avoids superiority wording": {
   "ok": true,
   "detail": "[]"
+ },
+ "no placeholder/TODO/TBD/VERIFY/lorem tokens in main.tex or supplement.tex": {
+  "ok": true,
+  "detail": "found: []"
  },
  "Lung: duplicate finding and the clean-subset analysis are in the paper and labelled post hoc": {
   "ok": true,

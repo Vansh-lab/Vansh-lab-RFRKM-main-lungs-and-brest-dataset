@@ -55,9 +55,13 @@ def make():
         ax.set_title(ylabel.split(' ')[0], fontsize=9, fontfamily='serif')
         ax.tick_params(labelsize=8)
         ax.grid(axis='y', linestyle='--', alpha=0.4, linewidth=0.6)
-        # auto-range with margin
-        vmin = max(0, min(vals) - max(stds) * 2 - 1)
-        vmax = min(100, max(vals) + max(stds) * 2 + 1)
+        # metric-aware ylim: MCC is [-1, 1], others are %
+        if metric == 'mcc':
+            vmin = max(-1.0, min(vals) - max(stds) * 2 - 0.05)
+            vmax = min(1.05, max(vals) + max(stds) * 2 + 0.05)
+        else:
+            vmin = max(0, min(vals) - max(stds) * 2 - 1)
+            vmax = min(100, max(vals) + max(stds) * 2 + 1)
         ax.set_ylim(vmin, vmax)
 
     plt.tight_layout()
