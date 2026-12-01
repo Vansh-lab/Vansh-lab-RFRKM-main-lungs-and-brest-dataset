@@ -239,6 +239,19 @@ _placeholder_words = ["placeholder", "TODO", "TBD", "VERIFY", "lorem"]
 _placeholder_hits = [w for w in _placeholder_words if w.lower() in tex.lower() or w.lower() in supp.lower()]
 # also scan figure captions in tex files for the same words
 chk("no placeholder/TODO/TBD/VERIFY/lorem tokens in main.tex or supplement.tex", not _placeholder_hits, f"found: {_placeholder_hits}")
+_fig_scripts = glob.glob(f"{ROOT}/figures/make_R*.py")
+_synth_hits = []
+# np.random.rand/randn/randint used to CREATE image data (RandomState for seeding is OK)
+_synth_img_pat = re.compile(r"np\.random\.(rand|randn|randint)\(")
+# string literals implying synthetic stand-in image content
+_synth_str_pat = re.compile(r'''["'](?:stand-in|dummy image|mock image|synthetic image)["']''')
+for _fpath in sorted(_fig_scripts):
+    _src = open(_fpath, encoding="utf-8", errors="ignore").read()
+    if _synth_img_pat.search(_src):
+        _synth_hits.append(f"{os.path.basename(_fpath)}: np.random image generation")
+    if _synth_str_pat.search(_src):
+        _synth_hits.append(f"{os.path.basename(_fpath)}: stand-in/dummy/mock string literal")
+chk("figure scripts: no np.random image generation or stand-in/dummy/mock string literals", not _synth_hits, f"found: {_synth_hits}")
 if _lung_done: chk("Lung: duplicate finding and the clean-subset analysis are in the paper and labelled post hoc", ("post-hoc" in tex or "post hoc" in tex) and "tab:lung_clean" in tex and "byte-identical" in tex)
 json.dump(OUT, open(f"{ROOT}/results/audit_results.json", "w"), indent=1, default=str)
 print("\nFAILED:" if issues else "\nALL CHECKS PASSED", issues if issues else "")

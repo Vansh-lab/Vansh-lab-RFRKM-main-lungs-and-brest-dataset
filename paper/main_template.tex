@@ -488,7 +488,7 @@ Setting / protocol / backbone & Sum (original) & Sum, scaled & RBF only & RBF on
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.92\textwidth]{../figures/R19_sensitivity.pdf}
-\caption{Sensitivity analysis (BI, paper-style, 5 seeds $\times$ 60 configurations, ResNet-50 features; validation data only). (a) Validation accuracy heatmap over $C$ and $\sigma$. (b) Validation AUC heatmap. (c) Effect of combined regularisation $Cc_1$ on validation accuracy. (d) Training-set size sensitivity requires re-running on subsets; see \texttt{figures/SKIPPED.md}.}
+\caption{Sensitivity analysis (BI, paper-style, 5 seeds $\times$ 60 configurations, ResNet-50 features; validation data only). (a) Validation accuracy heatmap over $C$ and $\sigma$. (b) Validation AUC heatmap. (c) Effect of combined regularisation $Cc_1$ on validation accuracy. (d) Training-set size sensitivity (BI, DenseNet-121 frozen features, given 249/36 split, 5 seeds; 1 test image = 2.78 pts). RFRKM-final and SVM-RBF on stratified subsets of training features; hyperparameters frozen from full-train validation.}
 \label{fig:f14}
 \end{figure*}
 
@@ -607,7 +607,7 @@ Figure~\ref{fig:f15} shows t-SNE embeddings of the standardized features. @@TSNE
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.95\textwidth]{../figures/R5_samples.pdf}
-\caption{Sample images. Top two rows: BreakHis benign (B) and malignant (M) at four magnifications (40$\times$, 100$\times$, 200$\times$, 400$\times$). Bottom row: Bioimaging2015 (BI) benign and malignant. Selected by fixed seed 42, deterministic index; not cherry-picked. BreakHis images shown as colour stand-ins if the dataset path was unavailable at build time.}
+\caption{Sample images. Top two rows: BreakHis benign (B) and malignant (M) at four magnifications (40$\times$, 100$\times$, 200$\times$, 400$\times$). Bottom row: Bioimaging2015 (BI) benign and malignant. Selected by fixed seed 42, deterministic index; not cherry-picked.}
 \label{fig:r5}
 \end{figure*}
 

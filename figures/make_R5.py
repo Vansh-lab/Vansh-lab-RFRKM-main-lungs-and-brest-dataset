@@ -10,20 +10,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
 BI_TEST = r"C:\Users\VANSH SACHAN\Downloads\Bioimaging2015 breast cancer dataseT\Bioimaging2015\test"
-# BreakHis dataset — scan known path
-BREAKHIS_ROOT = os.path.join(ROOT, 'data', 'BreakHis') if os.path.isdir(os.path.join(ROOT, 'data', 'BreakHis')) else None
+# BreakHis dataset — actual on-disk location
+BREAKHIS_BREAST = os.path.join(ROOT, 'data', 'archive (1)',
+                                'BreaKHis_v1', 'BreaKHis_v1',
+                                'histology_slides', 'breast')
 
-def placeholder(label, color='#CCCCCC', size=(224, 224)):
-    img = np.ones((*size, 3), dtype=np.uint8)
-    img[:, :] = [int(color[1:3], 16), int(color[3:5], 16), int(color[5:7], 16)]
+def load_or_raise(path, label):
+    img = mpimg.imread(path)
     return img, label
-
-def load_or_placeholder(path, label):
-    try:
-        img = mpimg.imread(path)
-        return img, label
-    except Exception:
-        return placeholder(label)
 
 def pick_fixed(files, seed=42, idx=0):
     rng = random.Random(seed)
@@ -38,24 +32,14 @@ def make():
 
     mags = ['40X', '100X', '200X', '400X']
 
-    # Try to find BreakHis images
-    bh_benign = {m: [] for m in mags}
-    bh_malign = {m: [] for m in mags}
-    # Search a few candidate roots
-    candidate_roots = [
-        os.path.join(ROOT, '..', 'BreakHis'),
-        r"C:\Users\VANSH SACHAN\Downloads\BreakHis",
-        r"C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset",
-    ]
-    for croot in candidate_roots:
-        if os.path.isdir(croot):
-            for m in mags:
-                found_b = glob.glob(os.path.join(croot, '**', f'*{m}*', 'B*', '*.png'), recursive=True)[:3]
-                found_m = glob.glob(os.path.join(croot, '**', f'*{m}*', 'M*', '*.png'), recursive=True)[:3]
-                if found_b: bh_benign[m] = found_b
-                if found_m: bh_malign[m] = found_m
-            if any(bh_benign[m] for m in mags):
-                break
+    # BreakHis images from actual on-disk location
+    bh_benign = {}
+    bh_malign = {}
+    for m in mags:
+        bh_benign[m] = glob.glob(
+            os.path.join(BREAKHIS_BREAST, 'benign', '**', m, '*.png'), recursive=True)
+        bh_malign[m] = glob.glob(
+            os.path.join(BREAKHIS_BREAST, 'malignant', '**', m, '*.png'), recursive=True)
 
     # BI images
     bi_b_files = sorted(glob.glob(os.path.join(BI_TEST, 'B', '*.png')))
@@ -66,31 +50,25 @@ def make():
     fig.suptitle('Sample Images (Fixed Seed 42, Deterministic Index; Not Cherry-picked)',
                  fontsize=9, fontfamily='serif', fontweight='bold')
 
-    # BreakHis rows
+    # BreakHis rows — real images required; crash if any magnification is missing
     for ri, (cls, bh_dict) in enumerate([('Benign', bh_benign), ('Malignant', bh_malign)]):
         for ci, mag in enumerate(mags):
             ax = fig.add_subplot(3, 4, ri * 4 + ci + 1)
             files = bh_dict[mag]
-            if files:
-                f = pick_fixed(files.copy(), seed=42, idx=0)
-                img, _ = load_or_placeholder(f, f'BH {cls}\n{mag}')
-            else:
-                color = '#B0C4DE' if cls == 'Benign' else '#F4A7A7'
-                img, _ = placeholder(f'BH {cls}\n{mag}', color=color)
+            assert files, f"No BreakHis {cls} {mag} images found in {BREAKHIS_BREAST}"
+            f = pick_fixed(files.copy(), seed=42, idx=0)
+            img, _ = load_or_raise(f, f'BH {cls}\n{mag}')
             ax.imshow(img, cmap='gray' if img.ndim == 2 else None)
             ax.set_title(f'{cls}\n{mag}', fontsize=7, fontfamily='serif')
             ax.axis('off')
 
     # BI row — centered: use cols 1 and 2 (positions 10 and 11), hide 9 and 12
+    assert bi_b_files and bi_m_files, f"No BI images found in {BI_TEST}"
     fig.add_subplot(3, 4, 9).axis('off')   # left spacer
     for ci, (cls, files) in enumerate([('Benign', bi_b_files), ('Malignant', bi_m_files)]):
         ax = fig.add_subplot(3, 4, 10 + ci)
-        if files:
-            f = pick_fixed(files.copy(), seed=42, idx=0)
-            img, _ = load_or_placeholder(f, f'BI {cls}')
-        else:
-            color = '#B0C4DE' if cls == 'Benign' else '#F4A7A7'
-            img, _ = placeholder(f'BI {cls}', color=color)
+        f = pick_fixed(files.copy(), seed=42, idx=0)
+        img, _ = load_or_raise(f, f'BI {cls}')
         ax.imshow(img, cmap='gray' if img.ndim == 2 else None)
         ax.set_title(f'BI {cls}', fontsize=7, fontfamily='serif')
         ax.axis('off')
