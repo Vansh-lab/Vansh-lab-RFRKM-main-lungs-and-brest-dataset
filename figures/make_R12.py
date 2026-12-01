@@ -60,11 +60,12 @@ def make():
                         color='white' if val > cm.max() * 0.6 else 'black',
                         fontfamily='serif')
 
-        ax.text(0.5, -0.25, f'Sens={sens:.2f}%  Spec={spec:.2f}%',
+        ax.text(0.5, -0.38, f'Sens={sens:.2f}%  Spec={spec:.2f}%',
                 ha='center', va='center', transform=ax.transAxes,
                 fontsize=7.5, fontstyle='italic', fontfamily='serif')
 
     plt.tight_layout()
+    plt.subplots_adjust(bottom=0.22)
     out_png = os.path.join(HERE, 'R12_confusion.png')
     out_pdf = os.path.join(HERE, 'R12_confusion.pdf')
     fig.savefig(out_png, dpi=300, bbox_inches='tight')

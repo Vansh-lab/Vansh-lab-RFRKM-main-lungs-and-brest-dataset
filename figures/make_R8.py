@@ -33,7 +33,8 @@ def make():
     ]
 
     xs = [2.0, 6.5, 11.0, 15.5, 20.5]
-    w, h = 3.6, 4.2
+    w, h = 3.6, 4.6
+    box_top = 5.6
 
     for i, (x, title, content, color) in enumerate(zip(xs, titles, contents, colors)):
         # Main box
@@ -41,14 +42,14 @@ def make():
                            boxstyle='round,pad=0.15', facecolor=color,
                            edgecolor='#444', linewidth=1.1, zorder=2)
         ax.add_patch(p)
-        # Number circle
-        circ = Circle((x, 5.0), 0.42, facecolor='#2C3E50', edgecolor='white',
+        # Number circle — sits above the box top so it doesn't overlap text
+        circ = Circle((x, box_top + 0.1), 0.38, facecolor='#2C3E50', edgecolor='white',
                        linewidth=1.5, zorder=4)
         ax.add_patch(circ)
-        ax.text(x, 5.0, str(i + 1), ha='center', va='center', fontsize=10,
+        ax.text(x, box_top + 0.1, str(i + 1), ha='center', va='center', fontsize=10,
                 fontweight='bold', color='white', fontfamily='serif', zorder=5)
-        # Title
-        ax.text(x, 4.75, title.split(' ', 1)[1], ha='center', va='center',
+        # Title — just below circle, clearly inside box
+        ax.text(x, box_top - 0.55, title.split(' ', 1)[1], ha='center', va='center',
                 fontsize=9, fontweight='bold', fontfamily='serif', zorder=3)
         # Content
         ax.text(x, 3.0, content, ha='center', va='center', fontsize=7.8,

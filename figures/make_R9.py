@@ -97,6 +97,7 @@ def make():
                                labelpad=60)
 
     plt.tight_layout()
+    plt.subplots_adjust(left=0.14, top=0.88)
     out_png = os.path.join(HERE, 'R9_preprocessing.png')
     out_pdf = os.path.join(HERE, 'R9_preprocessing.pdf')
     fig.savefig(out_png, dpi=300, bbox_inches='tight')

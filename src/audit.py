@@ -235,6 +235,10 @@ _lung_done = bool([f for f in glob.glob(f"{ROOT}/results/Lung_frozen_*.csv") if 
 chk("no pending markers remain in the paper; lung section consistent with whether it was run", npend == 0 and (("35/35/30" in tex) if _lung_done else ("No lung experiment was run" in tex)), f"pending={npend}, lung_run={_lung_done}")
 bad_words = [w for w in ("outperforms", "state-of-the-art", "superior ", "best-performing", "significantly outperform") if w in tex or w in supp]
 chk("paper avoids superiority wording", not bad_words, bad_words)
+_placeholder_words = ["placeholder", "TODO", "TBD", "VERIFY", "lorem"]
+_placeholder_hits = [w for w in _placeholder_words if w.lower() in tex.lower() or w.lower() in supp.lower()]
+# also scan figure captions in tex files for the same words
+chk("no placeholder/TODO/TBD/VERIFY/lorem tokens in main.tex or supplement.tex", not _placeholder_hits, f"found: {_placeholder_hits}")
 if _lung_done: chk("Lung: duplicate finding and the clean-subset analysis are in the paper and labelled post hoc", ("post-hoc" in tex or "post hoc" in tex) and "tab:lung_clean" in tex and "byte-identical" in tex)
 json.dump(OUT, open(f"{ROOT}/results/audit_results.json", "w"), indent=1, default=str)
 print("\nFAILED:" if issues else "\nALL CHECKS PASSED", issues if issues else "")

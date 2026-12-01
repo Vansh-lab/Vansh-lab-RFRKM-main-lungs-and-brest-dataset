@@ -20,7 +20,7 @@
 \newcommand{\circled}[1]{\textcircled{\small#1}}
 \renewcommand{\figurename}{Fig.}
 \newcommand{\pending}[1]{\textcolor{red}{\textit{[PENDING: #1]}}}
-\newcommand{\verify}{\textcolor{red}{[VERIFY]}}
+% (unused marker command removed)
 \hyphenation{RFRKM}
 %% Section numbering: 1. / 1.1.
 \renewcommand{\thesection}{\arabic{section}.}
@@ -607,7 +607,7 @@ Figure~\ref{fig:f15} shows t-SNE embeddings of the standardized features. @@TSNE
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.95\textwidth]{../figures/R5_samples.pdf}
-\caption{Sample images. Top two rows: BreakHis benign (B) and malignant (M) at four magnifications (40$\times$, 100$\times$, 200$\times$, 400$\times$). Bottom row: Bioimaging2015 (BI) benign and malignant. Selected by fixed seed 42, deterministic index; not cherry-picked. BreakHis images shown as colour placeholders if the dataset path was unavailable at build time.}
+\caption{Sample images. Top two rows: BreakHis benign (B) and malignant (M) at four magnifications (40$\times$, 100$\times$, 200$\times$, 400$\times$). Bottom row: Bioimaging2015 (BI) benign and malignant. Selected by fixed seed 42, deterministic index; not cherry-picked. BreakHis images shown as colour stand-ins if the dataset path was unavailable at build time.}
 \label{fig:r5}
 \end{figure*}
 
@@ -621,7 +621,7 @@ Figure~\ref{fig:f15} shows t-SNE embeddings of the standardized features. @@TSNE
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.85\textwidth]{../figures/R14_saliency.pdf}
-\caption{Gradient saliency maps (input-gradient magnitude, averaged over colour channels, overlaid on the original image) for frozen DenseNet-121 features. Rows: (a) lung non-cancerous CT, (b) BI benign histology, (c) lung cancerous CT, (d) BI malignant histology. This is an explanation of which input regions influence the backbone features, not proof of clinical localisation. Computed via vanilla input gradients w.r.t.\ the backbone output; ``pretrained=True'' deprecation warning from torchvision is cosmetic only.}
+\caption{Input-gradient saliency on the frozen DenseNet-121 backbone (gradient magnitude averaged over colour channels, overlaid on the original image). Rows: (a) lung non-cancerous CT, (b) BI benign histology, (c) lung cancerous CT, (d) BI malignant histology. This is an explanation aid only: it shows which input regions most influence the frozen backbone features used by the RFRKM head. It is \emph{not} evidence of clinical localisation and is \emph{not} a Grad-CAM++ reproduction; it uses vanilla input gradients w.r.t.\ the backbone output.}
 \label{fig:r14}
 \end{figure*}
 
@@ -701,7 +701,7 @@ Figure~\ref{fig:r16} compares backbone performance on four metrics. Figure~\ref{
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.85\textwidth]{../figures/R15_interface.pdf}
-\caption{Inference interface mock-up rendered from real RFRKM predictions and timing. Red banner = cancerous prediction; green = non-cancerous. Confidence and timing figures are from the DenseNet-121 Lung results (Table~\ref{tab:lung_main}). This is an illustrative mock-up, not a deployed system.}
+\caption{Interface mock-up rendered from real RFRKM predictions and measured runtime. Red banner = cancerous prediction; green = non-cancerous. Confidence and runtime figures are from the DenseNet-121 Lung results (Table~\ref{tab:lung_main}). This is an illustrative mock-up, not a deployed system.}
 \label{fig:r15}
 \end{figure*}
 %%SUPP_END

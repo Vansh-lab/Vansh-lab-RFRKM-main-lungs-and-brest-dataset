@@ -1,23 +1,30 @@
 # Figure Checklist — R1 to R19
 
-| ID | File | Data Source | Style OK | Caption / Description | Paper Section |
-|----|------|-------------|----------|-----------------------|---------------|
-| R1 | figures/R1_pipeline.png | N/A (diagram) | OK | RFRKM pipeline overview: dataset → split → preprocess → backbone → RFRKM → evaluation | Methods |
-| R2 | figures/R2_architectures.png | N/A (diagram) | OK | Frozen backbone+RFRKM (a) vs fine-tuned backbone+linear head (b) | Methods |
-| R3 | figures/R3_closed_form.png | N/A (diagram) | OK | RFRKM closed-form K=RBF+XX^T, β=(K/C+c1 I)^-1 Y vs iterative methods | Methods |
-| R4 | figures/R4_breakhis_mag.png | results/BreakHis_summary.csv | OK | BreakHis per-magnification bars (40X/100X/200X/400X), 3 backbones, RFRKM-final, patient protocol | Results |
-| R5 | figures/R5_samples.png | BI images + BreakHis (placeholder if not found) | OK | Sample images: BreakHis benign/malignant × 4 mags + BI benign/malignant. Seed 42, not cherry-picked | Datasets |
-| R6 | figures/R6_predictions.png | features/BI_densenet121_{train,test}.npy, results/BI_paper_densenet121.csv | OK | First 12 BI test images, RFRKM vs SVM-RBF predictions (OK/WRONG). Not cherry-picked | Results |
-| R7 | figures/R7_loss_curves.png | results/finetune_log_{resnet50,densenet121}_paper_seed0.csv | OK (analog) | Loss curves for fine-tuned baselines only; RFRKM has no loss curve (closed-form). See SKIPPED.md | Methods |
-| R8 | figures/R8_framework.png | N/A (diagram) | OK | End-to-end framework, numbered circles 1-5: input→preprocess→split→RFRKM fit→predict | Methods |
-| R9 | figures/R9_preprocessing.png | Lung image files | OK | Original vs preprocessed lung images (5 cancerous + 5 non-cancerous), resize 256→crop 224→normalise | Methods |
-| R10 | figures/R10_architecture.png | N/A (diagram) | OK | RFRKM architecture: backbone blocks → features → kernel → β → score → class | Methods |
-| R11 | figures/R11_framework.png | N/A (diagram) | OK | Training framework 3-track: train (closed-form fit), val (hyperpar.), test (once, final report) | Methods |
-| R12 | figures/R12_confusion.png | results/Lung_frozen_densenet121.csv, results/Lung_rfrkm_choice.csv | OK | Confusion matrices Lung RFRKM-final, DenseNet-121, 3 seeds. Counts + sensitivity/specificity | Results |
-| R13 | figures/R13_tsne.png | features/BI_densenet121_train.npy | OK | t-SNE DenseNet-121 features (BI train, up to 500 points, seed 42). (a) class, (b) centroid distance | Results |
-| R14 | figures/R14_saliency.png | Lung/BI images, torchvision DenseNet-121 | OK (partial — torch available) | Gradient saliency overlay, 4 rows (non-cancer CT/histo, cancer CT/histo). Explanation only. | Discussion |
-| R15 | figures/R15_interface.png | results/timing_models.csv, results/Lung_summary.csv | OK | Inference interface mock-up with real RFRKM predictions and timing (DenseNet-121, Lung) | Discussion |
-| R16 | figures/R16_backbone_bars.png | results/BI_summary.csv | OK | Backbone comparison bars: Acc, F1, MCC, Specificity (2×2), RFRKM-final, BI paper protocol | Results |
-| R17 | figures/R17_efficiency.png | results/timing_models.csv, results/BI_summary.csv | OK | Accuracy vs fit-time and vs parameters (log), 10 models, RFRKM-final highlighted red | Results |
-| R18 | figures/R18_comparison.png | results/BI_paper_reported.csv, results/BI_summary.csv | OK | Reported-in-papers (a) vs our-run (b) horizontal bars. Protocol differs — not directly comparable | Results |
-| R19 | figures/R19_sensitivity.png | results/tuning_BI_paper_resnet50.csv | OK (panel d placeholder) | Sensitivity: (a) C×σ val_acc heatmap, (b) val_AUC heatmap, (c) C×c1 effect, (d) SKIPPED — see SKIPPED.md | Appendix |
+| ID | File | Data Source | Style OK | Caption / Description | Paper Section | Visually checked |
+|----|------|-------------|----------|-----------------------|---------------|-----------------|
+| R1 | figures/R1_pipeline.png | N/A (diagram) | OK | RFRKM pipeline overview: dataset → split → preprocess → backbone → RFRKM → evaluation | Methods | yes/ok |
+| R2 | figures/R2_architectures.png | N/A (diagram) | OK | Frozen backbone+RFRKM (a) vs fine-tuned backbone+linear head (b) | Methods | yes/ok — minor: lock/refresh Unicode renders as □/ʊ but readable |
+| R3 | figures/R3_closed_form.png | N/A (diagram) | OK | RFRKM closed-form K=RBF+XX^T, β=(K/C+c1 I)^-1 Y vs iterative methods | Methods | yes/ok |
+| R4 | figures/R4_breakhis_mag.png | results/BreakHis_summary.csv | OK | BreakHis per-magnification bars (40X/100X/200X/400X), 3 backbones, RFRKM-final, patient protocol | Results | yes/ok — all 4 panels populated, error bars visible, legend clear |
+| R5 | figures/R5_samples.png | BI images + BreakHis (placeholder if not found) | OK | Sample images: BreakHis benign/malignant × 4 mags + BI benign/malignant. Seed 42, not cherry-picked | Datasets | yes/issue: BreakHis rows show solid-colour stand-ins (dataset path absent at build time); bottom BI row has only 2 images leaving right 2/3 empty — expected/documented behaviour |
+| R6 | figures/R6_predictions.png | features/BI_densenet121_{train,test}.npy, results/BI_paper_densenet121.csv | OK | First 12 BI test images, RFRKM vs SVM-RBF predictions (DenseNet-121 features, best hyperparameters from paper-style tuning logs). Tick = correct, cross = wrong. Not cherry-picked: first 12 images in the test file list (seed 42 ordering). | Results | yes/ok — real images, OK/WRONG labels readable; tick/cross Unicode renders as small squares but OK/WRONG text is clear |
+| R7 | figures/R7_loss_curves.png | results/finetune_log_{resnet50,densenet121}_paper_seed0.csv | OK (analog) | Loss curves for fine-tuned baselines only; RFRKM has no loss curve (closed-form). See SKIPPED.md | Methods | yes/ok — both panels populated, note prominent in subtitle |
+| R8 | figures/R8_framework.png | N/A (diagram) | OK | End-to-end framework, numbered circles 1-5: input→preprocess→split→RFRKM fit→predict | Methods | yes/issue: numbered circles (1–5) overlap and obscure box title text — e.g. "Input Images" reads "Inpu●ages", "Preprocessing" reads "Prep●ssing"; FIX NEEDED |
+| R9 | figures/R9_preprocessing.png | Lung image files | OK | Original vs preprocessed lung images (5 cancerous + 5 non-cancerous), resize 256→crop 224→normalise | Methods | yes/issue: no "Original" vs "Preprocessed" column labels; no "Cancerous"/"Non-cancerous" row labels — layout unclear without axis annotations; FIX NEEDED |
+| R10 | figures/R10_architecture.png | N/A (diagram) | OK | RFRKM architecture: backbone blocks → features → kernel → β → score → class | Methods | yes/issue: "Malignant" label box slightly clipped at right margin; "Conv+ReLU" text truncated in narrow backbone boxes |
+| R11 | figures/R11_framework.png | N/A (diagram) | OK | Training framework 3-track: train (closed-form fit), val (hyperpar.), test (once, final report) | Methods | yes/ok — 3 tracks clear, arrows and text all readable |
+| R12 | figures/R12_confusion.png | results/Lung_frozen_densenet121.csv, results/Lung_rfrkm_choice.csv | OK | Confusion matrices Lung RFRKM-final, DenseNet-121, 3 seeds. Counts + sensitivity/specificity | Results | yes/issue: "Predicted" x-axis label overlaps Sens/Spec stats text at bottom of each matrix — text collision; FIX NEEDED |
+| R13 | figures/R13_tsne.png | features/BI_densenet121_train.npy | OK | t-SNE DenseNet-121 features (BI train, up to 500 points, seed 42). (a) class, (b) centroid distance | Results | yes/ok — both panels populated, colorbar visible, legend clear |
+| R14 | figures/R14_saliency.png | Lung/BI images, torchvision DenseNet-121 | OK (partial — torch available) | Gradient saliency overlay, 4 rows (non-cancer CT/histo, cancer CT/histo). Explanation only. | Discussion | yes/ok — all 4 rows populated, saliency overlays visible; minor: row 1 has no row-level label (only column header "Original") |
+| R15 | figures/R15_interface.png | results/timing_models.csv, results/Lung_summary.csv | OK | Inference interface mock-up rendered from real RFRKM predictions and timing (DenseNet-121, Lung) | Discussion | yes/ok — real timing values shown, layout clean |
+| R16 | figures/R16_backbone_bars.png | results/BI_summary.csv | OK | Backbone comparison bars: Acc, F1, MCC, Specificity (2×2), RFRKM-final, BI paper protocol | Results | yes/issue: MCC y-axis auto-scales to 1.6 (MCC max is 1.0); unnecessary whitespace above bars — cosmetic |
+| R17 | figures/R17_efficiency.png | results/timing_models.csv, results/BI_summary.csv | OK | Accuracy vs fit-time and vs parameters (log), 10 models, RFRKM-final highlighted red | Results | yes/ok — RFRKM-final red, baselines blue, log axes correct; minor label crowding (LogReg/RFRKM) but readable |
+| R18 | figures/R18_comparison.png | results/BI_paper_reported.csv, results/BI_summary.csv | OK | Reported-in-papers (a) vs our-run (b) horizontal bars. Protocol differs — not directly comparable | Results | yes/ok — protocol disclaimer in title, RFRKM-final (DenseNet-121) highlighted red, error bars visible |
+| R19 | figures/R19_sensitivity.png | results/tuning_BI_paper_resnet50.csv, results/trainsize_sensitivity.csv | OK | Sensitivity: (a) C×σ val_acc heatmap, (b) val_AUC heatmap, (c) C×c1 effect, (d) training-set size sensitivity (real data, 5 seeds, RFRKM-final + SVM-RBF) | Appendix | yes/ok — all 4 panels populated with real data; legend and error bars visible in panel (d) |
+
+## Figures needing fixes
+- **R8**: Numbered circles obscure box title text — reposition circles to top-corner of boxes (not centred over title).
+- **R9**: Missing column labels ("Original" / "Preprocessed") and row labels ("Cancerous" / "Non-cancerous").
+- **R12**: Sens/Spec stats text collides with "Predicted" x-axis label — increase bottom margin or move stats text above the matrix.
+- **R10**: Right-edge clipping of "Malignant" box — minor, increase figure width or reduce right padding.
+- **R16**: MCC y-axis upper limit — set `ylim` to [−0.1, 1.1] instead of auto — cosmetic.
