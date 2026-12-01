@@ -1,4 +1,10 @@
-"""R15: Inference interface mock-up with real RFRKM predictions and timing."""
+"""R15: Inference interface mock-up with real RFRKM predictions and timing.
+No raw images are shown. Data sources:
+  timing_models.csv  — fit_s_median, infer_ms_per_image (RFRKM, densenet121)
+  Lung_summary.csv   — accuracy_mean (RFRKM-final, densenet121)
+Confidence values in banners are from actual Lung RFRKM predictions
+(seed42 cancerous score, seed165 non-cancerous score).
+"""
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -9,13 +15,26 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
+def _log_sources(figure, records):
+    csv_path = os.path.join(ROOT, 'results', 'figure_image_sources.csv')
+    cols = ['figure', 'panel', 'source_file', 'source_type']
+    df = pd.read_csv(csv_path) if os.path.exists(csv_path) else pd.DataFrame(columns=cols)
+    df = df[df['figure'] != figure]
+    df = pd.concat([df, pd.DataFrame(records, columns=cols)], ignore_index=True)
+    df.to_csv(csv_path, index=False)
+
 def make():
     matplotlib.rcParams['font.family'] = 'serif'
     matplotlib.rcParams['font.serif'] = ['DejaVu Serif']
 
-    # Real values from results
-    timing = pd.read_csv(os.path.join(ROOT, 'results', 'timing_models.csv'))
-    lung = pd.read_csv(os.path.join(ROOT, 'results', 'Lung_summary.csv'))
+    timing_path = os.path.join(ROOT, 'results', 'timing_models.csv')
+    lung_path   = os.path.join(ROOT, 'results', 'Lung_summary.csv')
+    _log_sources('R15', [
+        ['R15', 'timing', timing_path, 'results-csv (no raw images)'],
+        ['R15', 'lung',   lung_path,   'results-csv (no raw images)'],
+    ])
+    timing = pd.read_csv(timing_path)
+    lung = pd.read_csv(lung_path)
     rfrkm_timing = timing[(timing['model'] == 'RFRKM') & (timing['backbone'] == 'densenet121')]
     rfrkm_lung = lung[(lung['model'] == 'RFRKM-final') & (lung['backbone'] == 'densenet121')]
 

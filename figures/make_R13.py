@@ -1,19 +1,37 @@
-"""R13: t-SNE of DenseNet-121 features (BI train). Panel (a) class, (b) density."""
+"""R13: t-SNE of DenseNet-121 features (BI train). Panel (a) class, (b) density.
+No raw images loaded; source data: features/BI_densenet121_train.npy.
+"""
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
+def _log_sources(figure, records):
+    csv_path = os.path.join(ROOT, 'results', 'figure_image_sources.csv')
+    cols = ['figure', 'panel', 'source_file', 'source_type']
+    df = pd.read_csv(csv_path) if os.path.exists(csv_path) else pd.DataFrame(columns=cols)
+    df = df[df['figure'] != figure]
+    df = pd.concat([df, pd.DataFrame(records, columns=cols)], ignore_index=True)
+    df.to_csv(csv_path, index=False)
+
 def make():
     matplotlib.rcParams['font.family'] = 'serif'
     matplotlib.rcParams['font.serif'] = ['DejaVu Serif']
 
-    X = np.load(os.path.join(ROOT, 'features', 'BI_densenet121_train.npy'))
-    y = np.load(os.path.join(ROOT, 'features', 'BI_densenet121_train_labels.npy'))
+    feat_path   = os.path.join(ROOT, 'features', 'BI_densenet121_train.npy')
+    labels_path = os.path.join(ROOT, 'features', 'BI_densenet121_train_labels.npy')
+    X = np.load(feat_path)
+    y = np.load(labels_path)
+    _log_sources('R13', [
+        ['R13', 'features', feat_path,   'feature-npy (no raw images)'],
+        ['R13', 'labels',   labels_path, 'feature-npy (no raw images)'],
+    ])
+    print(f"  R13 source: {feat_path}  ({len(X)} samples)")
 
     # Subsample if large (max 500 for speed)
     rng = np.random.RandomState(42)

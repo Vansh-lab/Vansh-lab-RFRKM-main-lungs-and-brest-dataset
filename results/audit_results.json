@@ -328,7 +328,7 @@
   "ok": true,
   "detail": "found: []"
  },
- "figure scripts: no np.random image generation or stand-in/dummy/mock string literals": {
+ "figure scripts: no placeholder/stand-in/dummy/np.random.rand/except-imshow-fallback": {
   "ok": true,
   "detail": "found: []"
  },

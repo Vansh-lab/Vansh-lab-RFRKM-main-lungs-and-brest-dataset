@@ -241,17 +241,28 @@ _placeholder_hits = [w for w in _placeholder_words if w.lower() in tex.lower() o
 chk("no placeholder/TODO/TBD/VERIFY/lorem tokens in main.tex or supplement.tex", not _placeholder_hits, f"found: {_placeholder_hits}")
 _fig_scripts = glob.glob(f"{ROOT}/figures/make_R*.py")
 _synth_hits = []
-# np.random.rand/randn/randint used to CREATE image data (RandomState for seeding is OK)
-_synth_img_pat = re.compile(r"np\.random\.(rand|randn|randint)\(")
-# string literals implying synthetic stand-in image content
-_synth_str_pat = re.compile(r'''["'](?:stand-in|dummy image|mock image|synthetic image)["']''')
+# (a) placeholder( call
+_p_placeholder = re.compile(r'\bplaceholder\s*\(')
+# (b) stand-in / dummy / mock image as string literal
+_p_strings = re.compile(r'''["'](stand-in|dummy image|mock image|synthetic image)["']''')
+# (c) np.random.rand/randn/randint (not RandomState) used for image data
+_p_np_rand = re.compile(r'np\.random\.(rand|randn|randint)\s*\(')
+# (d) bare except block that falls back to imshow / set_facecolor / add_patch within 8 lines
+_p_except_fallback = re.compile(
+    r'^\s*except[^:]*:[ \t]*(?:#[^\n]*)?\n(?:[ \t]+[^\n]*\n){0,7}[ \t]+[^\n]*'
+    r'(?:\.imshow\s*\(|\.set_facecolor\s*\(|\.add_patch\s*\()',
+    re.MULTILINE)
 for _fpath in sorted(_fig_scripts):
     _src = open(_fpath, encoding="utf-8", errors="ignore").read()
-    if _synth_img_pat.search(_src):
-        _synth_hits.append(f"{os.path.basename(_fpath)}: np.random image generation")
-    if _synth_str_pat.search(_src):
-        _synth_hits.append(f"{os.path.basename(_fpath)}: stand-in/dummy/mock string literal")
-chk("figure scripts: no np.random image generation or stand-in/dummy/mock string literals", not _synth_hits, f"found: {_synth_hits}")
+    if _p_placeholder.search(_src):
+        _synth_hits.append(f"{os.path.basename(_fpath)}: placeholder( call found")
+    if _p_strings.search(_src):
+        _synth_hits.append(f"{os.path.basename(_fpath)}: stand-in/dummy/mock image literal")
+    if _p_np_rand.search(_src):
+        _synth_hits.append(f"{os.path.basename(_fpath)}: np.random.rand/randn/randint")
+    if _p_except_fallback.search(_src):
+        _synth_hits.append(f"{os.path.basename(_fpath)}: except-block with imshow/set_facecolor/add_patch fallback")
+chk("figure scripts: no placeholder/stand-in/dummy/np.random.rand/except-imshow-fallback", not _synth_hits, f"found: {_synth_hits}")
 if _lung_done: chk("Lung: duplicate finding and the clean-subset analysis are in the paper and labelled post hoc", ("post-hoc" in tex or "post hoc" in tex) and "tab:lung_clean" in tex and "byte-identical" in tex)
 json.dump(OUT, open(f"{ROOT}/results/audit_results.json", "w"), indent=1, default=str)
 print("\nFAILED:" if issues else "\nALL CHECKS PASSED", issues if issues else "")
