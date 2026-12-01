@@ -13,7 +13,10 @@ def make(ctx):
         L = [r"\begin{table*}[t]", r"\centering", r"\caption{All metrics, " + SETLONG[setting] + " features, " + BBN[bb] + ", " + proto + r"; mean$\pm$std. Percent metrics in \%.}",
              r"\label{tab:all_" + f"{setting}_{protocol}_{bb}" + "}", r"\tiny", r"\begin{tabular}{l" + "c" * len(cols) + "}", r"\toprule", "Model & " + " & ".join(c[1] for c in cols) + r" \\", r"\midrule"]
         for m in ["RFRKM", "RFRKM-scaled", "RFRKM-final", "SVM-RBF", "SVM-linear", "LogReg", "RandomForest", "KNN", "Ridge", "RVFL"]:
-            r = srow(setting, protocol, bb, m); L.append(f"{m} & " + " & ".join(PM(r[c + "_mean"], r[c + "_std"], d) for c, _, d in cols) + r" \\")
+            r = srow(setting, protocol, bb, m)
+            shade = r"\rfrkmrow " if m == "RFRKM-final" else ""
+            label = "RFRKM-final (proposed)" if m == "RFRKM-final" else m
+            L.append(shade + f"{label} & " + " & ".join(PM(r[c + "_mean"], r[c + "_std"], d) for c, _, d in cols) + r" \\")
         L += [r"\bottomrule", r"\end{tabular}", r"\end{table*}"]; return "\n".join(L)
 
     def holm_all():

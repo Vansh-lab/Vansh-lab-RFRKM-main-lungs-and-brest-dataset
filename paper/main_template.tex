@@ -1,31 +1,92 @@
-\documentclass[journal]{IEEEtran}
-\usepackage{amsmath,amssymb}
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[top=2.0cm,bottom=2.5cm,left=1.9cm,right=1.9cm]{geometry}
+\usepackage{amsmath}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{xcolor}
+\usepackage{colortbl}
 \usepackage{cite}
 \usepackage{url}
+\usepackage{fancyhdr}
+\usepackage[framemethod=default]{mdframed}
+\usepackage{enumitem}
+\usepackage[labelfont=bf,labelsep=period,font=small]{caption}
+\usepackage{microtype}
+\renewcommand{\figurename}{Fig.}
 \newcommand{\pending}[1]{\textcolor{red}{\textit{[PENDING: #1]}}}
 \newcommand{\verify}{\textcolor{red}{[VERIFY]}}
 \hyphenation{RFRKM}
-
+%% Section numbering: 1. / 1.1.
+\renewcommand{\thesection}{\arabic{section}.}
+\renewcommand{\thesubsection}{\arabic{section}.\arabic{subsection}.}
+%% Running header (page 2+); plain style for page 1
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small\itshape RFRKM on deep image features: a controlled evaluation}
+\fancyfoot[C]{\small\thepage}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\AtBeginDocument{\thispagestyle{plain}}
+%% RFRKM table row shading
+\definecolor{rfrkm@bg}{RGB}{215,228,245}
+\newcommand{\rfrkmrow}{\rowcolor{rfrkm@bg}}
+%% Paper title for supplement extraction (not typeset here)
+\title{Random Feature-Driven Restricted Kernel Machines on Deep Image Features: A Controlled Evaluation for Medical Image Classification}
 \begin{document}
 
-\title{Random Feature-Driven Restricted Kernel Machines on Deep Image Features: A Controlled Evaluation for Medical Image Classification}
-\author{\IEEEauthorblockN{[Author names and affiliations to be added]}}
-\maketitle
+\thispagestyle{plain}
+\twocolumn[{%%
+\centering
+{\Large\bfseries Random Feature-Driven Restricted Kernel Machines on Deep Image Features: A Controlled Evaluation for Medical Image Classification}\\[6pt]
+{\normalsize [Author names and affiliations to be added]}
+\vspace{8pt}
 
-\begin{abstract}
+\noindent\rule{\textwidth}{0.4pt}
+\vspace{6pt}
+
+\begin{mdframed}[linewidth=0.8pt,innertopmargin=5pt,innerbottommargin=5pt,
+                  innerleftmargin=8pt,innerrightmargin=8pt,
+                  skipabove=0pt,skipbelow=0pt]
+\textbf{HIGHLIGHTS}
+\begin{itemize}[topsep=1pt,itemsep=0pt,leftmargin=14pt,label=\textbullet]
+\item RFRKM and seven baselines get identical features, splits and 60 tuning configurations.
+\item Only the product $Cc_1$ matters; a $1/\sqrt{d}$-scaled variant is chosen on validation data only.
+\item RFRKM-final is competitive but not significantly better than the best baseline on breast images.
+\item Lung images saturate near 100\% accuracy; exact duplicates are present in the test split.
+\end{itemize}
+\end{mdframed}
+\vspace{6pt}
+
+\noindent\rule{\textwidth}{0.4pt}
+\vspace{6pt}
+
+\noindent
+\begin{minipage}[t]{0.26\textwidth}
+\raggedright
+\textbf{KEYWORDS}\\[5pt]
+restricted kernel machines\\
+random features\\
+kernel ridge regression\\
+histopathology\\
+transfer learning\\
+model comparison
+\end{minipage}%
+\hfill%
+\begin{minipage}[t]{0.72\textwidth}
+\raggedright
+\textbf{ABSTRACT}\\[5pt]
 Random feature-driven restricted kernel machines (RFRKM) were proposed for hyperspectral image classification, and their behaviour on features of medical images has not been examined. We study the public RFRKM implementation as a closed-form classification head on features of convolutional networks (ResNet-50, EfficientNet-B0, DenseNet-121; frozen or fine-tuned) for benign-versus-malignant breast histology: Bioimaging2015 (BI, 285 images) and BreakHis (7{,}909 images, 82 patients, four magnifications). RFRKM and seven standard baselines receive identical features, splits and 60 tuning configurations; tuning uses training or validation data only and the test set is used once per run. BI is evaluated with the given 249/36 split and with a 5$\times$2 repeated cross-validation that repeats fine-tuning inside every fold; BreakHis is evaluated with a patient-wise 3:1:1 split in which no patient is shared between training, validation and test (five splits), and separately with a random image-level split. We also show that only the product $Cc_1$ of two regularisation parameters matters and that, on standardized features with more than 1000 dimensions, the linear kernel term dominates the RBF term; this motivates a $1/\sqrt{d}$-scaled variant chosen against the original on validation data only. On BI with frozen DenseNet-121 features RFRKM reaches @@accm|frozen|robust|densenet121|RFRKM-final@@\% accuracy, statistically tied with the best baseline SVM-RBF. On BreakHis (patient-wise, frozen features) its mean accuracy is @@bhaccm|patient|densenet121|RFRKM-final@@\% with DenseNet-121 (best baseline @@bhbest|patient|densenet121@@: @@bhbestacc|patient|densenet121@@\%), @@bhaccm|patient|resnet50|RFRKM-final@@\% with ResNet-50 and @@bhaccm|patient|efficientnet_b0|RFRKM-final@@\% with EfficientNet-B0; it is never significantly better than the best baseline, and it ranks @@bhpos|patient|efficientnet_b0@@ of 8 on EfficientNet-B0. RFRKM fits 249 samples in under a second without back-propagation. On lung images (17{,}461, frozen features, own 35/35/30 split) all eight heads reach @@lgminacc@@--@@lgmaxacc@@\% mean accuracy (DenseNet-121: RFRKM-final @@lgaccm|densenet121|RFRKM-final@@\%, SVM-RBF @@lgaccm|densenet121|SVM-RBF@@\%, statistically tied); the comparison is saturated, and @@lgduprange|exactpct|min@@--@@lgduprange|exactpct|max@@\% of the test images have a byte-identical copy in the training or validation part.
-\end{abstract}
+\end{minipage}
+\vspace{10pt}
 
-\begin{IEEEkeywords}
-restricted kernel machines, random features, kernel ridge regression, histopathology, transfer learning, model comparison
-\end{IEEEkeywords}
+\noindent\rule{\textwidth}{0.4pt}
+\vspace{12pt}
+}]
 
 \section{Introduction}
-\IEEEPARstart{C}{omputer-aided} diagnosis from histopathology and radiology images is dominated by convolutional networks that are either trained end to end or used as feature extractors \cite{litjens2017,yosinski2014,razavian2014}. Once a network has produced a feature vector for every image, the final classifier can be any learner. Kernel methods are a natural choice in the small-sample regime that is typical for medical data, because their solution is available in closed form and they have few hyperparameters \cite{scholkopf2002,suykens2002}. Restricted kernel machines (RKM) \cite{suykens2017} derive kernel models from a duality that resembles a restricted Boltzmann machine, and Quadir \emph{et al.}\ combined this view with random features for hyperspectral image classification \cite{quadir2026}. Random-feature and random-weight networks have a long history \cite{schmidt1992,pao1992,igelnik1995,huang2006,rahimi2007}. Whether such a head is competitive on deep features of medical images has, to our knowledge, not been tested under a protocol that gives every competitor the same data and tuning effort.
+Computer-aided diagnosis from histopathology and radiology images is dominated by convolutional networks that are either trained end to end or used as feature extractors \cite{litjens2017,yosinski2014,razavian2014}. Once a network has produced a feature vector for every image, the final classifier can be any learner. Kernel methods are a natural choice in the small-sample regime that is typical for medical data, because their solution is available in closed form and they have few hyperparameters \cite{scholkopf2002,suykens2002}. Restricted kernel machines (RKM) \cite{suykens2017} derive kernel models from a duality that resembles a restricted Boltzmann machine, and Quadir \emph{et al.}\ combined this view with random features for hyperspectral image classification \cite{quadir2026}. Random-feature and random-weight networks have a long history \cite{schmidt1992,pao1992,igelnik1995,huang2006,rahimi2007}. Whether such a head is competitive on deep features of medical images has, to our knowledge, not been tested under a protocol that gives every competitor the same data and tuning effort.
 
 Comparisons in the medical-image literature can be hard to interpret when baselines are tuned differently from the proposed model or when only a single split of a small test set is reported. Two recent examples that motivate our choice of data are ResQ, a hybrid classical--quantum network for breast cancer images \cite{guha2025}, and Distill-FusionNet, a distilled lightweight network for lung cancer \cite{tomal2026}. Both are trained networks evaluated on their own splits. A closed-form kernel head on (frozen or fine-tuned) features is a cheap alternative, and it is useful to know when it is enough.
 
@@ -109,7 +170,7 @@ Building $K$ costs $O(N^2 d)$, solving the system $O(N^3)$, and storing $K$ take
 
 \section{Experimental Setup}\label{sec:setup}
 \subsection{Datasets}
-\textbf{Bioimaging2015 (BI)} consists of 285 H\&E breast histology images of $2048\times1536$ pixels with two classes (benign and malignant). The folders we used contain 249 training images (124 benign, 125 malignant) and 36 test images (18 per class); there is no validation split. \textbf{BreakHis} \cite{spanhol2016} contains 7{,}909 images of 82 patients (24 benign, 58 malignant; every patient has a single class) at four magnifications (40$\times$, 100$\times$, 200$\times$, 400$\times$). The patient is read from the file name (file names have the form SOB-type-subtype-year-slide-magnification-number); we build, for each of five seeds, a patient-wise split with about 60\%/20\%/20\% of the \emph{patients} for training/validation/test (stratified by class, i.e.\ roughly 3:1:1; 49, 16 and 17 patients), the same patients for all four magnifications, and the code asserts that the three sets share no patient. This split differs from the exact split of the ResQ paper \cite{guha2025}, which we do not have; its numbers are listed separately (Section~\ref{sec:results}). As a secondary protocol (patients overlap between training and test, which makes the task easier) we also use a random image-level 3:1:1 split. A \textbf{lung cancer dataset} (used by \cite{tomal2026}) contains 17{,}461 images in two classes (11{,}584 cancerous, 5{,}877 non-cancerous). We reproduce the notebooks' 35/35/30 split \emph{sizes} (6{,}111/6{,}111/5{,}239) with the notebooks' own code and seed 42 (the notebooks' seed; seeds 70 and 165 are our addition -- the Distill-FusionNet paper uses them as training seeds on one fixed partition), but the image assignment differs because the notebooks' split depends on an unrecoverable file-system order (Section~\ref{sec:lung}); we therefore use frozen ImageNet features only and do not use the released teacher. Positive class is always malignant (cancerous).
+\textbf{Bioimaging2015 (BI)}\footnote{Available at \url{https://bioimaging.inesctec.pt/challenge.html}.} consists of 285 H\&E breast histology images of $2048\times1536$ pixels with two classes (benign and malignant). The folders we used contain 249 training images (124 benign, 125 malignant) and 36 test images (18 per class); there is no validation split. \textbf{BreakHis}\footnote{Available at \url{https://web.inf.ufpr.br/vri/databases/breast-cancer-histopathological-database-breakhis/}.} \cite{spanhol2016} contains 7{,}909 images of 82 patients (24 benign, 58 malignant; every patient has a single class) at four magnifications (40$\times$, 100$\times$, 200$\times$, 400$\times$). The patient is read from the file name (file names have the form SOB-type-subtype-year-slide-magnification-number); we build, for each of five seeds, a patient-wise split with about 60\%/20\%/20\% of the \emph{patients} for training/validation/test (stratified by class, i.e.\ roughly 3:1:1; 49, 16 and 17 patients), the same patients for all four magnifications, and the code asserts that the three sets share no patient. This split differs from the exact split of the ResQ paper \cite{guha2025}, which we do not have; its numbers are listed separately (Section~\ref{sec:results}). As a secondary protocol (patients overlap between training and test, which makes the task easier) we also use a random image-level 3:1:1 split. A \textbf{lung cancer dataset}\footnote{Lung and colon histopathological image dataset, available at \url{https://www.kaggle.com/datasets/andrewmvd/lung-and-colon-cancer-histopathological-images}.} (used by \cite{tomal2026}) contains 17{,}461 images in two classes (11{,}584 cancerous, 5{,}877 non-cancerous). We reproduce the notebooks' 35/35/30 split \emph{sizes} (6{,}111/6{,}111/5{,}239) with the notebooks' own code and seed 42 (the notebooks' seed; seeds 70 and 165 are our addition -- the Distill-FusionNet paper uses them as training seeds on one fixed partition), but the image assignment differs because the notebooks' split depends on an unrecoverable file-system order (Section~\ref{sec:lung}); we therefore use frozen ImageNet features only and do not use the released teacher. Positive class is always malignant (cancerous).
 
 \begin{table}[t]
 \centering
@@ -151,7 +212,7 @@ Baselines (scikit-learn \cite{pedregosa2011}): SVM with RBF kernel, linear SVM, 
 \toprule
 Model & Space \\
 \midrule
-RFRKM, RFRKM-scaled & $C\in10^{[-6,4]}$, $c_1\in10^{[-6,2]}$, $\sigma\in2^{[-4,14]}$ (grid, 60 sampled) \\
+\rfrkmrow RFRKM (proposed), RFRKM-scaled & $C\in10^{[-6,4]}$, $c_1\in10^{[-6,2]}$, $\sigma\in2^{[-4,14]}$ (grid, 60 sampled) \\
 SVM-RBF & $C\sim$ loguniform$[10^{-2},10^{4}]$, $\gamma\sim$ loguniform$[10^{-6},10^{-1}]$ \\
 SVM-linear, LogReg & $C\sim$ loguniform$[10^{-6},10^{2}]$ \\
 Ridge & $\alpha\sim$ loguniform$[10^{-3},10^{6}]$ \\

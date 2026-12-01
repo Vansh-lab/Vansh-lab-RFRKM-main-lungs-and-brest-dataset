@@ -121,7 +121,9 @@ def results_table(setting, protocol, bbs, label, caption):
         for b in bbs:
             r = srow(setting, protocol, b, m); a = PM(r.accuracy_mean, r.accuracy_std); a = f"\\textbf{{{a}}}" if m == best[b] else a
             cells += [a, f"{r.roc_auc_mean:.3f}"]
-        L.append((("\\midrule\n" if m == "SVM-RBF" else "") + f"{m} & " + " & ".join(cells) + " \\\\"))
+        shade = "\\rfrkmrow " if m == "RFRKM-final" else ""
+        label = "RFRKM-final (proposed)" if m == "RFRKM-final" else m
+        L.append((("\\midrule\n" if m == "SVM-RBF" else "") + shade + f"{label} & " + " & ".join(cells) + " \\\\"))
     L += ["\\bottomrule", "\\end{tabular}", "\\end{table*}"]
     return "\n".join(L)
 
@@ -204,14 +206,14 @@ def make_supplement(t, blocks):
     pre = t[:t.index("\\begin{document}")]; title = re.search(r"\\title\{(.*)\}", t).group(1)
     err = blocks["error"].replace("\\section{Feature Space and Error Analysis}\\label{sec:error}", "\\subsection{Feature space and error analysis}\\label{sec:error}", 1)
     head = ("\\makeatletter\\renewcommand{\\thefigure}{S\\arabic{figure}}\\renewcommand{\\thetable}{S\\arabic{table}}\\makeatother\n"
-            "\\title{Supplementary Material: " + title + "}\n\\author{\\IEEEauthorblockN{[Author names and affiliations to be added]}}\n\\maketitle\n"
+            "\\title{Supplementary Material: " + title + "}\n\\author{[Author names and affiliations to be added]}\n\\maketitle\n"
             "\\noindent This supplement holds the figures and tables that were moved out of the main paper to respect its page limit. Every number comes from the result files of the project (\\texttt{results/*.csv}) through the same scripts as the main paper; nothing here was tuned or selected differently.\n\n")
     figs = "\\section{Additional figures}\\label{sec:suppfig}\n"
     if "roc" in blocks: figs += "\\subsection{ROC and precision--recall curves, score distribution}\n" + blocks["roc"] + "\n"
     if "confusion" in blocks: figs += "\\subsection{Confusion matrices}\n" + blocks["confusion"] + "\n"
     figs += blocks["radar"] + "\n"
     if "lungfig" in blocks: figs += "\\subsection{Lung: reported versus our accuracy}\n" + blocks["lungfig"] + "\n"
-    return pre + "\\begin{document}\n" + head + figs + err + "\n\\appendices\n" + blocks["appendices"] + "\n\\end{document}\n"
+    return pre + "\\begin{document}\n" + head + figs + err + "\n\\appendix\n" + blocks["appendices"] + "\n\\end{document}\n"
 
 
 def supp_fig_numbers(supp_t):
