@@ -1,0 +1,3 @@
+accuracy,balanced_acc,precision,recall,sensitivity,specificity,f1,gmean,mcc,roc_auc,pr_auc,tp,tn,fp,fn,train_time,infer_time,backbone,split,n,note
+92.36947791164658,92.38709677419354,96.49122807017544,88.0,88.0,96.7741935483871,92.05020920502092,92.28287507581277,0.8507661582521749,0.9683225806451614,0.9504094291086516,110,120,4,15,,,ft-resnet50,train,249,"fine-tuned CNN with its own linear head (reference, not an RFRKM/baseline result)"
+75.0,75.0,76.47058823529412,72.22222222222221,72.22222222222221,77.77777777777779,74.28571428571428,74.94854201795579,0.5007733956671915,0.8240740740740741,0.8209357444356173,13,14,4,5,,,ft-resnet50,test,36,"fine-tuned CNN with its own linear head (reference, not an RFRKM/baseline result)"

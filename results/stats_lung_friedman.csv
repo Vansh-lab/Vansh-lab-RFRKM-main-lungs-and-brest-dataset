@@ -1,0 +1,2 @@
+n_blocks,k_models,friedman_chi2,friedman_p,note
+9,8,44.617808219178066,1.6222267723273038e-07,blocks = 3 seeds x 3 backbones; test images reused and seeds share training data -> not independent

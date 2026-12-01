@@ -1,0 +1,8 @@
+ref,other,n_blocks,mean_diff_acc,wins,ties,losses,wilcoxon_p,holm_p_7,significant_after_holm_005,note
+RFRKM-final,SVM-RBF,9,-0.033933532692834154,1,2,6,0.078125,0.1171875,False,blocks = 3 seeds x 3 backbones; test images reused and seeds share training data -> not independent
+RFRKM-final,SVM-linear,9,0.08271298593879174,8,0,1,0.0078125,0.03125,True,blocks = 3 seeds x 3 backbones; test images reused and seeds share training data -> not independent
+RFRKM-final,LogReg,9,0.08059214014549178,9,0,0,0.00390625,0.02734375,True,blocks = 3 seeds x 3 backbones; test images reused and seeds share training data -> not independent
+RFRKM-final,RandomForest,9,0.23117219146996446,9,0,0,0.00390625,0.02734375,True,blocks = 3 seeds x 3 backbones; test images reused and seeds share training data -> not independent
+RFRKM-final,KNN,9,0.044537761659349764,6,0,3,0.05859375,0.1171875,False,blocks = 3 seeds x 3 backbones; test images reused and seeds share training data -> not independent
+RFRKM-final,Ridge,9,0.10816313545842604,8,1,0,0.0078125,0.03125,True,blocks = 3 seeds x 3 backbones; test images reused and seeds share training data -> not independent
+RFRKM-final,RVFL,9,0.06574621959237466,9,0,0,0.00390625,0.02734375,True,blocks = 3 seeds x 3 backbones; test images reused and seeds share training data -> not independent

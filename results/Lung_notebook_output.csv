@@ -1,0 +1,12 @@
+label,notebook,cell,model,test_acc,precision,recall,f1,auc,specificity,balanced_acc,mcc,pr_auc,tn,fp,fn,tp
+notebook_output,01 parent (fine-tuned ImageNet CNNs),2,EfficientNetB2,0.997519,0.997518,0.997519,0.997518,0.999597,,,,,3470.0,6.0,7.0,1756.0
+notebook_output,01 parent (fine-tuned ImageNet CNNs),3,ResNet50,0.990838,0.990838,0.990838,0.990828,0.999629,,,,,3460.0,16.0,32.0,1731.0
+notebook_output,01 parent (fine-tuned ImageNet CNNs),4,VGG16,0.922123,0.927369,0.922123,0.919698,0.971483,,,,,3447.0,29.0,379.0,1384.0
+notebook_output,01 parent (fine-tuned ImageNet CNNs),5,DenseNet121,0.989502,0.98955,0.989502,0.989514,0.99963,,,,,3440.0,36.0,19.0,1744.0
+notebook_output,01 parent (fine-tuned ImageNet CNNs),6,EfficientNetB0,0.997137,0.997156,0.997137,0.997139,0.999587,,,,,3462.0,14.0,1.0,1762.0
+notebook_output,02 students CNN1-CNN5 (no distillation),2,CNN1,0.973849971,0.97389938,0.973849971,0.973869913,0.996840828,0.978711162,0.971488309,0.941539484,0.994038858,,,,
+notebook_output,02 students CNN1-CNN5 (no distillation),3,CNN2,0.96258828,0.96258828,0.96258828,0.96258828,0.995561575,0.971806674,0.958109803,0.916219607,0.991761906,,,,
+notebook_output,02 students CNN1-CNN5 (no distillation),4,CNN3,0.986447795,0.98643653,0.986447795,0.986437295,0.998281221,0.99136939,0.984056788,0.969615001,0.995700367,,,,
+notebook_output,02 students CNN1-CNN5 (no distillation),5,CNN4,0.9872113,0.987209591,0.9872113,0.987210406,0.999184424,0.990506329,0.98561051,0.971356869,0.998319285,,,,
+notebook_output,02 students CNN1-CNN5 (no distillation),6,CNN5,0.992555831,0.992631555,0.992555831,0.992568602,0.99907542,0.990794016,0.993411756,0.983443222,0.997926529,,,,
+notebook_output,"03 KD CNN3 (T=2, alpha=0.5)",0,KD-CNN3 student,0.988929,0.989023,0.988929,0.988949,0.998327,0.987917,0.989421,0.975357,0.993572,,,,

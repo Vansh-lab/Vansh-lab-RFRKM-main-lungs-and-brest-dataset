@@ -1,0 +1,8 @@
+label,item,value,pdf_page
+reported_in_paper,unseen-test accuracy of the final distilled student (%),99.58,1
+reported_in_paper,test sensitivity (%),99.6,1
+reported_in_paper,test specificity (%),99.55,1
+reported_in_paper,validation AUC of the selected configuration (%),99.92,1
+reported_in_paper,student scale (million parameters),0.105,15
+reported_in_paper,split stated: train/val/test = 70/15/15 %,,4
+reported_in_paper,"seeds stated: 42, 70, 165",,8

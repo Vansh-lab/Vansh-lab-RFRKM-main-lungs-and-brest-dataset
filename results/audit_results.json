@@ -1,0 +1,331 @@
+{
+ "summary files equal recomputation from raw per-run CSVs": {
+  "ok": true,
+  "detail": "100 (protocol, backbone, model) groups, 0 mismatches"
+ },
+ "run counts: paper 5 seeds, robust 10 folds for every backbone": {
+  "ok": true,
+  "detail": "{('paper', 'densenet121'): 5, ('paper', 'efficientnet_b0'): 5, ('paper', 'ft-densenet121'): 5, ('paper', 'ft-resnet50'): 5, ('paper', 'resnet50'): 5, ('robust', 'densenet121'): 10, ('robust', 'efficientnet_b0'): 10, ('robust', 'ft-densenet121'): 10, ('robust', 'ft-resnet50'): 10, ('robust', 'resnet50'): 10}"
+ },
+ "no NaN in accuracy/AUC": {
+  "ok": true,
+  "detail": ""
+ },
+ "BI counts 249 (124/125) train, 36 (18/18) test, 285 pooled (142/143)": {
+  "ok": true,
+  "detail": ""
+ },
+ "median squared distance 3881 -> 1.89 after scaling": {
+  "ok": true,
+  "detail": "(3880.6, 1.895)"
+ },
+ "mean |XX^T| off-diagonal ~285; Frobenius ratio RBF/XX^T ~0.1%": {
+  "ok": true,
+  "detail": "(285.3, 0.00106)"
+ },
+ "32 verification runs, identical predictions, max rel diff 1.1e-11": {
+  "ok": true,
+  "detail": "1.1382428252581495e-11"
+ },
+ "scores for (C,c1)=(10,100),(1000,1),(1,1000) agree to ~1e-14": {
+  "ok": true,
+  "detail": "1.1005085731596864e-14"
+ },
+ "paper: DenseNet-121 FP/FN 109/144 (RFRKM-final) and 112/145 (SVM-RBF)": {
+  "ok": true,
+  "detail": "([[601, 109], [144, 571]], [[598, 112], [145, 570]])"
+ },
+ "paper: extraction 1.5-2.3 min per backbone": {
+  "ok": true,
+  "detail": "{'densenet121': 2.33, 'efficientnet_b0': 1.56, 'resnet50': 2.07}"
+ },
+ "paper: ResQ Table 2 accuracy range 96-99.8, Table 4 range 84.8-95.2": {
+  "ok": true,
+  "detail": "(np.float64(96.03), np.float64(99.83), np.float64(84.75), np.float64(95.19))"
+ },
+ "paper: Distill-FusionNet 99.58 stated": {
+  "ok": true,
+  "detail": ""
+ },
+ "timing file: RFRKM keeps 510,450 numbers (ResNet-50)": {
+  "ok": true,
+  "detail": ""
+ },
+ "robust folds: train/test index sets disjoint in all 10 outer folds, every image tested 5 times": {
+  "ok": true,
+  "detail": ""
+ },
+ "tuning logs contain only validation metrics (no test columns)": {
+  "ok": true,
+  "detail": "['cfg_idx', 'model', 'params', 'protocol', 'run', 'seed', 'selected', 'tune_seconds_total', 'val_acc', 'val_auc']"
+ },
+ "select_final_rfrkm uses only val_acc / val_auc": {
+  "ok": true,
+  "detail": "inputs: val_acc, val_auc"
+ },
+ "tune() has no test-data argument": {
+  "ok": true,
+  "detail": ""
+ },
+ "fine-tuned robust features exist for all 10 folds x 2 backbones (per-fold fine-tuning)": {
+  "ok": true,
+  "detail": ""
+ },
+ "BI: no exact duplicate files between train and test (md5)": {
+  "ok": true,
+  "detail": "exact train/test duplicates 0; exact duplicates inside train 0"
+ },
+ "BI_near_duplicates_ahash16x16_hamming<=8": {
+  "test_images_with_near_train_neighbour": 0,
+  "min_hamming_per_test_image": [
+   57,
+   47,
+   56,
+   81,
+   39,
+   64,
+   92,
+   66,
+   91,
+   77,
+   86,
+   72,
+   70,
+   48,
+   68,
+   95,
+   64,
+   89,
+   36,
+   91,
+   46,
+   87,
+   41,
+   64,
+   74,
+   69,
+   80,
+   88,
+   44,
+   49,
+   74,
+   60,
+   88,
+   60,
+   62,
+   83
+  ]
+ },
+ "claim: frozen DenseNet-121 robust: significantly better than exactly 5 baselines after Holm": {
+  "ok": true,
+  "detail": "['LogReg', 'RandomForest', 'KNN', 'Ridge', 'RVFL']"
+ },
+ "claim: no baseline significantly better than RFRKM-final after Holm (all groups, both protocols)": {
+  "ok": true,
+  "detail": ""
+ },
+ "claim: vs SVM-RBF never significant after Holm": {
+  "ok": true,
+  "detail": ""
+ },
+ "claim: frozen DenseNet-121 robust: RFRKM-final has the highest mean accuracy": {
+  "ok": true,
+  "detail": "RFRKM-final"
+ },
+ "claim: paper-style overall position 6 of 8": {
+  "ok": true,
+  "detail": ""
+ },
+ "claim: fine-tuning changes accuracy by <2 points in most (16 of 18) pairs": {
+  "ok": true,
+  "detail": "16"
+ },
+ "claim: RFRKM-final within Nemenyi CD of best in 9 of 10 groups": {
+  "ok": true,
+  "detail": ""
+ },
+ "label column in BI_paper_reported.csv is reported_in_paper": {
+  "ok": true,
+  "detail": ""
+ },
+ "label column in BreakHis_paper_reported.csv is reported_in_paper": {
+  "ok": true,
+  "detail": ""
+ },
+ "label column in Lung_paper_reported.csv is reported_in_paper": {
+  "ok": true,
+  "detail": ""
+ },
+ "Lung notebook outputs labelled notebook_output (separate file)": {
+  "ok": true,
+  "detail": ""
+ },
+ "BreakHis: pooled summary equals recomputation from raw per-run CSVs": {
+  "ok": true,
+  "detail": "50 groups, 0 mismatches"
+ },
+ "BreakHis: run counts (patient frozen 20 per backbone, patient ft-resnet50 4, image resnet50 12)": {
+  "ok": true,
+  "detail": "{('image', 'resnet50'): 12, ('patient', 'densenet121'): 20, ('patient', 'efficientnet_b0'): 20, ('patient', 'ft-resnet50'): 4, ('patient', 'resnet50'): 20}"
+ },
+ "BreakHis: every run has all 9 models": {
+  "ok": true,
+  "detail": ""
+ },
+ "BreakHis: no NaN in accuracy/AUC": {
+  "ok": true,
+  "detail": ""
+ },
+ "BreakHis patient-wise: patients_overlap_train_test == 0 in every run (logged)": {
+  "ok": true,
+  "detail": ""
+ },
+ "BreakHis patient-wise: recomputed patient overlap train/val/test = 0 for 5 seeds x 4 magnifications; every part has both classes": {
+  "ok": true,
+  "detail": "overlap=0, single-class parts=0"
+ },
+ "BreakHis dataset: 7909 images, 82 patients, 4 magnifications": {
+  "ok": true,
+  "detail": "7909 images, 82 patients"
+ },
+ "BreakHis image-level: patients overlap (labelled secondary protocol)": {
+  "ok": true,
+  "detail": ""
+ },
+ "BreakHis: no exact duplicate file between test and train/validation (md5), patient-wise and image-level": {
+  "ok": true,
+  "detail": ""
+ },
+ "BreakHis: patient-wise duplicate-check table shows zero patient overlap": {
+  "ok": true,
+  "detail": ""
+ },
+ "BreakHis tuning logs contain only validation columns (no test columns)": {
+  "ok": true,
+  "detail": "['cfg_idx', 'model', 'params', 'protocol', 'run', 'seed', 'selected', 'tune_seconds_total', 'val_acc', 'val_auc']"
+ },
+ "claim: BreakHis frozen DenseNet-121: RFRKM-final has the highest mean accuracy": {
+  "ok": true,
+  "detail": "{'densenet121': 'RFRKM-final', 'resnet50': 'RVFL', 'efficientnet_b0': 'SVM-RBF', 'ft-resnet50': 'LogReg'}"
+ },
+ "claim: BreakHis frozen ResNet-50 and EfficientNet-B0: RFRKM-final is not the best by mean": {
+  "ok": true,
+  "detail": ""
+ },
+ "claim: BreakHis fine-tuned ResNet-50: best head by mean is LogReg": {
+  "ok": true,
+  "detail": "LogReg"
+ },
+ "claim: BreakHis patient-wise: significantly better than 3 baselines (DenseNet-121), 1 (ResNet-50: KNN), 0 (EfficientNet-B0)": {
+  "ok": true,
+  "detail": "{'densenet121': ['LogReg', 'RandomForest', 'KNN'], 'resnet50': ['KNN']}"
+ },
+ "claim: BreakHis: no baseline significantly better than RFRKM-final after Holm": {
+  "ok": true,
+  "detail": ""
+ },
+ "claim: BreakHis EfficientNet-B0: RFRKM-final below five baselines by mean accuracy": {
+  "ok": true,
+  "detail": ""
+ },
+ "BreakHis: Friedman rejects equality on all three frozen backbones": {
+  "ok": true,
+  "detail": ""
+ },
+ "BreakHis_paper_reported.csv contains Tables 2, 4 and 5 of ResQ only": {
+  "ok": true,
+  "detail": ""
+ },
+ "Lung: summary equals recomputation from raw per-run CSVs": {
+  "ok": true,
+  "detail": "30 groups, 0 mismatches"
+ },
+ "Lung: 3 seeds per backbone (42/70/165), 3 backbones": {
+  "ok": true,
+  "detail": "{'densenet121': 3, 'efficientnet_b0': 3, 'resnet50': 3}"
+ },
+ "Lung: every run has all 9 models": {
+  "ok": true,
+  "detail": ""
+ },
+ "Lung: no NaN in accuracy/AUC": {
+  "ok": true,
+  "detail": ""
+ },
+ "Lung: protocol column is own_split_35_35_30 (not the published split)": {
+  "ok": true,
+  "detail": ""
+ },
+ "Lung: 35/35/30 split sizes recomputed = 6111/6111/5239": {
+  "ok": true,
+  "detail": "{'train': 6111, 'val': 6111, 'test': 5239}"
+ },
+ "Lung: dataset has 17461 images, 2 classes (11584 cancerous / 5877 non-cancerous)": {
+  "ok": true,
+  "detail": ""
+ },
+ "Lung: teacher fingerprint test run and MISMATCH detected (so teacher features are correctly excluded)": {
+  "ok": true,
+  "detail": "(3469, 7, 3, 1760)"
+ },
+ "Lung: no teacher/distilled feature file or score was produced (frozen only)": {
+  "ok": true,
+  "detail": ""
+ },
+ "Lung tuning logs contain only validation columns (no test columns)": {
+  "ok": true,
+  "detail": ""
+ },
+ "claim: Lung abstract/conclusion backbone accuracies match the summary (DenseNet-121/EffNet-B0/ResNet-50 RFRKM-final)": {
+  "ok": true,
+  "detail": ""
+ },
+ "Lung: Friedman p recomputed from raw per-run accuracies equals stats_lung_friedman.csv (9 blocks)": {
+  "ok": true,
+  "detail": "(1.6222267723273038e-07, np.float64(1.622226772327304e-07), 9)"
+ },
+ "Lung: Wilcoxon + Holm p-values recomputed independently equal stats_lung_posthoc.csv": {
+  "ok": true,
+  "detail": "[np.float64(0.1172), np.float64(0.0312), np.float64(0.0273), np.float64(0.0273), np.float64(0.1172), np.float64(0.0312), np.float64(0.0273)]"
+ },
+ "Lung dup check: hashes cover all 17461 images": {
+  "ok": true,
+  "detail": ""
+ },
+ "Lung dup check: cached md5 equals md5 recomputed from the image files (150 random images)": {
+  "ok": true,
+  "detail": ""
+ },
+ "Lung dup check: exact and near-duplicate counts recomputed from the cached hashes equal lung_duplicates.csv": {
+  "ok": true,
+  "detail": ""
+ },
+ "Lung clean-subset analysis: per-run accuracies recomputed from saved predictions + duplicate mask equal Lung_clean_runs.csv, full-test accuracy equals the primary CSV": {
+  "ok": true,
+  "detail": "90 rows, 0 mismatches"
+ },
+ "Lung_notebook_output.csv labelled notebook_output; Lung_paper_reported.csv labelled reported_in_paper": {
+  "ok": true,
+  "detail": ""
+ },
+ "no unresolved placeholders / '??' / stray TAB characters / leftover split markers in main.tex and supplement.tex": {
+  "ok": true,
+  "detail": ""
+ },
+ "main.pdf has 17-18 pages (page target of the brief); the supplement holds the moved figures/tables": {
+  "ok": true,
+  "detail": "main 18 pages, supplement 6 pages"
+ },
+ "no pending markers remain in the paper; lung section consistent with whether it was run": {
+  "ok": true,
+  "detail": "pending=0, lung_run=True"
+ },
+ "paper avoids superiority wording": {
+  "ok": true,
+  "detail": "[]"
+ },
+ "Lung: duplicate finding and the clean-subset analysis are in the paper and labelled post hoc": {
+  "ok": true,
+  "detail": ""
+ }
+}

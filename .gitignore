@@ -1,0 +1,9 @@
+data/
+features/
+*.pt
+*.pth
+results/scores/
+results/scores/
+results/lung_hash_chunks/
+results/breakhis_hashes.npz
+results/bi_hashes.npz

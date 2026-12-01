@@ -1,0 +1,296 @@
+\documentclass[journal]{IEEEtran}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{cite}
+\usepackage{url}
+\newcommand{\pending}[1]{\textcolor{red}{\textit{[PENDING: #1]}}}
+\newcommand{\verify}{\textcolor{red}{[VERIFY]}}
+\hyphenation{RFRKM}
+
+\begin{document}
+\makeatletter\renewcommand{\thefigure}{S\arabic{figure}}\renewcommand{\thetable}{S\arabic{table}}\makeatother
+\title{Supplementary Material: Random Feature-Driven Restricted Kernel Machines on Deep Image Features: A Controlled Evaluation for Medical Image Classification}
+\author{\IEEEauthorblockN{[Author names and affiliations to be added]}}
+\maketitle
+\noindent This supplement holds the figures and tables that were moved out of the main paper to respect its page limit. Every number comes from the result files of the project (\texttt{results/*.csv}) through the same scripts as the main paper; nothing here was tuned or selected differently.
+
+\section{Additional figures}\label{sec:suppfig}
+\subsection{ROC and precision--recall curves, score distribution}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/F5_roc.pdf}
+\caption{Mean ROC curves over the 10 folds (shaded: $\pm$1 std) for frozen features, robust protocol.}
+\label{fig:f5}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/F6_pr.pdf}
+\caption{Mean precision--recall curves over the 10 folds (shaded: $\pm$1 std) for frozen features, robust protocol.}
+\label{fig:f6}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../figures/F16_score_distribution.pdf}
+\caption{RFRKM-final decision score on the 36 test images (paper-style, seed 0, frozen features); scores are not calibrated probabilities.}
+\label{fig:f16}
+\end{figure}
+
+\subsection{Confusion matrices}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{../figures/F7_confusion.pdf}
+\caption{Confusion matrices summed over the 10 folds (frozen features, robust protocol): RFRKM-final (top) and the baseline with the highest mean accuracy on that backbone (bottom).}
+\label{fig:f7}
+\end{figure*}
+
+\subsection{Radar chart of all metrics}
+Figure~\ref{fig:f9} shows ten metrics for the five best models per backbone. The polygons overlap strongly: all metrics of the leading models are within the fold-to-fold variation.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/F9_radar.pdf}
+\caption{Ten metrics (percent metrics divided by 100) of the five models with the highest mean accuracy per backbone, frozen features, robust protocol. The radial axis starts at 0.5.}
+\label{fig:f9}
+\end{figure*}
+
+\subsection{Lung: reported versus our accuracy}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../figures/FL2_lung_reported_vs_ours.pdf}
+\caption{Lung accuracy: the Distill-FusionNet networks (squares; fully trained/distilled, their split) next to our frozen-feature RFRKM-final (circles; our split). Not like-for-like; the x axis does not start at 0.}
+\label{fig:fl2}
+\end{figure}
+
+\subsection{Feature space and error analysis}\label{sec:error}
+Figure~\ref{fig:f15} shows t-SNE embeddings of the standardized features. The t-SNE plots are qualitative; we draw no conclusion from them beyond noting that the two classes overlap in all four embeddings, which is consistent with the moderate accuracies reported above (the fine-tuned training features come from a network that has seen those images). Figure~\ref{fig:f18} shows the test images that RFRKM-final misclassifies most often with frozen DenseNet-121 features in the paper-style protocol; 9 of the 36 test images were misclassified by RFRKM-final in at least one of the five seeds and 6 in all five seeds, and we do not attempt a clinical interpretation, which would require a pathologist. Figure~\ref{fig:f3} and Figure~\ref{fig:f4} show example images and the class balance. Sample images and class distributions of BreakHis are in \texttt{figures/FB3\_sample\_images} and \texttt{FB4\_class\_distribution}; lung figure FL1 is in the main paper, FL2 is in the supplement (Figure~\ref{fig:fl2}), and the critical-difference diagram is \texttt{figures/FL3\_lung\_cd\_diagram}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/F15_tsne.pdf}
+\caption{t-SNE of standardized BI features (frozen and fine-tuned); colour = class, marker = train/test.}
+\label{fig:f15}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{../figures/F18_error_analysis.pdf}
+\caption{BI test images most often misclassified by RFRKM-final (frozen DenseNet-121, paper-style, five seeds).}
+\label{fig:f18}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../figures/F3_sample_images.pdf}
+\caption{BI sample training images (first four per class).}
+\label{fig:f3}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\columnwidth]{../figures/F4_class_distribution.pdf}
+\caption{BI class distribution.}
+\label{fig:f4}
+\end{figure}
+
+\appendices
+\section{Full ten-metric results (robust protocol)}\label{app:allmet}
+Tables~\ref{tab:all_frozen_robust_resnet50}--\ref{tab:all_ft_robust_densenet121} list all ten metrics of the main results for the robust protocol (10 outer folds). The metrics for the paper-style protocol are in the result files (\texttt{results/BI\_summary.csv}, \texttt{results/BI\_ft\_summary.csv}).
+
+\begin{table*}[t]
+\centering
+\caption{All metrics, frozen features, ResNet-50, robust 5$\times$2 CV (10 folds); mean$\pm$std. Percent metrics in \%.}
+\label{tab:all_frozen_robust_resnet50}
+\tiny
+\begin{tabular}{lcccccccccc}
+\toprule
+Model & Acc & BalAcc & Prec & Rec & Spec & F1 & G-mean & MCC & AUC & PR-AUC \\
+\midrule
+RFRKM & 76.42$\pm$3.64 & 76.43$\pm$3.66 & 77.38$\pm$4.84 & 75.39$\pm$6.01 & 77.46$\pm$6.47 & 76.19$\pm$3.85 & 76.27$\pm$3.67 & 0.531$\pm$0.073 & 0.853$\pm$0.043 & 0.862$\pm$0.048 \\
+RFRKM-scaled & 76.98$\pm$3.58 & 76.99$\pm$3.59 & 78.06$\pm$4.43 & 75.67$\pm$6.84 & 78.31$\pm$5.76 & 76.65$\pm$4.05 & 76.82$\pm$3.60 & 0.543$\pm$0.072 & 0.852$\pm$0.036 & 0.863$\pm$0.043 \\
+RFRKM-final & 76.77$\pm$3.32 & 76.78$\pm$3.33 & 78.26$\pm$4.56 & 74.83$\pm$6.40 & 78.73$\pm$6.03 & 76.30$\pm$3.73 & 76.59$\pm$3.34 & 0.539$\pm$0.067 & 0.854$\pm$0.039 & 0.865$\pm$0.045 \\
+SVM-RBF & 77.97$\pm$2.58 & 77.97$\pm$2.59 & 78.64$\pm$4.11 & 77.63$\pm$6.92 & 78.31$\pm$6.41 & 77.86$\pm$3.11 & 77.75$\pm$2.65 & 0.563$\pm$0.051 & 0.862$\pm$0.025 & 0.877$\pm$0.024 \\
+SVM-linear & 76.35$\pm$3.89 & 76.35$\pm$3.90 & 76.64$\pm$4.08 & 76.23$\pm$6.04 & 76.48$\pm$5.10 & 76.33$\pm$4.22 & 76.26$\pm$3.94 & 0.529$\pm$0.078 & 0.845$\pm$0.035 & 0.856$\pm$0.039 \\
+LogReg & 77.62$\pm$2.83 & 77.62$\pm$2.84 & 78.39$\pm$3.95 & 76.93$\pm$6.20 & 78.31$\pm$5.87 & 77.46$\pm$3.23 & 77.45$\pm$2.89 & 0.555$\pm$0.056 & 0.861$\pm$0.028 & 0.869$\pm$0.031 \\
+RandomForest & 74.46$\pm$3.35 & 74.48$\pm$3.35 & 77.60$\pm$7.26 & 70.50$\pm$5.37 & 78.45$\pm$9.41 & 73.50$\pm$2.66 & 74.09$\pm$3.09 & 0.496$\pm$0.073 & 0.838$\pm$0.031 & 0.852$\pm$0.028 \\
+KNN & 73.41$\pm$4.06 & 73.39$\pm$4.07 & 71.85$\pm$4.06 & 77.62$\pm$5.98 & 69.15$\pm$5.88 & 74.50$\pm$4.02 & 73.15$\pm$4.08 & 0.471$\pm$0.082 & 0.822$\pm$0.038 & 0.816$\pm$0.046 \\
+Ridge & 76.91$\pm$3.51 & 76.91$\pm$3.52 & 77.49$\pm$4.58 & 76.50$\pm$5.89 & 77.32$\pm$6.10 & 76.83$\pm$3.79 & 76.77$\pm$3.56 & 0.540$\pm$0.070 & 0.856$\pm$0.039 & 0.866$\pm$0.046 \\
+RVFL & 76.07$\pm$3.48 & 76.08$\pm$3.49 & 76.85$\pm$4.33 & 75.25$\pm$6.05 & 76.90$\pm$5.91 & 75.88$\pm$3.77 & 75.93$\pm$3.51 & 0.524$\pm$0.070 & 0.850$\pm$0.043 & 0.859$\pm$0.047 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+\begin{table*}[t]
+\centering
+\caption{All metrics, frozen features, EfficientNet-B0, robust 5$\times$2 CV (10 folds); mean$\pm$std. Percent metrics in \%.}
+\label{tab:all_frozen_robust_efficientnet_b0}
+\tiny
+\begin{tabular}{lcccccccccc}
+\toprule
+Model & Acc & BalAcc & Prec & Rec & Spec & F1 & G-mean & MCC & AUC & PR-AUC \\
+\midrule
+RFRKM & 76.07$\pm$1.80 & 76.08$\pm$1.80 & 76.74$\pm$1.84 & 75.12$\pm$3.25 & 77.04$\pm$2.30 & 75.88$\pm$2.07 & 76.04$\pm$1.82 & 0.522$\pm$0.036 & 0.839$\pm$0.019 & 0.844$\pm$0.021 \\
+RFRKM-scaled & 76.77$\pm$2.25 & 76.78$\pm$2.25 & 78.07$\pm$2.86 & 74.84$\pm$3.45 & 78.73$\pm$3.60 & 76.36$\pm$2.40 & 76.72$\pm$2.28 & 0.537$\pm$0.045 & 0.845$\pm$0.024 & 0.850$\pm$0.023 \\
+RFRKM-final & 76.77$\pm$2.25 & 76.78$\pm$2.25 & 77.99$\pm$2.90 & 74.97$\pm$3.09 & 78.59$\pm$3.56 & 76.41$\pm$2.31 & 76.73$\pm$2.26 & 0.537$\pm$0.045 & 0.845$\pm$0.023 & 0.850$\pm$0.023 \\
+SVM-RBF & 76.91$\pm$2.85 & 76.92$\pm$2.86 & 78.03$\pm$3.95 & 75.39$\pm$3.38 & 78.45$\pm$4.65 & 76.63$\pm$2.79 & 76.86$\pm$2.82 & 0.540$\pm$0.058 & 0.851$\pm$0.027 & 0.852$\pm$0.027 \\
+SVM-linear & 75.09$\pm$2.34 & 75.10$\pm$2.33 & 76.06$\pm$2.74 & 73.58$\pm$3.30 & 76.62$\pm$3.27 & 74.76$\pm$2.46 & 75.05$\pm$2.34 & 0.503$\pm$0.047 & 0.833$\pm$0.021 & 0.838$\pm$0.022 \\
+LogReg & 76.56$\pm$2.49 & 76.57$\pm$2.49 & 77.45$\pm$2.85 & 75.25$\pm$3.32 & 77.89$\pm$3.32 & 76.30$\pm$2.61 & 76.53$\pm$2.51 & 0.532$\pm$0.050 & 0.844$\pm$0.020 & 0.849$\pm$0.023 \\
+RandomForest & 75.24$\pm$3.96 & 75.26$\pm$3.94 & 78.46$\pm$4.12 & 69.96$\pm$6.56 & 80.56$\pm$4.64 & 73.83$\pm$4.65 & 74.96$\pm$4.08 & 0.509$\pm$0.078 & 0.819$\pm$0.041 & 0.819$\pm$0.042 \\
+KNN & 71.09$\pm$3.89 & 71.09$\pm$3.89 & 71.59$\pm$4.73 & 70.92$\pm$6.52 & 71.27$\pm$7.22 & 71.05$\pm$4.12 & 70.89$\pm$3.98 & 0.424$\pm$0.077 & 0.744$\pm$0.059 & 0.702$\pm$0.070 \\
+Ridge & 76.49$\pm$1.87 & 76.50$\pm$1.86 & 77.80$\pm$2.79 & 74.55$\pm$2.52 & 78.45$\pm$3.64 & 76.10$\pm$1.76 & 76.44$\pm$1.85 & 0.531$\pm$0.038 & 0.845$\pm$0.021 & 0.851$\pm$0.024 \\
+RVFL & 76.77$\pm$2.30 & 76.78$\pm$2.30 & 77.85$\pm$3.20 & 75.25$\pm$2.46 & 78.31$\pm$3.88 & 76.49$\pm$2.17 & 76.74$\pm$2.28 & 0.536$\pm$0.046 & 0.841$\pm$0.021 & 0.848$\pm$0.022 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+\begin{table*}[t]
+\centering
+\caption{All metrics, frozen features, DenseNet-121, robust 5$\times$2 CV (10 folds); mean$\pm$std. Percent metrics in \%.}
+\label{tab:all_frozen_robust_densenet121}
+\tiny
+\begin{tabular}{lcccccccccc}
+\toprule
+Model & Acc & BalAcc & Prec & Rec & Spec & F1 & G-mean & MCC & AUC & PR-AUC \\
+\midrule
+RFRKM & 80.57$\pm$2.16 & 80.58$\pm$2.15 & 82.10$\pm$2.20 & 78.48$\pm$4.86 & 82.68$\pm$2.97 & 80.16$\pm$2.49 & 80.49$\pm$2.12 & 0.613$\pm$0.044 & 0.881$\pm$0.025 & 0.893$\pm$0.027 \\
+RFRKM-scaled & 82.25$\pm$2.48 & 82.26$\pm$2.48 & 84.13$\pm$3.77 & 79.87$\pm$3.63 & 84.65$\pm$4.22 & 81.87$\pm$2.44 & 82.18$\pm$2.42 & 0.647$\pm$0.051 & 0.901$\pm$0.033 & 0.910$\pm$0.032 \\
+RFRKM-final & 82.25$\pm$2.48 & 82.26$\pm$2.48 & 84.13$\pm$3.77 & 79.87$\pm$3.63 & 84.65$\pm$4.22 & 81.87$\pm$2.44 & 82.18$\pm$2.42 & 0.647$\pm$0.051 & 0.901$\pm$0.033 & 0.910$\pm$0.032 \\
+SVM-RBF & 81.97$\pm$2.26 & 81.98$\pm$2.25 & 83.70$\pm$2.55 & 79.74$\pm$5.68 & 84.23$\pm$3.37 & 81.54$\pm$2.72 & 81.86$\pm$2.25 & 0.642$\pm$0.045 & 0.897$\pm$0.035 & 0.908$\pm$0.031 \\
+SVM-linear & 80.28$\pm$1.78 & 80.30$\pm$1.78 & 82.18$\pm$3.61 & 77.92$\pm$4.92 & 82.68$\pm$5.06 & 79.83$\pm$1.98 & 80.14$\pm$1.77 & 0.609$\pm$0.036 & 0.878$\pm$0.025 & 0.890$\pm$0.026 \\
+LogReg & 80.21$\pm$2.72 & 80.22$\pm$2.72 & 81.28$\pm$3.54 & 78.89$\pm$4.67 & 81.55$\pm$4.27 & 79.97$\pm$2.90 & 80.14$\pm$2.69 & 0.606$\pm$0.055 & 0.882$\pm$0.032 & 0.894$\pm$0.031 \\
+RandomForest & 77.62$\pm$4.00 & 77.64$\pm$4.00 & 80.32$\pm$5.83 & 73.87$\pm$5.33 & 81.41$\pm$6.33 & 76.81$\pm$4.01 & 77.45$\pm$3.89 & 0.556$\pm$0.083 & 0.856$\pm$0.042 & 0.870$\pm$0.036 \\
+KNN & 75.72$\pm$3.76 & 75.73$\pm$3.75 & 77.10$\pm$4.64 & 73.85$\pm$6.99 & 77.61$\pm$5.88 & 75.23$\pm$4.22 & 75.54$\pm$3.72 & 0.518$\pm$0.076 & 0.808$\pm$0.048 & 0.784$\pm$0.074 \\
+Ridge & 79.44$\pm$2.71 & 79.45$\pm$2.71 & 81.07$\pm$3.29 & 77.21$\pm$5.41 & 81.69$\pm$4.04 & 78.98$\pm$3.01 & 79.33$\pm$2.65 & 0.591$\pm$0.056 & 0.872$\pm$0.032 & 0.884$\pm$0.034 \\
+RVFL & 80.22$\pm$2.40 & 80.23$\pm$2.40 & 81.33$\pm$2.56 & 78.77$\pm$4.95 & 81.69$\pm$3.45 & 79.94$\pm$2.70 & 80.15$\pm$2.38 & 0.606$\pm$0.049 & 0.881$\pm$0.029 & 0.891$\pm$0.032 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+\begin{table*}[t]
+\centering
+\caption{All metrics, fine-tuned features, ResNet-50, robust 5$\times$2 CV (10 folds); mean$\pm$std. Percent metrics in \%.}
+\label{tab:all_ft_robust_resnet50}
+\tiny
+\begin{tabular}{lcccccccccc}
+\toprule
+Model & Acc & BalAcc & Prec & Rec & Spec & F1 & G-mean & MCC & AUC & PR-AUC \\
+\midrule
+RFRKM & 76.64$\pm$4.31 & 76.64$\pm$4.30 & 77.41$\pm$5.70 & 76.10$\pm$7.19 & 77.18$\pm$7.45 & 76.50$\pm$4.73 & 76.43$\pm$4.39 & 0.536$\pm$0.086 & 0.851$\pm$0.032 & 0.864$\pm$0.030 \\
+RFRKM-scaled & 76.29$\pm$4.68 & 76.29$\pm$4.65 & 77.19$\pm$4.98 & 75.12$\pm$9.06 & 77.46$\pm$6.23 & 75.87$\pm$5.95 & 76.04$\pm$4.93 & 0.529$\pm$0.091 & 0.849$\pm$0.038 & 0.862$\pm$0.032 \\
+RFRKM-final & 76.29$\pm$4.88 & 76.29$\pm$4.85 & 77.22$\pm$5.41 & 75.13$\pm$9.01 & 77.46$\pm$6.61 & 75.89$\pm$6.07 & 76.04$\pm$5.12 & 0.529$\pm$0.096 & 0.849$\pm$0.039 & 0.862$\pm$0.033 \\
+SVM-RBF & 78.18$\pm$3.87 & 78.19$\pm$3.86 & 79.19$\pm$5.38 & 77.22$\pm$5.40 & 79.15$\pm$6.93 & 78.02$\pm$3.86 & 78.04$\pm$3.90 & 0.566$\pm$0.077 & 0.865$\pm$0.025 & 0.874$\pm$0.025 \\
+SVM-linear & 77.83$\pm$3.43 & 77.83$\pm$3.43 & 78.44$\pm$5.21 & 77.63$\pm$5.25 & 78.03$\pm$7.28 & 77.84$\pm$3.28 & 77.66$\pm$3.48 & 0.559$\pm$0.068 & 0.852$\pm$0.027 & 0.863$\pm$0.026 \\
+LogReg & 76.15$\pm$5.63 & 76.16$\pm$5.62 & 77.36$\pm$6.11 & 74.43$\pm$8.82 & 77.89$\pm$6.90 & 75.64$\pm$6.61 & 75.94$\pm$5.84 & 0.526$\pm$0.111 & 0.847$\pm$0.039 & 0.860$\pm$0.032 \\
+RandomForest & 76.43$\pm$4.40 & 76.43$\pm$4.39 & 76.84$\pm$5.35 & 76.52$\pm$7.82 & 76.34$\pm$7.39 & 76.41$\pm$4.86 & 76.20$\pm$4.49 & 0.532$\pm$0.087 & 0.849$\pm$0.036 & 0.860$\pm$0.035 \\
+KNN & 77.06$\pm$3.66 & 77.08$\pm$3.65 & 79.50$\pm$6.73 & 74.87$\pm$10.27 & 79.30$\pm$10.50 & 76.39$\pm$4.55 & 76.47$\pm$4.20 & 0.551$\pm$0.068 & 0.859$\pm$0.032 & 0.863$\pm$0.042 \\
+Ridge & 76.15$\pm$4.89 & 76.15$\pm$4.87 & 76.61$\pm$4.80 & 75.69$\pm$9.03 & 76.62$\pm$6.02 & 75.90$\pm$6.11 & 75.93$\pm$5.16 & 0.526$\pm$0.095 & 0.848$\pm$0.040 & 0.860$\pm$0.034 \\
+RVFL & 76.56$\pm$3.86 & 76.57$\pm$3.85 & 77.15$\pm$4.82 & 76.24$\pm$7.26 & 76.90$\pm$6.78 & 76.46$\pm$4.43 & 76.36$\pm$3.99 & 0.535$\pm$0.076 & 0.851$\pm$0.032 & 0.864$\pm$0.029 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+\begin{table*}[t]
+\centering
+\caption{All metrics, fine-tuned features, DenseNet-121, robust 5$\times$2 CV (10 folds); mean$\pm$std. Percent metrics in \%.}
+\label{tab:all_ft_robust_densenet121}
+\tiny
+\begin{tabular}{lcccccccccc}
+\toprule
+Model & Acc & BalAcc & Prec & Rec & Spec & F1 & G-mean & MCC & AUC & PR-AUC \\
+\midrule
+RFRKM & 81.41$\pm$2.00 & 81.41$\pm$2.00 & 81.76$\pm$2.79 & 81.27$\pm$5.25 & 81.55$\pm$4.12 & 81.39$\pm$2.23 & 81.31$\pm$1.91 & 0.630$\pm$0.043 & 0.883$\pm$0.016 & 0.892$\pm$0.021 \\
+RFRKM-scaled & 82.04$\pm$1.81 & 82.04$\pm$1.81 & 82.61$\pm$2.52 & 81.55$\pm$5.27 & 82.54$\pm$3.83 & 81.95$\pm$2.16 & 81.95$\pm$1.74 & 0.643$\pm$0.038 & 0.892$\pm$0.019 & 0.902$\pm$0.020 \\
+RFRKM-final & 82.04$\pm$1.81 & 82.04$\pm$1.81 & 82.61$\pm$2.52 & 81.55$\pm$5.27 & 82.54$\pm$3.83 & 81.95$\pm$2.16 & 81.95$\pm$1.74 & 0.643$\pm$0.038 & 0.891$\pm$0.019 & 0.902$\pm$0.020 \\
+SVM-RBF & 81.97$\pm$2.37 & 81.98$\pm$2.37 & 82.68$\pm$2.76 & 81.28$\pm$6.10 & 82.68$\pm$3.87 & 81.82$\pm$2.79 & 81.86$\pm$2.31 & 0.642$\pm$0.049 & 0.892$\pm$0.013 & 0.904$\pm$0.016 \\
+SVM-linear & 81.34$\pm$2.37 & 81.34$\pm$2.36 & 81.80$\pm$2.97 & 80.99$\pm$5.23 & 81.69$\pm$4.25 & 81.28$\pm$2.66 & 81.25$\pm$2.37 & 0.629$\pm$0.048 & 0.884$\pm$0.016 & 0.895$\pm$0.020 \\
+LogReg & 81.20$\pm$1.99 & 81.20$\pm$1.98 & 81.65$\pm$1.93 & 80.86$\pm$6.69 & 81.55$\pm$3.54 & 81.07$\pm$2.75 & 81.07$\pm$1.93 & 0.627$\pm$0.041 & 0.886$\pm$0.013 & 0.896$\pm$0.021 \\
+RandomForest & 79.24$\pm$3.47 & 79.25$\pm$3.46 & 80.84$\pm$3.96 & 77.09$\pm$6.49 & 81.41$\pm$4.92 & 78.75$\pm$4.09 & 79.09$\pm$3.59 & 0.587$\pm$0.068 & 0.871$\pm$0.025 & 0.883$\pm$0.026 \\
+KNN & 80.78$\pm$2.33 & 80.80$\pm$2.32 & 84.08$\pm$3.48 & 76.38$\pm$5.21 & 85.21$\pm$4.16 & 79.89$\pm$2.79 & 80.58$\pm$2.42 & 0.620$\pm$0.046 & 0.892$\pm$0.018 & 0.892$\pm$0.021 \\
+Ridge & 80.63$\pm$1.83 & 80.64$\pm$1.83 & 80.91$\pm$2.16 & 80.57$\pm$5.80 & 80.70$\pm$3.64 & 80.60$\pm$2.36 & 80.53$\pm$1.73 & 0.615$\pm$0.039 & 0.885$\pm$0.019 & 0.896$\pm$0.021 \\
+RVFL & 80.35$\pm$1.32 & 80.36$\pm$1.33 & 80.84$\pm$3.20 & 80.15$\pm$4.82 & 80.56$\pm$5.05 & 80.34$\pm$1.49 & 80.23$\pm$1.30 & 0.610$\pm$0.028 & 0.882$\pm$0.015 & 0.890$\pm$0.024 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Pairwise comparisons with every baseline}\label{app:holm}
+Table~\ref{tab:holmall} gives the pairwise statistics of RFRKM-final against each baseline for the five robust configurations. Significance after Holm correction occurs only for frozen DenseNet-121 (several baselines) and for KNN on frozen EfficientNet-B0.
+
+\begin{table*}[t]
+\centering
+\caption{RFRKM-final against every baseline, robust protocol (10 folds). $\Delta$ = mean accuracy difference (points); W/T/L = folds won/tied/lost; $p$ = Wilcoxon, $p_H$ = Holm-corrected over the seven comparisons; CI = 95\% paired bootstrap interval over folds. Folds overlap in training data; p-values are indicative.}
+\label{tab:holmall}
+\tiny
+\begin{tabular}{llccccc}
+\toprule
+Setting / backbone & Baseline & $\Delta$ & W/T/L & $p$ & $p_H$ & 95\% CI \\
+\midrule
+frozen ResNet-50 & SVM-RBF & -1.20 & 4/1/5 & 0.375 & 1.000 & [-3.66, +1.12] \\
+frozen ResNet-50 & SVM-linear & +0.42 & 5/2/3 & 0.773 & 1.000 & [-0.63, +1.54] \\
+frozen ResNet-50 & LogReg & -0.85 & 3/2/5 & 0.328 & 1.000 & [-2.25, +0.42] \\
+frozen ResNet-50 & RandomForest & +2.31 & 8/1/1 & 0.121 & 0.727 & [-0.65, +4.50] \\
+frozen ResNet-50 & KNN & +3.36 & 7/1/2 & 0.020 & 0.137 & [+1.26, +5.73] \\
+frozen ResNet-50 & Ridge & -0.14 & 2/6/2 & 0.875 & 1.000 & [-0.77, +0.42] \\
+frozen ResNet-50 & RVFL & +0.70 & 5/2/3 & 0.273 & 1.000 & [-0.21, +1.68] \\
+\midrule
+frozen EfficientNet-B0 & SVM-RBF & -0.14 & 4/0/6 & 0.914 & 1.000 & [-1.34, +1.12] \\
+frozen EfficientNet-B0 & SVM-linear & +1.69 & 8/1/1 & 0.023 & 0.141 & [+0.63, +2.67] \\
+frozen EfficientNet-B0 & LogReg & +0.21 & 5/3/2 & 0.656 & 1.000 & [-0.91, +1.26] \\
+frozen EfficientNet-B0 & RandomForest & +1.54 & 5/1/4 & 0.262 & 1.000 & [-0.50, +3.64] \\
+frozen EfficientNet-B0 & KNN & +5.68 & 9/1/0 & 0.004 & 0.027 & [+3.52, +7.78] \\
+frozen EfficientNet-B0 & Ridge & +0.28 & 5/2/3 & 0.570 & 1.000 & [-0.63, +1.26] \\
+frozen EfficientNet-B0 & RVFL & -0.00 & 2/3/5 & 0.703 & 1.000 & [-0.56, +0.77] \\
+\midrule
+frozen DenseNet-121 & SVM-RBF & +0.28 & 4/3/3 & 0.578 & 0.578 & [-0.63, +1.20] \\
+frozen DenseNet-121 & SVM-linear & +1.97 & 8/1/1 & 0.035 & 0.070 & [+0.63, +3.30] \\
+frozen DenseNet-121 & LogReg & +2.04 & 9/1/0 & 0.004 & 0.023 & [+0.98, +3.52] \\
+frozen DenseNet-121 & RandomForest & +4.63 & 10/0/0 & 0.002 & 0.014 & [+3.51, +5.68] \\
+frozen DenseNet-121 & KNN & +6.53 & 9/0/1 & 0.004 & 0.023 & [+4.01, +8.84] \\
+frozen DenseNet-121 & Ridge & +2.81 & 9/1/0 & 0.004 & 0.023 & [+1.62, +4.35] \\
+frozen DenseNet-121 & RVFL & +2.03 & 7/3/0 & 0.016 & 0.047 & [+0.98, +3.15] \\
+\midrule
+fine-tuned ResNet-50 & SVM-RBF & -1.89 & 1/3/6 & 0.047 & 0.328 & [-3.71, -0.42] \\
+fine-tuned ResNet-50 & SVM-linear & -1.54 & 2/1/7 & 0.156 & 0.938 & [-3.36, -0.14] \\
+fine-tuned ResNet-50 & LogReg & +0.14 & 4/2/4 & 0.758 & 1.000 & [-1.12, +1.47] \\
+fine-tuned ResNet-50 & RandomForest & -0.14 & 5/2/3 & 0.945 & 1.000 & [-1.96, +1.54] \\
+fine-tuned ResNet-50 & KNN & -0.77 & 6/0/4 & 0.922 & 1.000 & [-3.43, +1.55] \\
+fine-tuned ResNet-50 & Ridge & +0.14 & 4/4/2 & 0.812 & 1.000 & [-0.49, +0.77] \\
+fine-tuned ResNet-50 & RVFL & -0.28 & 4/1/5 & 0.836 & 1.000 & [-1.40, +0.63] \\
+\midrule
+fine-tuned DenseNet-121 & SVM-RBF & +0.07 & 3/2/5 & 0.969 & 1.000 & [-0.98, +1.12] \\
+fine-tuned DenseNet-121 & SVM-linear & +0.70 & 6/1/3 & 0.383 & 1.000 & [-0.56, +1.96] \\
+fine-tuned DenseNet-121 & LogReg & +0.84 & 5/2/3 & 0.367 & 1.000 & [-0.21, +2.25] \\
+fine-tuned DenseNet-121 & RandomForest & +2.80 & 8/0/2 & 0.021 & 0.129 & [+0.98, +4.56] \\
+fine-tuned DenseNet-121 & KNN & +1.26 & 8/0/2 & 0.080 & 0.320 & [+0.14, +2.24] \\
+fine-tuned DenseNet-121 & Ridge & +1.41 & 7/3/0 & 0.016 & 0.109 & [+0.49, +2.67] \\
+fine-tuned DenseNet-121 & RVFL & +1.69 & 7/1/2 & 0.039 & 0.195 & [+0.56, +2.88] \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Selected hyperparameters}\label{app:hp}
+Table~\ref{tab:hpsel} summarises the hyperparameters selected for RFRKM and RFRKM-scaled over the 10 robust folds. The unscaled model selects very different $\sigma$ values with similar accuracy, which is consistent with the finding that $\sigma$ has little effect when the linear term dominates; RFRKM-scaled selects values in a narrower low range where the RBF term is active.
+
+\begin{table}[t]
+\centering
+\caption{Selected hyperparameters over the 10 robust folds: median (min--max) of $\log_{10}(Cc_1)$ and $\log_2\sigma$.}
+\label{tab:hpsel}
+\scriptsize
+\begin{tabular}{llcc}
+\toprule
+Setting / backbone & Model & $\log_{10}(Cc_1)$ & $\log_2\sigma$ \\
+\midrule
+frozen ResNet-50 & RFRKM & 3 (1 to 4) & 0 (0 to 12) \\
+frozen ResNet-50 & RFRKM-scaled & $-$1.5 ($-$9 to 1) & $-$3 ($-$4 to 10) \\
+frozen EfficientNet-B0 & RFRKM & 2 ($-$2 to 3) & 6.5 (0 to 12) \\
+frozen EfficientNet-B0 & RFRKM-scaled & $-$4 ($-$9 to $-$2) & $-$1 ($-$3 to 10) \\
+frozen DenseNet-121 & RFRKM & 3 (2 to 4) & 2.5 (0 to 7) \\
+frozen DenseNet-121 & RFRKM-scaled & $-$2 ($-$7 to 0) & $-$1 ($-$4 to 0) \\
+fine-tuned ResNet-50 & RFRKM & 4 (3 to 4) & 5 (0 to 5) \\
+fine-tuned ResNet-50 & RFRKM-scaled & 0 ($-$2 to 3) & $-$1 ($-$3 to 7) \\
+fine-tuned DenseNet-121 & RFRKM & 2.5 ($-$7 to 3) & 3 (0 to 12) \\
+fine-tuned DenseNet-121 & RFRKM-scaled & $-$4 ($-$9 to 0) & $-$1 ($-$3 to 12) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

@@ -1,0 +1,224 @@
+\relax 
+\citation{litjens2017,yosinski2014,razavian2014}
+\citation{scholkopf2002,suykens2002}
+\citation{suykens2017}
+\citation{quadir2026}
+\citation{schmidt1992,pao1992,igelnik1995,huang2006,rahimi2007}
+\citation{guha2025}
+\citation{tomal2026}
+\@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{}\protected@file@percent }
+\citation{cortes1995}
+\citation{suykens2002}
+\citation{suykens2017}
+\citation{hoerl1970,scholkopf2002,hastie2009}
+\citation{pao1992,igelnik1995}
+\citation{huang2006}
+\citation{schmidt1992}
+\citation{rahimi2007}
+\citation{quadir2026}
+\citation{jayadeva2007}
+\citation{tanveer2022}
+\citation{deng2009}
+\citation{razavian2014,donahue2014,yosinski2014}
+\citation{kornblith2019}
+\citation{breiman2001}
+\citation{cover1967}
+\citation{ganaie2022}
+\citation{he2016}
+\citation{huang2017}
+\citation{tan2019}
+\citation{spanhol2016}
+\citation{guha2025}
+\citation{mari2020}
+\citation{tomal2026}
+\citation{hinton2015}
+\citation{guha2025}
+\citation{tomal2026}
+\citation{guha2025}
+\citation{tomal2026}
+\@writefile{toc}{\contentsline {section}{\numberline {II}Related Work}{2}{}\protected@file@percent }
+\newlabel{sec:related}{{II}{2}{}{section.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-A}}Restricted kernel machines and kernel ridge regression}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-B}}Random features, RVFL and extreme learning machines}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-C}}Twin support vector machines}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-D}}Kernel methods on deep features}{2}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Pipeline comparison. RFRKM (ours): frozen ImageNet backbone $\to $ standardize and $1/\sqrt  {d}$ scale $\to $ closed-form kernel head (fit in 0.02--0.04\,s). ResQ \cite  {guha2025}: fine-tuned ResNet $\to $ 1-qubit variational quantum circuit. Distill-FusionNet \cite  {tomal2026}: fine-tuned EfficientNet-B0 teacher $\to $ knowledge distillation $\to $ lightweight student CNN ($\sim $11K parameters) with Grad-CAM++. ResQ and Distill-FusionNet backbones are trained end to end; RFRKM backbone is frozen, so the numbers are not directly comparable.}}{2}{}\protected@file@percent }
+\newlabel{fig:fc1}{{1}{2}{}{figure.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-E}}Breast and lung computer-aided diagnosis}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {III}Method}{2}{}\protected@file@percent }
+\newlabel{sec:method}{{III}{2}{}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}Pipeline}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}RFRKM as implemented}{2}{}\protected@file@percent }
+\citation{spanhol2016}
+\citation{guha2025}
+\citation{tomal2026}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Workflow of the study. The classifier (RFRKM or one of seven baselines) is tuned with 60 configurations on training or validation data; the test data are used once per run. RFRKM-final denotes the variant (RFRKM or RFRKM-scaled) selected per run on validation data.}}{3}{}\protected@file@percent }
+\newlabel{fig:f1}{{2}{3}{}{figure.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces RFRKM formulation as implemented: RBF and linear kernels are summed, one linear system is solved for $\beta $ (no back-propagation), and scores are obtained from kernel evaluations against the stored training samples.}}{3}{}\protected@file@percent }
+\newlabel{fig:f2}{{3}{3}{}{figure.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Scale of the two kernel terms and RFRKM-scaled}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-D}}Choosing between RFRKM and RFRKM-scaled}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-E}}Complexity}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Experimental Setup}{3}{}\protected@file@percent }
+\newlabel{sec:setup}{{IV}{3}{}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}Datasets}{3}{}\protected@file@percent }
+\citation{dietterich1998}
+\citation{pedregosa2011}
+\citation{breiman2001}
+\citation{cover1967}
+\citation{hoerl1970}
+\citation{bergstra2012}
+\citation{varma2006,cawley2010}
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Datasets. $^\dagger $BreakHis image counts over magnifications and seeds (49/16/17 patients). $^\ddagger $Lung: our own 35/35/30 split (notebook sizes, different image assignment); frozen features only.}}{4}{}\protected@file@percent }
+\newlabel{tab:data}{{I}{4}{}{table.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}Features}{4}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Protocols}{4}{}\protected@file@percent }
+\citation{matthews1975,chicco2020}
+\citation{friedman1937}
+\citation{nemenyi1963,demsar2006}
+\citation{wilcoxon1945}
+\citation{holm1979}
+\citation{efron1979}
+\citation{paszke2019}
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Search spaces (60 sampled configurations per model).}}{5}{}\protected@file@percent }
+\newlabel{tab:spaces}{{II}{5}{}{table.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-D}}Models and tuning}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-E}}Metrics, statistics and software}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {V}Results and Discussion}{5}{}\protected@file@percent }
+\newlabel{sec:results}{{V}{5}{}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-A}}Frozen features, robust protocol}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}Frozen features, paper-style protocol}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-C}}Fine-tuned features}{5}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces BI, frozen ImageNet features, robust 5$\times $2 CV (10 outer folds): test accuracy (mean$\pm $std over folds) and ROC-AUC (mean). Bold = highest mean accuracy among the nine distinct models (RFRKM-final repeats, per fold, the RFRKM or RFRKM-scaled row chosen on validation data).}}{6}{}\protected@file@percent }
+\newlabel{tab:frozen_robust}{{III}{6}{}{table.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces BI, frozen ImageNet features, paper-style protocol (given split, 5 seeds; the same 36 test images in every seed, so the std only reflects tuning-fold and seed randomness; one image = 2.78 points).}}{6}{}\protected@file@percent }
+\newlabel{tab:frozen_paper}{{IV}{6}{}{table.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {V}{\ignorespaces BI, fine-tuned features (the CNN is fine-tuned inside every fold on that fold's training images only), robust 5$\times $2 CV, 10 outer folds.}}{6}{}\protected@file@percent }
+\newlabel{tab:ft_robust}{{V}{6}{}{table.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-D}}Overall comparison and ranks}{6}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {VI}{\ignorespaces BI, fine-tuned features, paper-style protocol (the CNN was fine-tuned once per backbone, seed 0; seeds only change the tuning folds).}}{7}{}\protected@file@percent }
+\newlabel{tab:ft_paper}{{VI}{7}{}{table.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Accuracy, F1 and ROC-AUC ($\times $100) of RFRKM-final and the seven baselines, frozen features, robust protocol (mean over 10 folds, whiskers = std). The axis starts at 60.}}{7}{}\protected@file@percent }
+\newlabel{fig:f8}{{4}{7}{}{figure.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {VII}{\ignorespaces Fine-tuned minus frozen mean accuracy (points) in the robust protocol, same 10 folds (from the result files).}}{7}{}\protected@file@percent }
+\newlabel{tab:ftvf}{{VII}{7}{}{table.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-E}}ROC and precision--recall behaviour}{7}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {VIII}{\ignorespaces Overall rank by accuracy: mean over the five configurations of each protocol of the block-averaged ranks among the seven baselines and RFRKM-final (lower is better; protocols are not mixed).}}{7}{}\protected@file@percent }
+\newlabel{tab:rank}{{VIII}{7}{}{table.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-F}}Confusion matrices}{7}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Mean test accuracy (\%) of all models in the 14 BI configurations (3 frozen and 2 fine-tuned backbones, each in the robust and the paper-style protocol). This figure covers the BI configurations only; the BreakHis and lung results are in their own subsections.}}{8}{}\protected@file@percent }
+\newlabel{fig:f10}{{5}{8}{}{figure.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Fold-wise test accuracy (robust protocol, 10 folds) of RFRKM-final and the baselines for frozen and fine-tuned features.}}{8}{}\protected@file@percent }
+\newlabel{fig:f11}{{6}{8}{}{figure.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-G}}Comparison with numbers reported in the literature}{8}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {IX}{\ignorespaces BI accuracy (\%): reported in the ResQ paper (Table~3) versus our runs. Different protocols; not like-for-like.}}{8}{}\protected@file@percent }
+\newlabel{tab:reported}{{IX}{8}{}{table.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-H}}BreakHis, patient-wise protocol, frozen features}{8}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces BI accuracy: ResQ-paper numbers (hatched, label \texttt  {reported\_in\_paper}) next to our RFRKM-final runs (label \texttt  {our\_run}); different protocols, not like-for-like.}}{9}{}\protected@file@percent }
+\newlabel{fig:f17}{{7}{9}{}{figure.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-I}}BreakHis, fine-tuned features}{9}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-J}}BreakHis, random image-level protocol}{9}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-K}}Duplicate and leakage check}{9}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-L}}Comparison with numbers reported in the ResQ paper (BreakHis)}{9}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {X}{\ignorespaces BreakHis, frozen ImageNet features, \emph  {patient-wise} split (no patient shared between train, validation and test): test accuracy (mean$\pm $std over 20 runs = 4 magnifications $\times $ 5 patient splits) and ROC-AUC (mean). The four magnifications share the same patients. Bold = highest mean accuracy among the nine distinct models.}}{10}{}\protected@file@percent }
+\newlabel{tab:bh_frozen}{{X}{10}{}{table.10}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {XI}{\ignorespaces BreakHis, frozen features, patient-wise split, per magnification: test accuracy (\%, mean$\pm $std over 5 patient splits) of RFRKM-final and four baselines (the remaining baselines are in \texttt  {results/BreakHis\_summary.csv}). Bold = highest mean in the row among these columns.}}{10}{}\protected@file@percent }
+\newlabel{tab:bh_mag}{{XI}{10}{}{table.11}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces BreakHis, frozen features, patient-wise split: mean accuracy, F1 and ROC-AUC (times 100) of RFRKM-final and the seven baselines (mean$\pm $std over 20 runs).}}{10}{}\protected@file@percent }
+\newlabel{fig:fb8}{{8}{10}{}{figure.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-M}}Lung cancer}{10}{}\protected@file@percent }
+\newlabel{sec:lung}{{\mbox  {V-M}}{10}{}{subsection.5.13}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces BreakHis, frozen features, patient-wise split: average accuracy rank over the 20 blocks (4 magnifications $\times $ 5 splits, not independent), with the Nemenyi critical difference.}}{11}{}\protected@file@percent }
+\newlabel{fig:fb12}{{9}{11}{}{figure.9}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {XII}{\ignorespaces BreakHis, ResNet-50 fine-tuned on split-0 training patients only, patient-wise split 0: test accuracy (\%) of each head. One fine-tuning run per magnification, so there is no standard deviation and no test is run. Bold = highest value in the column.}}{11}{}\protected@file@percent }
+\newlabel{tab:bh_ft}{{XII}{11}{}{table.12}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {XIII}{\ignorespaces BreakHis, frozen ResNet-50 features, \emph  {random image-level} 3:1:1 split (patients overlap between train and test): test accuracy (mean$\pm $std over 12 runs = 4 magnifications $\times $ 3 splits) and ROC-AUC. This protocol is easier than the patient-wise one and is shown only for context.}}{11}{}\protected@file@percent }
+\newlabel{tab:bh_img}{{XIII}{11}{}{table.13}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {XIV}{\ignorespaces BreakHis accuracy (\%): numbers reported in the ResQ paper (label \texttt  {reported\_in\_paper}; Table 2 = random image-level split, Table 4 = patient-wise split, Table 5 = patient records spread over train/validation/test; fine-tuned networks, their own splits and training) versus our runs (label \texttt  {our\_run}; RFRKM-final heads, our own splits). Not like-for-like.}}{12}{}\protected@file@percent }
+\newlabel{tab:bh_rep}{{XIV}{12}{}{table.14}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {XV}{\ignorespaces Lung cancer (frozen ImageNet features, our own 35/35/30 stratified split; mean$\pm $std over seeds 42, 70, 165). Positive class = cancerous. Bold = highest mean accuracy (2 decimals, ties all bold) among the nine distinct models in that column; RFRKM-final is a per-run choice between the two RFRKM rows and is not bolded. AUC to 4 decimals. These are NOT the Distill-FusionNet teacher/distilled numbers (different split, fully trained networks; see Table~\ref {tab:lung_rep}).}}{12}{}\protected@file@percent }
+\newlabel{tab:lung_main}{{XV}{12}{}{table.15}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {XVI}{\ignorespaces Lung, \emph  {post-hoc} sensitivity analysis: mean accuracy (\%) over seeds 42, 70, 165 on the full test part (Full) and on the clean subset (Clean), i.e. the test images without an exact or near duplicate (16$\times $16 average hash, Hamming $\le 8$) among the train and validation images of the same split. The saved predictions are re-scored on the subset; nothing is re-tuned, and the full-test numbers of Table~\ref {tab:lung_main} remain the primary results. Bold = highest 2-decimal mean in the column.}}{12}{}\protected@file@percent }
+\newlabel{tab:lung_clean}{{XVI}{12}{}{table.16}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Ablation}{12}{}\protected@file@percent }
+\newlabel{sec:ablation}{{VI}{12}{}{section.6}{}}
+\citation{dietterich1998}
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Lung, frozen features, own 35/35/30 split: test error (100 $-$ accuracy, \%) of RFRKM-final and the seven baselines (mean over three seeds, whiskers = std over seeds; bars start at 0). One test image is 0.019 points.}}{13}{}\protected@file@percent }
+\newlabel{fig:fl1}{{10}{13}{}{figure.10}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Validation accuracy (5-fold CV on the training set, paper-style tuning logs of 5 seeds $\times $ 60 sampled configurations) versus $\log _{10}(Cc_1)$ (top) and $\log _2\sigma $ (bottom); mean $\pm $ std over configurations sharing the $x$ value.}}{13}{}\protected@file@percent }
+\newlabel{fig:f14}{{11}{13}{}{figure.11}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {XVII}{\ignorespaces Lung: numbers reported in the Distill-FusionNet material (fully trained/distilled networks on \emph  {their} split) next to our frozen-feature RFRKM-final (our split). Not like-for-like.}}{13}{}\protected@file@percent }
+\newlabel{tab:lung_rep}{{XVII}{13}{}{table.17}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {VII}Statistical Tests}{13}{}\protected@file@percent }
+\newlabel{sec:stats}{{VII}{13}{}{section.7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {XVIII}{\ignorespaces Kernel ablation (test accuracy \%, mean$\pm $std); robust protocol (10 folds) and paper-style (5 seeds).}}{14}{}\protected@file@percent }
+\newlabel{tab:ablation}{{XVIII}{14}{}{table.18}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {XIX}{\ignorespaces BreakHis kernel ablation, ResNet-50, patient-wise split: mean test accuracy (\%) over 20 runs (frozen features) and over the four single fine-tuned runs. The sum rows are the main-experiment RFRKM and RFRKM-scaled results.}}{14}{}\protected@file@percent }
+\newlabel{tab:bh_abl}{{XIX}{14}{}{table.19}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {VIII}Computational Cost}{14}{}\protected@file@percent }
+\newlabel{sec:cost}{{VIII}{14}{}{section.8}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {IX}Discussion}{14}{}\protected@file@percent }
+\newlabel{sec:discussion}{{IX}{14}{}{section.9}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {XX}{\ignorespaces Friedman test and Holm-corrected Wilcoxon tests, robust protocol (10 folds). Wins/ties/losses are fold counts of RFRKM-final against the baseline. $p_H$ = Holm-corrected p (7 comparisons).}}{15}{}\protected@file@percent }
+\newlabel{tab:holm}{{XX}{15}{}{table.20}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {XXI}{\ignorespaces BreakHis, frozen features, patient-wise: Friedman test over eight models (20 blocks, not independent) and the Nemenyi critical difference in average rank.}}{15}{}\protected@file@percent }
+\newlabel{tab:bh_stats}{{XXI}{15}{}{table.21}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {XXII}{\ignorespaces Fit time (s, median of 7), inference time (ms/image) and numbers kept at inference; ResNet-50 features, 249 training samples, single thread.}}{15}{}\protected@file@percent }
+\newlabel{tab:time}{{XXII}{15}{}{table.22}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {X}Limitations}{15}{}\protected@file@percent }
+\newlabel{sec:limits}{{X}{15}{}{section.10}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces Critical-difference diagrams (Nemenyi, $\alpha =0.05$) of average accuracy ranks over the 10 folds (rank 1 = best, on the right). Models joined by a thick bar are not significantly different.}}{16}{}\protected@file@percent }
+\newlabel{fig:f12}{{12}{16}{}{figure.12}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {XI}Conclusion}{16}{}\protected@file@percent }
+\newlabel{sec:conclusion}{{XI}{16}{}{section.11}{}}
+\bibcite{friedman1937}{1}
+\bibcite{wilcoxon1945}{2}
+\bibcite{nemenyi1963}{3}
+\bibcite{cover1967}{4}
+\bibcite{hoerl1970}{5}
+\bibcite{matthews1975}{6}
+\bibcite{efron1979}{7}
+\bibcite{holm1979}{8}
+\bibcite{pao1992}{9}
+\bibcite{schmidt1992}{10}
+\bibcite{cortes1995}{11}
+\bibcite{igelnik1995}{12}
+\bibcite{dietterich1998}{13}
+\bibcite{breiman2001}{14}
+\bibcite{suykens2002}{15}
+\bibcite{scholkopf2002}{16}
+\bibcite{demsar2006}{17}
+\bibcite{huang2006}{18}
+\bibcite{varma2006}{19}
+\bibcite{jayadeva2007}{20}
+\bibcite{rahimi2007}{21}
+\bibcite{deng2009}{22}
+\@writefile{lof}{\contentsline {figure}{\numberline {13}{\ignorespaces Accuracy (robust protocol, frozen features) versus fit time of each model's selected configuration (249 samples, single thread, log axis).}}{17}{}\protected@file@percent }
+\newlabel{fig:f13}{{13}{17}{}{figure.13}{}}
+\@writefile{toc}{\contentsline {section}{Appendix\nobreakspace  A: Reproducibility}{17}{}\protected@file@percent }
+\newlabel{app:repro}{{A}{17}{}{section.Appendix.A}{}}
+\@writefile{toc}{\contentsline {section}{References}{17}{}\protected@file@percent }
+\bibcite{hastie2009}{23}
+\bibcite{cawley2010}{24}
+\bibcite{pedregosa2011}{25}
+\bibcite{bergstra2012}{26}
+\bibcite{razavian2014}{27}
+\bibcite{donahue2014}{28}
+\bibcite{yosinski2014}{29}
+\bibcite{hinton2015}{30}
+\bibcite{he2016}{31}
+\bibcite{spanhol2016}{32}
+\bibcite{huang2017}{33}
+\bibcite{litjens2017}{34}
+\bibcite{suykens2017}{35}
+\bibcite{tan2019}{36}
+\bibcite{kornblith2019}{37}
+\bibcite{paszke2019}{38}
+\bibcite{chicco2020}{39}
+\bibcite{mari2020}{40}
+\bibcite{ganaie2022}{41}
+\bibcite{tanveer2022}{42}
+\bibcite{guha2025}{43}
+\bibcite{tomal2026}{44}
+\bibcite{quadir2026}{45}
+\gdef \@abspage@last{18}

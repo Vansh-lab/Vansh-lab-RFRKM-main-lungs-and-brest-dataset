@@ -1,0 +1,536 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.28)  2 DEC 2026 01:27
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**./supplement.tex
+(supplement.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+
+(C:\Users\VANSH SACHAN\AppData\Local\Programs\MiKTeX\tex/latex/ieeetran\IEEEtra
+n.cls
+Document Class: IEEEtran 2015/08/26 V1.8b by Michael Shell
+-- See the "IEEEtran_HOWTO" manual for usage information.
+-- http://www.michaelshell.org/tex/ieeetran/
+\@IEEEtrantmpdimenA=\dimen148
+\@IEEEtrantmpdimenB=\dimen149
+\@IEEEtrantmpdimenC=\dimen150
+\@IEEEtrantmpcountA=\count275
+\@IEEEtrantmpcountB=\count276
+\@IEEEtrantmpcountC=\count277
+\@IEEEtrantmptoksA=\toks17
+LaTeX Font Info:    Trying to load font information for OT1+ptm on input line 5
+03.
+
+(C:\Users\VANSH SACHAN\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ot1ptm.fd
+File: ot1ptm.fd 2001/06/04 font definitions for OT1/ptm.
+)
+-- Using 8.5in x 11in (letter) paper.
+-- Using PDF output.
+\@IEEEnormalsizeunitybaselineskip=\dimen151
+-- This is a 10 point document.
+LaTeX Encoding Info:    Redeclaring text command \textunderscore (encoding ?) o
+n input line 937.
+\CLASSINFOnormalsizebaselineskip=\dimen152
+\CLASSINFOnormalsizeunitybaselineskip=\dimen153
+\IEEEnormaljot=\dimen154
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <5> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <5> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <7> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <8> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <8> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <9> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <9> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <10> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <10> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <11> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <11> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <12> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <12> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <17> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <17> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <20> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <20> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <24> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <24> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+\IEEEquantizedlength=\dimen155
+\IEEEquantizedlengthdiff=\dimen156
+\IEEEquantizedtextheightdiff=\dimen157
+\IEEEilabelindentA=\dimen158
+\IEEEilabelindentB=\dimen159
+\IEEEilabelindent=\dimen160
+\IEEEelabelindent=\dimen161
+\IEEEdlabelindent=\dimen162
+\IEEElabelindent=\dimen163
+\IEEEiednormlabelsep=\dimen164
+\IEEEiedmathlabelsep=\dimen165
+\IEEEiedtopsep=\skip49
+\c@section=\count278
+\c@subsection=\count279
+\c@subsubsection=\count280
+\c@paragraph=\count281
+\c@IEEEsubequation=\count282
+\abovecaptionskip=\skip50
+\belowcaptionskip=\skip51
+\c@figure=\count283
+\c@table=\count284
+\@IEEEeqnnumcols=\count285
+\@IEEEeqncolcnt=\count286
+\@IEEEsubeqnnumrollback=\count287
+\@IEEEquantizeheightA=\dimen166
+\@IEEEquantizeheightB=\dimen167
+\@IEEEquantizeheightC=\dimen168
+\@IEEEquantizeprevdepth=\dimen169
+\@IEEEquantizemultiple=\count288
+\@IEEEquantizeboxA=\box53
+\@IEEEtmpitemindent=\dimen170
+\IEEEPARstartletwidth=\dimen171
+\c@IEEEbiography=\count289
+\@IEEEtranrubishbin=\box54
+)
+(C:\Users\VANSH SACHAN\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.
+sty
+Package: amsmath 2025/07/09 v2.17z AMS math features
+\@mathmargin=\skip52
+
+For additional information on amsmath, use the `?' option.
+
+(C:\Users\VANSH SACHAN\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.
+sty
+Package: amstext 2024/11/17 v2.01 AMS text
+
+(C:\Users\VANSH SACHAN\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.s
+ty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks18
+\ex@=\dimen172
+))
+(C:\Users\VANSH SACHAN\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.s
+ty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen173
+)
+(C:\Users\VANSH SACHAN\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.s
+ty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count290
+LaTeX Info: Redefining \frac on input line 233.
+\uproot@=\count291
+\leftroot@=\count292
+LaTeX Info: Redefining \overline on input line 398.
+LaTeX Info: Redefining \colon on input line 409.
+\classnum@=\count293
+\DOTSCASE@=\count294
+LaTeX Info: Redefining \ldots on input line 495.
+LaTeX Info: Redefining \dots on input line 498.
+LaTeX Info: Redefining \cdots on input line 619.
+\Mathstrutbox@=\box55
+\strutbox@=\box56
+LaTeX Info: Redefining \big on input line 721.
+LaTeX Info: Redefining \Big on input line 722.
+LaTeX Info: Redefining \bigg on input line 723.
+LaTeX Info: Redefining \Bigg on input line 724.
+\big@size=\dimen174
+LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
+\macc@depth=\count295
+LaTeX Info: Redefining \bmod on input line 904.
+LaTeX Info: Redefining \pmod on input line 909.
+LaTeX Info: Redefining \smash on input line 939.
+LaTeX Info: Redefining \relbar on input line 969.
+LaTeX Info: Redefining \Relbar on input line 970.
+\c@MaxMatrixCols=\count296
+\dotsspace@=\muskip17
+\c@parentequation=\count297
+\dspbrk@lvl=\count298
+\tag@help=\toks19
+\row@=\count299
+\column@=\count300
+\maxfields@=\count301
+\andhelp@=\toks20
+\eqnshift@=\dimen175
+\alignsep@=\dimen176
+\tagshift@=\dimen177
+\tagwidth@=\dimen178
+\totwidth@=\dimen179
+\lineht@=\dimen180
+\@envbody=\toks21
+\multlinegap=\skip53
+\multlinetaggap=\skip54
+\mathdisplay@stack=\toks22
+LaTeX Info: Redefining \[ on input line 2950.
+LaTeX Info: Redefining \] on input line 2951.
+)
+(C:\Users\VANSH SACHAN\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amssymb
+.sty
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+
+(C:\Users\VANSH SACHAN\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfont
+s.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\symAMSa=\mathgroup4
+\symAMSb=\mathgroup5
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+))
+(C:\Users\VANSH SACHAN\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphic
+x.sty
+Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+
+(C:\Users\VANSH SACHAN\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.
+sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks23
+)
+(C:\Users\VANSH SACHAN\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphic
+s.sty
+Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
+
+(C:\Users\VANSH SACHAN\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.st
+y
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+)
+(C:\Users\VANSH SACHAN\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\gra
+phics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 106.
+
+(C:\Users\VANSH SACHAN\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdf
+tex.def
+File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
+))
+\Gin@req@height=\dimen181
+\Gin@req@width=\dimen182
+)
+(C:\Users\VANSH SACHAN\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktab
+s.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen183
+\lightrulewidth=\dimen184
+\cmidrulewidth=\dimen185
+\belowrulesep=\dimen186
+\belowbottomsep=\dimen187
+\aboverulesep=\dimen188
+\abovetopsep=\dimen189
+\cmidrulesep=\dimen190
+\cmidrulekern=\dimen191
+\defaultaddspace=\dimen192
+\@cmidla=\count302
+\@cmidlb=\count303
+\@aboverulesep=\dimen193
+\@belowrulesep=\dimen194
+\@thisruleclass=\count304
+\@lastruleclass=\count305
+\@thisrulewidth=\dimen195
+)
+(C:\Users\VANSH SACHAN\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty
+Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
+\col@sep=\dimen196
+\ar@mcellbox=\box57
+\extrarowheight=\dimen197
+\NC@list=\toks24
+\extratabsurround=\skip55
+\backup@length=\skip56
+\ar@cellbox=\box58
+)
+(C:\Users\VANSH SACHAN\AppData\Local\Programs\MiKTeX\tex/latex/xcolor\xcolor.st
+y
+Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
+
+(C:\Users\VANSH SACHAN\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\col
+or.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 274.
+
+(C:\Users\VANSH SACHAN\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcol
+or.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
+Package xcolor Info: Model `RGB' extended on input line 1365.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1367.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1368.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
+)
+(C:\Users\VANSH SACHAN\AppData\Local\Programs\MiKTeX\tex/latex/cite\cite.sty
+LaTeX Info: Redefining \cite on input line 302.
+LaTeX Info: Redefining \nocite on input line 332.
+Package: cite 2015/02/27  v 5.5
+)
+(C:\Users\VANSH SACHAN\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
+\Urlmuskip=\muskip18
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+(C:\Users\VANSH SACHAN\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3back
+end-pdftex.def
+File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count306
+) (supplement.aux)
+\openout1 = `supplement.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 13.
+LaTeX Font Info:    ... okay on input line 13.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 13.
+LaTeX Font Info:    ... okay on input line 13.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 13.
+LaTeX Font Info:    ... okay on input line 13.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 13.
+LaTeX Font Info:    ... okay on input line 13.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 13.
+LaTeX Font Info:    ... okay on input line 13.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 13.
+LaTeX Font Info:    ... okay on input line 13.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 13.
+LaTeX Font Info:    ... okay on input line 13.
+
+-- Lines per column: 58 (exact).
+
+(C:\Users\VANSH SACHAN\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp
+-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count307
+\scratchdimen=\dimen198
+\scratchbox=\box59
+\nofMPsegments=\count308
+\nofMParguments=\count309
+\everyMPshowfont=\toks25
+\MPscratchCnt=\count310
+\MPscratchDim=\dimen199
+\MPnumerator=\count311
+\makeMPintoPDFobject=\count312
+\everyMPtoPDFconversion=\toks26
+)
+(C:\Users\VANSH SACHAN\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\eps
+topdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+
+(C:\Users\VANSH SACHAN\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopd
+f-sys.cfg
+File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
+))
+LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 1
+8.
+
+(C:\Users\VANSH SACHAN\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ot1pcr.fd
+File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
+)
+<../figures/F5_roc.pdf, id=1, 777.70549pt x 280.19118pt>
+File: ../figures/F5_roc.pdf Graphic file (type pdf)
+<use ../figures/F5_roc.pdf>
+Package pdftex.def Info: ../figures/F5_roc.pdf  used on input line 24.
+(pdftex.def)             Requested size: 490.19843pt x 176.61115pt.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 25.
+
+
+(C:\Users\VANSH SACHAN\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 25.
+
+
+(C:\Users\VANSH SACHAN\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+<../figures/F6_pr.pdf, id=2, 777.70549pt x 280.19118pt>
+File: ../figures/F6_pr.pdf Graphic file (type pdf)
+<use ../figures/F6_pr.pdf>
+Package pdftex.def Info: ../figures/F6_pr.pdf  used on input line 31.
+(pdftex.def)             Requested size: 490.19843pt x 176.61115pt.
+<../figures/F16_score_distribution.pdf, id=3, 931.80121pt x 266.1989pt>
+File: ../figures/F16_score_distribution.pdf Graphic file (type pdf)
+<use ../figures/F16_score_distribution.pdf>
+Package pdftex.def Info: ../figures/F16_score_distribution.pdf  used on input l
+ine 38.
+(pdftex.def)             Requested size: 252.0pt x 71.98839pt.
+<../figures/F7_confusion.pdf, id=4, 737.35858pt x 439.46622pt>
+File: ../figures/F7_confusion.pdf Graphic file (type pdf)
+<use ../figures/F7_confusion.pdf>
+Package pdftex.def Info: ../figures/F7_confusion.pdf  used on input line 46.
+(pdftex.def)             Requested size: 438.60315pt x 261.40852pt.
+<../figures/F9_radar.pdf, id=5, 840.16068pt x 340.0536pt>
+File: ../figures/F9_radar.pdf Graphic file (type pdf)
+<use ../figures/F9_radar.pdf>
+Package pdftex.def Info: ../figures/F9_radar.pdf  used on input line 56.
+(pdftex.def)             Requested size: 490.19843pt x 198.40388pt.
+<../figures/FL2_lung_reported_vs_ours.pdf, id=6, 486.15973pt x 316.54791pt>
+File: ../figures/FL2_lung_reported_vs_ours.pdf Graphic file (type pdf)
+<use ../figures/FL2_lung_reported_vs_ours.pdf>
+Package pdftex.def Info: ../figures/FL2_lung_reported_vs_ours.pdf  used on inpu
+t line 64.
+(pdftex.def)             Requested size: 252.0pt x 164.07936pt.
+
+Underfull \hbox (badness 1810) in paragraph at lines 70--71
+\OT1/ptm/m/n/10 fea-tures. The t-SNE plots are qual-i-ta-tive; we draw no
+ []
+
+
+Underfull \hbox (badness 2671) in paragraph at lines 70--71
+\OT1/ptm/m/n/10 the mod-er-ate ac-cu-ra-cies re-ported above (the fine-tuned
+ []
+
+
+Underfull \hbox (badness 2245) in paragraph at lines 70--71
+\OT1/ptm/m/n/10 Fig-ure S9[] and Fig-ure S10[] show ex-am-ple im-ages and
+ []
+
+
+Underfull \hbox (badness 4859) in paragraph at lines 70--71
+\OT1/ptm/m/n/10 of BreakHis are in \OT1/pcr/m/n/10 figures/FB3_sample_images
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 70--71
+\OT1/ptm/m/n/10 and \OT1/pcr/m/n/10 FB4_class_distribution\OT1/ptm/m/n/10 ; lun
+g fig-ure FL1
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 70--71
+\OT1/ptm/m/n/10 is in the main pa-per, FL2 is in the sup-ple-ment
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 70--71
+\OT1/ptm/m/n/10 (Fig-ure S6[]), and the critical-difference di-a-gram is
+ []
+
+<../figures/F15_tsne.pdf, id=7, 1221.36305pt x 295.97952pt>
+File: ../figures/F15_tsne.pdf Graphic file (type pdf)
+<use ../figures/F15_tsne.pdf>
+Package pdftex.def Info: ../figures/F15_tsne.pdf  used on input line 74.
+(pdftex.def)             Requested size: 490.19843pt x 118.79166pt.
+<../figures/F18_error_analysis.pdf, id=8, 686.565pt x 385.67986pt>
+File: ../figures/F18_error_analysis.pdf Graphic file (type pdf)
+<use ../figures/F18_error_analysis.pdf>
+Package pdftex.def Info: ../figures/F18_error_analysis.pdf  used on input line 
+81.
+(pdftex.def)             Requested size: 412.80157pt x 231.89226pt.
+<../figures/F3_sample_images.pdf, id=9, 630.55576pt x 285.68135pt>
+File: ../figures/F3_sample_images.pdf Graphic file (type pdf)
+<use ../figures/F3_sample_images.pdf>
+Package pdftex.def Info: ../figures/F3_sample_images.pdf  used on input line 88
+.
+(pdftex.def)             Requested size: 252.0pt x 114.17024pt.
+<../figures/F4_class_distribution.pdf, id=10, 343.71913pt x 233.07928pt>
+File: ../figures/F4_class_distribution.pdf Graphic file (type pdf)
+<use ../figures/F4_class_distribution.pdf>
+Package pdftex.def Info: ../figures/F4_class_distribution.pdf  used on input li
+ne 95.
+(pdftex.def)             Requested size: 201.60077pt x 136.7118pt.
+
+Underfull \hbox (badness 10000) in paragraph at lines 102--103
+[]\OT1/ptm/m/n/10 Tables S1[]--S5[] list all ten met-rics of the main
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 102--103
+\OT1/ptm/m/n/10 re-sults for the ro-bust pro-to-col (10 outer folds).
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 102--103
+\OT1/ptm/m/n/10 The met-rics for the paper-style pro-to-col are in
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 102--103
+\OT1/ptm/m/n/10 the re-sult files (\OT1/pcr/m/n/10 results/BI_summary.csv\OT1/p
+tm/m/n/10 ,
+ []
+
+
+Overfull \hbox (2.26294pt too wide) in paragraph at lines 278--294
+ [][] 
+ []
+
+[1{C:/Users/VANSH SACHAN/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/U
+sers/VANSH SACHAN/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}
+
+
+]
+[2
+
+ <../figures/F5_roc.pdf> <../figures/F6_pr.pdf> <../figures/F16_score_distribut
+ion.pdf>] [3 <../figures/F7_confusion.pdf> <../figures/F9_radar.pdf>]
+[4] [5
+
+
+ <../figures/FL2_lung_reported_vs_ours.pdf>] [6 <../figures/F15_tsne.pdf> <../f
+igures/F18_error_analysis.pdf> <../figures/F3_sample_images.pdf> <../figures/F4
+_class_distribution.pdf>] (supplement.aux)
+ ***********
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+ ***********
+ ) 
+Here is how much of TeX's memory you used:
+ 4318 strings out of 467871
+ 70314 string characters out of 5414951
+ 549609 words of memory out of 5000000
+ 33157 multiletter control sequences out of 15000+600000
+ 664079 words of font info for 112 fonts, out of 8000000 for 9000
+ 1142 hyphenation exceptions out of 8191
+ 57i,10n,65p,1135b,295s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<C:/Users/VANSH SACHAN/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfo
+nts/cm/cmmi10.pfb><C:/Users/VANSH SACHAN/AppData/Local/Programs/MiKTeX/fonts/ty
+pe1/public/amsfonts/cm/cmmi5.pfb><C:/Users/VANSH SACHAN/AppData/Local/Programs/
+MiKTeX/fonts/type1/public/amsfonts/cm/cmmi6.pfb><C:/Users/VANSH SACHAN/AppData/
+Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi7.pfb><C:/Users/VANSH 
+SACHAN/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><
+C:/Users/VANSH SACHAN/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts
+/cm/cmr5.pfb><C:/Users/VANSH SACHAN/AppData/Local/Programs/MiKTeX/fonts/type1/p
+ublic/amsfonts/cm/cmr6.pfb><C:/Users/VANSH SACHAN/AppData/Local/Programs/MiKTeX
+/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Users/VANSH SACHAN/AppData/Local/P
+rograms/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/VANSH SACHAN/A
+ppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy5.pfb><C:/Users
+/VANSH SACHAN/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy
+7.pfb><C:/Users/VANSH SACHAN/AppData/Local/Programs/MiKTeX/fonts/type1/public/a
+msfonts/cm/cmsy8.pfb><C:/Users/VANSH SACHAN/AppData/Local/Programs/MiKTeX/fonts
+/type1/urw/courier/ucrr8a.pfb><C:/Users/VANSH SACHAN/AppData/Local/Programs/MiK
+TeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/VANSH SACHAN/AppData/Local/Progr
+ams/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
+Output written on supplement.pdf (6 pages, 8030319 bytes).
+PDF statistics:
+ 630 PDF objects out of 1000 (max. 8388607)
+ 0 named destinations out of 1000 (max. 500000)
+ 51 words of extra memory for PDF output out of 10000 (max. 10000000)
+

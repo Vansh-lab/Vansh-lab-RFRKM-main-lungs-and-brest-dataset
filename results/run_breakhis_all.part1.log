@@ -1,0 +1,418 @@
+[skip] resnet50
+[skip] efficientnet_b0
+[skip] densenet121
+patient efficientnet_b0 400X_split0 RandomForest  val=0.870 test_acc=82.42 auc=0.899 (2484.0s)
+patient efficientnet_b0 400X_split0 KNN           val=0.858 test_acc=82.71 auc=0.870 (68.7s)
+patient efficientnet_b0 400X_split0 Ridge         val=0.876 test_acc=87.03 auc=0.924 (12.0s)
+patient efficientnet_b0 400X_split0 RVFL          val=0.873 test_acc=87.90 auc=0.924 (24.3s)
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=2.64897e-17): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+patient efficientnet_b0 400X_split1 RFRKM         val=0.748 test_acc=73.25 auc=0.794 (31.2s)
+patient efficientnet_b0 400X_split1 RFRKM-scaled  val=0.858 test_acc=75.06 auc=0.794 (30.5s)
+patient efficientnet_b0 400X_split1 SVM-RBF       val=0.874 test_acc=74.81 auc=0.802 (93.4s)
+patient efficientnet_b0 400X_split1 SVM-linear    val=0.871 test_acc=75.06 auc=0.798 (50.4s)
+patient efficientnet_b0 400X_split1 LogReg        val=0.861 test_acc=74.81 auc=0.777 (6.6s)
+patient efficientnet_b0 400X_split1 RandomForest  val=0.874 test_acc=73.51 auc=0.759 (1958.2s)
+patient efficientnet_b0 400X_split1 KNN           val=0.871 test_acc=73.51 auc=0.729 (37.8s)
+patient efficientnet_b0 400X_split1 Ridge         val=0.864 test_acc=75.06 auc=0.781 (12.3s)
+patient efficientnet_b0 400X_split1 RVFL          val=0.864 test_acc=75.32 auc=0.801 (23.1s)
+patient efficientnet_b0 400X_split2 RFRKM         val=0.843 test_acc=74.94 auc=0.850 (31.9s)
+patient efficientnet_b0 400X_split2 RFRKM-scaled  val=0.864 test_acc=82.60 auc=0.878 (29.7s)
+patient efficientnet_b0 400X_split2 SVM-RBF       val=0.861 test_acc=81.44 auc=0.870 (85.0s)
+patient efficientnet_b0 400X_split2 SVM-linear    val=0.861 test_acc=79.81 auc=0.875 (43.7s)
+patient efficientnet_b0 400X_split2 LogReg        val=0.859 test_acc=81.90 auc=0.869 (6.2s)
+patient efficientnet_b0 400X_split2 RandomForest  val=0.846 test_acc=76.33 auc=0.815 (640.8s)
+patient efficientnet_b0 400X_split2 KNN           val=0.825 test_acc=77.49 auc=0.805 (24.8s)
+patient efficientnet_b0 400X_split2 Ridge         val=0.861 test_acc=81.90 auc=0.872 (5.5s)
+patient efficientnet_b0 400X_split2 RVFL          val=0.864 test_acc=81.67 auc=0.876 (12.7s)
+patient efficientnet_b0 400X_split3 RFRKM         val=0.866 test_acc=81.87 auc=0.921 (19.7s)
+patient efficientnet_b0 400X_split3 RFRKM-scaled  val=0.869 test_acc=85.20 auc=0.931 (20.2s)
+patient efficientnet_b0 400X_split3 SVM-RBF       val=0.849 test_acc=85.20 auc=0.929 (89.2s)
+patient efficientnet_b0 400X_split3 SVM-linear    val=0.846 test_acc=86.71 auc=0.931 (47.6s)
+patient efficientnet_b0 400X_split3 LogReg        val=0.836 test_acc=84.29 auc=0.926 (5.0s)
+patient efficientnet_b0 400X_split3 RandomForest  val=0.836 test_acc=83.99 auc=0.919 (604.0s)
+patient efficientnet_b0 400X_split3 KNN           val=0.836 test_acc=80.36 auc=0.901 (18.5s)
+patient efficientnet_b0 400X_split3 Ridge         val=0.846 test_acc=84.29 auc=0.917 (6.5s)
+patient efficientnet_b0 400X_split3 RVFL          val=0.846 test_acc=84.59 auc=0.921 (14.8s)
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=2.81159e-17): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+patient efficientnet_b0 400X_split4 RFRKM         val=0.731 test_acc=83.93 auc=0.898 (16.0s)
+patient efficientnet_b0 400X_split4 RFRKM-scaled  val=0.767 test_acc=80.65 auc=0.873 (16.3s)
+patient efficientnet_b0 400X_split4 SVM-RBF       val=0.785 test_acc=80.95 auc=0.872 (72.8s)
+patient efficientnet_b0 400X_split4 SVM-linear    val=0.779 test_acc=80.36 auc=0.865 (39.9s)
+patient efficientnet_b0 400X_split4 LogReg        val=0.772 test_acc=80.65 auc=0.865 (4.1s)
+patient efficientnet_b0 400X_split4 RandomForest  val=0.779 test_acc=80.65 auc=0.871 (496.4s)
+patient efficientnet_b0 400X_split4 KNN           val=0.764 test_acc=81.55 auc=0.887 (24.5s)
+patient efficientnet_b0 400X_split4 Ridge         val=0.774 test_acc=80.36 auc=0.866 (6.1s)
+patient efficientnet_b0 400X_split4 RVFL          val=0.756 test_acc=81.85 auc=0.879 (13.2s)
+patient densenet121 40X_split0 RFRKM         val=0.919 test_acc=91.29 auc=0.974 (16.6s)
+patient densenet121 40X_split0 RFRKM-scaled  val=0.927 test_acc=92.04 auc=0.982 (17.4s)
+patient densenet121 40X_split0 SVM-RBF       val=0.929 test_acc=87.81 auc=0.961 (57.0s)
+patient densenet121 40X_split0 SVM-linear    val=0.927 test_acc=86.82 auc=0.956 (27.4s)
+patient densenet121 40X_split0 LogReg        val=0.921 test_acc=87.31 auc=0.949 (3.6s)
+patient densenet121 40X_split0 RandomForest  val=0.919 test_acc=86.57 auc=0.930 (457.7s)
+patient densenet121 40X_split0 KNN           val=0.906 test_acc=80.35 auc=0.873 (49.4s)
+patient densenet121 40X_split0 Ridge         val=0.927 test_acc=88.56 auc=0.961 (5.1s)
+patient densenet121 40X_split0 RVFL          val=0.929 test_acc=88.81 auc=0.960 (12.3s)
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=2.41838e-17): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+patient densenet121 40X_split1 RFRKM         val=0.860 test_acc=87.44 auc=0.913 (15.3s)
+patient densenet121 40X_split1 RFRKM-scaled  val=0.885 test_acc=87.18 auc=0.935 (16.2s)
+patient densenet121 40X_split1 SVM-RBF       val=0.899 test_acc=86.67 auc=0.935 (59.3s)
+patient densenet121 40X_split1 SVM-linear    val=0.913 test_acc=84.36 auc=0.912 (30.8s)
+patient densenet121 40X_split1 LogReg        val=0.891 test_acc=83.59 auc=0.920 (4.1s)
+patient densenet121 40X_split1 RandomForest  val=0.899 test_acc=82.82 auc=0.913 (807.6s)
+patient densenet121 40X_split1 KNN           val=0.866 test_acc=82.56 auc=0.913 (18.8s)
+patient densenet121 40X_split1 Ridge         val=0.891 test_acc=83.08 auc=0.919 (6.1s)
+patient densenet121 40X_split1 RVFL          val=0.880 test_acc=86.92 auc=0.936 (13.8s)
+patient densenet121 40X_split2 RFRKM         val=0.890 test_acc=88.07 auc=0.947 (15.3s)
+patient densenet121 40X_split2 RFRKM-scaled  val=0.890 test_acc=85.39 auc=0.928 (15.0s)
+patient densenet121 40X_split2 SVM-RBF       val=0.862 test_acc=87.04 auc=0.935 (183.2s)
+patient densenet121 40X_split2 SVM-linear    val=0.867 test_acc=87.04 auc=0.937 (37.6s)
+patient densenet121 40X_split2 LogReg        val=0.892 test_acc=87.45 auc=0.943 (4.2s)
+patient densenet121 40X_split2 RandomForest  val=0.830 test_acc=82.92 auc=0.895 (696.6s)
+patient densenet121 40X_split2 KNN           val=0.805 test_acc=84.16 auc=0.841 (36.5s)
+patient densenet121 40X_split2 Ridge         val=0.867 test_acc=87.24 auc=0.941 (12.5s)
+patient densenet121 40X_split2 RVFL          val=0.877 test_acc=86.42 auc=0.919 (13.5s)
+patient densenet121 40X_split3 RFRKM         val=0.889 test_acc=92.93 auc=0.979 (16.3s)
+patient densenet121 40X_split3 RFRKM-scaled  val=0.895 test_acc=93.21 auc=0.987 (16.9s)
+patient densenet121 40X_split3 SVM-RBF       val=0.895 test_acc=91.03 auc=0.974 (67.7s)
+patient densenet121 40X_split3 SVM-linear    val=0.889 test_acc=92.39 auc=0.986 (32.4s)
+patient densenet121 40X_split3 LogReg        val=0.898 test_acc=91.30 auc=0.982 (4.5s)
+patient densenet121 40X_split3 RandomForest  val=0.874 test_acc=88.32 auc=0.950 (887.4s)
+patient densenet121 40X_split3 KNN           val=0.886 test_acc=85.33 auc=0.822 (91.4s)
+patient densenet121 40X_split3 Ridge         val=0.886 test_acc=93.21 auc=0.985 (28.4s)
+patient densenet121 40X_split3 RVFL          val=0.886 test_acc=92.93 auc=0.987 (29.9s)
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=2.64224e-17): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+patient densenet121 40X_split4 RFRKM         val=0.900 test_acc=90.25 auc=0.979 (42.1s)
+patient densenet121 40X_split4 RFRKM-scaled  val=0.927 test_acc=96.10 auc=0.995 (16.2s)
+patient densenet121 40X_split4 SVM-RBF       val=0.904 test_acc=93.87 auc=0.987 (63.3s)
+patient densenet121 40X_split4 SVM-linear    val=0.906 test_acc=93.87 auc=0.988 (29.3s)
+patient densenet121 40X_split4 LogReg        val=0.902 test_acc=94.43 auc=0.991 (4.2s)
+patient densenet121 40X_split4 RandomForest  val=0.869 test_acc=91.92 auc=0.983 (891.7s)
+patient densenet121 40X_split4 KNN           val=0.886 test_acc=91.36 auc=0.956 (98.1s)
+patient densenet121 40X_split4 Ridge         val=0.889 test_acc=94.99 auc=0.992 (33.0s)
+patient densenet121 40X_split4 RVFL          val=0.902 test_acc=91.92 auc=0.979 (43.4s)
+patient densenet121 100X_split0 RFRKM         val=0.860 test_acc=85.71 auc=0.935 (34.8s)
+patient densenet121 100X_split0 RFRKM-scaled  val=0.904 test_acc=91.63 auc=0.972 (17.3s)
+patient densenet121 100X_split0 SVM-RBF       val=0.904 test_acc=93.10 auc=0.981 (70.0s)
+patient densenet121 100X_split0 SVM-linear    val=0.896 test_acc=84.98 auc=0.942 (32.8s)
+patient densenet121 100X_split0 LogReg        val=0.894 test_acc=85.96 auc=0.936 (4.3s)
+patient densenet121 100X_split0 RandomForest  val=0.904 test_acc=87.68 auc=0.949 (833.6s)
+patient densenet121 100X_split0 KNN           val=0.906 test_acc=82.76 auc=0.900 (130.8s)
+patient densenet121 100X_split0 Ridge         val=0.901 test_acc=91.87 auc=0.968 (14.6s)
+patient densenet121 100X_split0 RVFL          val=0.901 test_acc=91.63 auc=0.969 (34.4s)
+patient densenet121 100X_split1 RFRKM         val=0.887 test_acc=87.75 auc=0.922 (28.5s)
+patient densenet121 100X_split1 RFRKM-scaled  val=0.912 test_acc=84.50 auc=0.918 (17.0s)
+patient densenet121 100X_split1 SVM-RBF       val=0.912 test_acc=85.00 auc=0.929 (59.4s)
+patient densenet121 100X_split1 SVM-linear    val=0.912 test_acc=84.50 auc=0.929 (41.0s)
+patient densenet121 100X_split1 LogReg        val=0.917 test_acc=84.75 auc=0.913 (4.3s)
+patient densenet121 100X_split1 RandomForest  val=0.914 test_acc=80.75 auc=0.881 (674.2s)
+patient densenet121 100X_split1 KNN           val=0.912 test_acc=80.75 auc=0.858 (41.7s)
+patient densenet121 100X_split1 Ridge         val=0.917 test_acc=86.75 auc=0.928 (12.6s)
+patient densenet121 100X_split1 RVFL          val=0.914 test_acc=84.75 auc=0.920 (24.9s)
+patient densenet121 100X_split2 RFRKM         val=0.870 test_acc=84.18 auc=0.924 (14.8s)
+patient densenet121 100X_split2 RFRKM-scaled  val=0.884 test_acc=86.41 auc=0.939 (15.3s)
+patient densenet121 100X_split2 SVM-RBF       val=0.875 test_acc=87.02 auc=0.941 (60.5s)
+patient densenet121 100X_split2 SVM-linear    val=0.875 test_acc=86.82 auc=0.949 (29.1s)
+patient densenet121 100X_split2 LogReg        val=0.868 test_acc=83.98 auc=0.910 (4.8s)
+patient densenet121 100X_split2 RandomForest  val=0.819 test_acc=85.19 auc=0.861 (55446.1s)
+patient densenet121 100X_split2 KNN           val=0.787 test_acc=81.74 auc=0.820 (15.2s)
+patient densenet121 100X_split2 Ridge         val=0.854 test_acc=87.22 auc=0.918 (2.9s)
+patient densenet121 100X_split2 RVFL          val=0.852 test_acc=86.21 auc=0.923 (8.6s)
+patient densenet121 100X_split3 RFRKM         val=0.906 test_acc=84.93 auc=0.953 (20.0s)
+patient densenet121 100X_split3 RFRKM-scaled  val=0.918 test_acc=89.04 auc=0.951 (22.0s)
+patient densenet121 100X_split3 SVM-RBF       val=0.929 test_acc=88.22 auc=0.956 (77.7s)
+patient densenet121 100X_split3 SVM-linear    val=0.921 test_acc=87.67 auc=0.955 (40.0s)
+patient densenet121 100X_split3 LogReg        val=0.918 test_acc=86.03 auc=0.952 (4.9s)
+patient densenet121 100X_split3 RandomForest  val=0.880 test_acc=85.75 auc=0.926 (1539.1s)
+patient densenet121 100X_split3 KNN           val=0.888 test_acc=86.85 auc=0.928 (217.9s)
+joblib.externals.loky.process_executor._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Users\VANSH SACHAN\AppData\Local\Programs\Python\Python313\Lib\site-packages\joblib\externals\loky\backend\queues.py", line 159, in _feed
+    obj_ = dumps(obj, reducers=reducers)
+  File "C:\Users\VANSH SACHAN\AppData\Local\Programs\Python\Python313\Lib\site-packages\joblib\externals\loky\backend\reduction.py", line 214, in dumps
+    dump(obj, buf, reducers=reducers, protocol=protocol)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\VANSH SACHAN\AppData\Local\Programs\Python\Python313\Lib\site-packages\joblib\externals\loky\backend\reduction.py", line 207, in dump
+    _LokyPickler(file, reducers=reducers, protocol=protocol).dump(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\VANSH SACHAN\AppData\Local\Programs\Python\Python313\Lib\site-packages\joblib\externals\cloudpickle\cloudpickle.py", line 1313, in dump
+    return super().dump(obj)
+           ~~~~~~~~~~~~^^^^^
+  File "C:\Users\VANSH SACHAN\AppData\Local\Programs\Python\Python313\Lib\site-packages\joblib\_memmapping_reducer.py", line 497, in __call__
+    for dumped_filename in dump(a, filename):
+                           ~~~~^^^^^^^^^^^^^
+  File "C:\Users\VANSH SACHAN\AppData\Local\Programs\Python\Python313\Lib\site-packages\joblib\numpy_pickle.py", line 600, in dump
+    NumpyPickler(f, protocol=protocol).dump(value)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\VANSH SACHAN\AppData\Local\Programs\Python\Python313\Lib\pickle.py", line 484, in dump
+    self.save(obj)
+    ~~~~~~~~~^^^^^
+  File "C:\Users\VANSH SACHAN\AppData\Local\Programs\Python\Python313\Lib\site-packages\joblib\numpy_pickle.py", line 392, in save
+    wrapper.write_array(obj, self)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\VANSH SACHAN\AppData\Local\Programs\Python\Python313\Lib\site-packages\joblib\numpy_pickle.py", line 157, in write_array
+    pickler.file_handle.write(chunk.tobytes("C"))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 28] No space left on device
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\run_breakhis.py", line 48, in <module>
+    t0 = time.time(); best, tdf = tune(name, Xtr, ytr, s, protocol="val", Xval=Xva, yval=yva, n_jobs=a.jobs, run=run); sel = tdf[tdf.selected].iloc[0]
+                                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\tuning.py", line 45, in tune
+    res = Parallel(n_jobs=n_jobs)(delayed(_eval_cfg)(name, p, Xtr, ytr, splits, Xval, yval, seed) for p in cfgs)
+  File "C:\Users\VANSH SACHAN\AppData\Local\Programs\Python\Python313\Lib\site-packages\joblib\parallel.py", line 2072, in __call__
+    return output if self.return_generator else list(output)
+                                                ~~~~^^^^^^^^
+  File "C:\Users\VANSH SACHAN\AppData\Local\Programs\Python\Python313\Lib\site-packages\joblib\parallel.py", line 1682, in _get_outputs
+    yield from self._retrieve()
+  File "C:\Users\VANSH SACHAN\AppData\Local\Programs\Python\Python313\Lib\site-packages\joblib\parallel.py", line 1784, in _retrieve
+    self._raise_error_fast()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\VANSH SACHAN\AppData\Local\Programs\Python\Python313\Lib\site-packages\joblib\parallel.py", line 1859, in _raise_error_fast
+    error_job.get_result(self.timeout)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\VANSH SACHAN\AppData\Local\Programs\Python\Python313\Lib\site-packages\joblib\parallel.py", line 758, in get_result
+    return self._return_or_raise()
+           ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\VANSH SACHAN\AppData\Local\Programs\Python\Python313\Lib\site-packages\joblib\parallel.py", line 773, in _return_or_raise
+    raise self._result
+_pickle.PicklingError: Could not pickle the task to send it to the workers.
+100X: train 1290 images (49 patients), val 385, test 406 (held out)
+[100X] epoch  1 train_loss 0.3980 val_loss 0.3449 val_acc 86.5% best_epoch 1 time 1413s
+[100X] epoch  2 train_loss 0.2142 val_loss 0.3221 val_acc 87.8% best_epoch 2 time 1004s
+[100X] epoch  3 train_loss 0.1523 val_loss 0.4281 val_acc 91.7% best_epoch 2 time 836s
+[100X] epoch  4 train_loss 0.1400 val_loss 0.5035 val_acc 81.0% best_epoch 2 time 706s
+[100X] epoch  5 train_loss 0.1302 val_loss 0.3304 val_acc 90.9% best_epoch 2 time 570s
+[100X] epoch  6 train_loss 0.1165 val_loss 0.4740 val_acc 87.5% best_epoch 2 time 600s
+[100X] epoch  7 train_loss 0.0976 val_loss 0.4474 val_acc 90.1% best_epoch 2 time 672s
+training finished: 7 epochs, best val loss 0.3221 at epoch 2
+features (2081, 2048) nan=0 in 299s
+done
+patient ft-resnet50 100X_split0_seed0 RFRKM         val=0.886 test_acc=90.64 auc=0.982 (40.5s)
+patient ft-resnet50 100X_split0_seed0 RFRKM-scaled  val=0.909 test_acc=94.83 auc=0.985 (29.5s)
+patient ft-resnet50 100X_split0_seed0 SVM-RBF       val=0.906 test_acc=95.07 auc=0.985 (127.1s)
+patient ft-resnet50 100X_split0_seed0 SVM-linear    val=0.909 test_acc=95.57 auc=0.985 (41.1s)
+patient ft-resnet50 100X_split0_seed0 LogReg        val=0.909 test_acc=95.81 auc=0.985 (6.8s)
+patient ft-resnet50 100X_split0_seed0 RandomForest  val=0.904 test_acc=93.84 auc=0.985 (1015.6s)
+patient ft-resnet50 100X_split0_seed0 KNN           val=0.826 test_acc=84.98 auc=0.956 (86.7s)
+patient ft-resnet50 100X_split0_seed0 Ridge         val=0.912 test_acc=94.83 auc=0.985 (10.0s)
+patient ft-resnet50 100X_split0_seed0 RVFL          val=0.899 test_acc=93.10 auc=0.988 (20.7s)
+ALL DONE
+400X: train 1142 images (49 patients), val 331, test 347 (held out)
+[400X] epoch  1 train_loss 0.4178 val_loss 0.3910 val_acc 78.2% best_epoch 1 time 506s
+[400X] epoch  2 train_loss 0.2452 val_loss 0.3168 val_acc 86.7% best_epoch 2 time 514s
+[400X] epoch  3 train_loss 0.2134 val_loss 0.3214 val_acc 84.9% best_epoch 2 time 523s
+[400X] epoch  4 train_loss 0.1445 val_loss 0.3014 val_acc 87.3% best_epoch 4 time 450s
+[400X] epoch  5 train_loss 0.1606 val_loss 0.3486 val_acc 83.1% best_epoch 4 time 499s
+[400X] epoch  6 train_loss 0.1476 val_loss 0.5448 val_acc 85.8% best_epoch 4 time 1004s
+[400X] epoch  7 train_loss 0.1222 val_loss 0.4992 val_acc 83.4% best_epoch 4 time 698s
+[400X] epoch  8 train_loss 0.0973 val_loss 0.4941 val_acc 84.0% best_epoch 4 time 670s
+[400X] epoch  9 train_loss 0.0703 val_loss 0.4801 val_acc 83.4% best_epoch 4 time 653s
+training finished: 9 epochs, best val loss 0.3014 at epoch 4
+features (1820, 2048) nan=0 in 403s
+done
+patient ft-resnet50 400X_split0_seed0 RFRKM         val=0.897 test_acc=85.88 auc=0.926 (33.6s)
+patient ft-resnet50 400X_split0_seed0 RFRKM-scaled  val=0.906 test_acc=85.88 auc=0.932 (24.4s)
+patient ft-resnet50 400X_split0_seed0 SVM-RBF       val=0.894 test_acc=87.03 auc=0.933 (84.0s)
+patient ft-resnet50 400X_split0_seed0 SVM-linear    val=0.891 test_acc=85.30 auc=0.928 (16.5s)
+patient ft-resnet50 400X_split0_seed0 LogReg        val=0.894 test_acc=87.03 auc=0.929 (5.3s)
+patient ft-resnet50 400X_split0_seed0 RandomForest  val=0.897 test_acc=84.15 auc=0.930 (702.9s)
+patient ft-resnet50 400X_split0_seed0 KNN           val=0.873 test_acc=82.42 auc=0.913 (19.9s)
+patient ft-resnet50 400X_split0_seed0 Ridge         val=0.894 test_acc=87.03 auc=0.929 (10.1s)
+patient ft-resnet50 400X_split0_seed0 RVFL          val=0.891 test_acc=86.17 auc=0.929 (16.9s)
+ALL DONE
+40X: train 1212 images (49 patients), val 381, test 402 (held out)
+[40X] epoch  1 train_loss 0.4243 val_loss 0.3997 val_acc 85.6% best_epoch 1 time 752s
+[40X] epoch  2 train_loss 0.2272 val_loss 0.4511 val_acc 85.3% best_epoch 1 time 890s
+[40X] epoch  3 train_loss 0.1584 val_loss 0.6488 val_acc 81.9% best_epoch 1 time 894s
+[40X] epoch  4 train_loss 0.1611 val_loss 0.5636 val_acc 84.3% best_epoch 1 time 1185s
+[40X] epoch  5 train_loss 0.1344 val_loss 0.6597 val_acc 80.1% best_epoch 1 time 1018s
+[40X] epoch  6 train_loss 0.1095 val_loss 0.3846 val_acc 85.8% best_epoch 6 time 1221s
+[40X] epoch  7 train_loss 0.0807 val_loss 0.5776 val_acc 87.1% best_epoch 6 time 1142s
+[40X] epoch  8 train_loss 0.0579 val_loss 0.6004 val_acc 84.5% best_epoch 6 time 1125s
+[40X] epoch  9 train_loss 0.0665 val_loss 0.5375 val_acc 85.6% best_epoch 6 time 902s
+[40X] epoch 10 train_loss 0.0539 val_loss 0.6284 val_acc 82.9% best_epoch 6 time 715s
+[40X] epoch 11 train_loss 0.0521 val_loss 0.5787 val_acc 83.5% best_epoch 6 time 338s
+training finished: 11 epochs, best val loss 0.3846 at epoch 6
+features (1995, 2048) nan=0 in 195s
+done
+patient ft-resnet50 40X_split0_seed0 RFRKM         val=0.879 test_acc=88.06 auc=0.964 (37.0s)
+patient ft-resnet50 40X_split0_seed0 RFRKM-scaled  val=0.921 test_acc=87.81 auc=0.946 (25.7s)
+patient ft-resnet50 40X_split0_seed0 SVM-RBF       val=0.900 test_acc=87.31 auc=0.943 (172.7s)
+patient ft-resnet50 40X_split0_seed0 SVM-linear    val=0.903 test_acc=87.56 auc=0.941 (89.0s)
+patient ft-resnet50 40X_split0_seed0 LogReg        val=0.916 test_acc=88.81 auc=0.947 (22.8s)
+patient ft-resnet50 40X_split0_seed0 RandomForest  val=0.890 test_acc=89.30 auc=0.957 (894.7s)
+patient ft-resnet50 40X_split0_seed0 KNN           val=0.861 test_acc=82.59 auc=0.853 (25.8s)
+patient ft-resnet50 40X_split0_seed0 Ridge         val=0.908 test_acc=89.05 auc=0.944 (6.8s)
+patient ft-resnet50 40X_split0_seed0 RVFL          val=0.885 test_acc=86.82 auc=0.957 (14.3s)
+ALL DONE
+200X: train 1255 images (49 patients), val 375, test 383 (held out)
+[200X] epoch  1 train_loss 0.4420 val_loss 0.4626 val_acc 90.9% best_epoch 1 time 361s
+[200X] epoch  2 train_loss 0.2158 val_loss 0.5053 val_acc 84.3% best_epoch 1 time 396s
+[200X] epoch  3 train_loss 0.1649 val_loss 0.4551 val_acc 80.5% best_epoch 3 time 354s
+[200X] epoch  4 train_loss 0.1249 val_loss 0.4332 val_acc 82.9% best_epoch 4 time 354s
+[200X] epoch  5 train_loss 0.1212 val_loss 0.3087 val_acc 85.9% best_epoch 5 time 357s
+[200X] epoch  6 train_loss 0.1142 val_loss 0.4159 val_acc 83.7% best_epoch 5 time 341s
+[200X] epoch  7 train_loss 0.0788 val_loss 0.3974 val_acc 85.1% best_epoch 5 time 487s
+[200X] epoch  8 train_loss 0.0810 val_loss 0.3991 val_acc 84.8% best_epoch 5 time 440s
+[200X] epoch  9 train_loss 0.0634 val_loss 0.4038 val_acc 85.9% best_epoch 5 time 387s
+[200X] epoch 10 train_loss 0.0578 val_loss 0.4860 val_acc 83.5% best_epoch 5 time 376s
+training finished: 10 epochs, best val loss 0.3087 at epoch 5
+features (2013, 2048) nan=0 in 188s
+done
+patient ft-resnet50 200X_split0_seed0 RFRKM         val=0.856 test_acc=86.95 auc=0.952 (30.1s)
+patient ft-resnet50 200X_split0_seed0 RFRKM-scaled  val=0.867 test_acc=90.08 auc=0.976 (20.5s)
+patient ft-resnet50 200X_split0_seed0 SVM-RBF       val=0.888 test_acc=86.68 auc=0.979 (57.0s)
+patient ft-resnet50 200X_split0_seed0 SVM-linear    val=0.888 test_acc=87.21 auc=0.980 (17.5s)
+patient ft-resnet50 200X_split0_seed0 LogReg        val=0.909 test_acc=91.64 auc=0.978 (4.6s)
+patient ft-resnet50 200X_split0_seed0 RandomForest  val=0.856 test_acc=89.56 auc=0.971 (655.1s)
+patient ft-resnet50 200X_split0_seed0 KNN           val=0.779 test_acc=81.98 auc=0.858 (21.4s)
+patient ft-resnet50 200X_split0_seed0 Ridge         val=0.888 test_acc=91.12 auc=0.978 (7.1s)
+patient ft-resnet50 200X_split0_seed0 RVFL          val=0.864 test_acc=90.08 auc=0.975 (13.7s)
+ALL DONE
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=1.02159e-17): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+image resnet50 40X_split0 RFRKM         val=0.927 test_acc=92.23 auc=0.973 (26.8s)
+image resnet50 40X_split0 RFRKM-scaled  val=0.957 test_acc=94.99 auc=0.986 (19.3s)
+image resnet50 40X_split0 SVM-RBF       val=0.950 test_acc=94.99 auc=0.987 (61.9s)
+image resnet50 40X_split0 SVM-linear    val=0.942 test_acc=92.98 auc=0.970 (28.8s)
+image resnet50 40X_split0 LogReg        val=0.942 test_acc=94.24 auc=0.972 (5.2s)
+image resnet50 40X_split0 RandomForest  val=0.917 test_acc=91.73 auc=0.964 (1228.2s)
+image resnet50 40X_split0 KNN           val=0.917 test_acc=92.23 auc=0.963 (33.9s)
+image resnet50 40X_split0 Ridge         val=0.945 test_acc=93.23 auc=0.977 (6.4s)
+image resnet50 40X_split0 RVFL          val=0.947 test_acc=93.23 auc=0.976 (13.2s)
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=1.20119e-17): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+image resnet50 40X_split1 RFRKM         val=0.917 test_acc=92.48 auc=0.964 (17.5s)
+image resnet50 40X_split1 RFRKM-scaled  val=0.935 test_acc=92.98 auc=0.966 (18.0s)
+image resnet50 40X_split1 SVM-RBF       val=0.947 test_acc=94.24 auc=0.983 (60.6s)
+image resnet50 40X_split1 SVM-linear    val=0.932 test_acc=94.24 auc=0.973 (28.2s)
+image resnet50 40X_split1 LogReg        val=0.932 test_acc=94.24 auc=0.974 (4.9s)
+image resnet50 40X_split1 RandomForest  val=0.895 test_acc=90.23 auc=0.959 (951.9s)
+image resnet50 40X_split1 KNN           val=0.895 test_acc=89.97 auc=0.884 (24.0s)
+image resnet50 40X_split1 Ridge         val=0.930 test_acc=92.23 auc=0.969 (6.3s)
+image resnet50 40X_split1 RVFL          val=0.925 test_acc=91.98 auc=0.964 (13.3s)
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=1.13725e-17): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+image resnet50 40X_split2 RFRKM         val=0.905 test_acc=87.22 auc=0.977 (18.4s)
+image resnet50 40X_split2 RFRKM-scaled  val=0.932 test_acc=94.49 auc=0.985 (18.7s)
+image resnet50 40X_split2 SVM-RBF       val=0.937 test_acc=93.48 auc=0.983 (60.3s)
+image resnet50 40X_split2 SVM-linear    val=0.930 test_acc=91.23 auc=0.972 (27.4s)
+image resnet50 40X_split2 LogReg        val=0.927 test_acc=91.48 auc=0.975 (5.0s)
+image resnet50 40X_split2 RandomForest  val=0.907 test_acc=88.22 auc=0.948 (1071.9s)
+image resnet50 40X_split2 KNN           val=0.890 test_acc=88.47 auc=0.964 (33.2s)
+image resnet50 40X_split2 Ridge         val=0.912 test_acc=93.23 auc=0.978 (6.4s)
+image resnet50 40X_split2 RVFL          val=0.912 test_acc=92.98 auc=0.976 (13.8s)
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=8.81526e-18): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=1.00337e-16): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+image resnet50 100X_split0 RFRKM         val=0.957 test_acc=92.33 auc=0.966 (20.3s)
+image resnet50 100X_split0 RFRKM-scaled  val=0.954 test_acc=93.05 auc=0.976 (20.9s)
+image resnet50 100X_split0 SVM-RBF       val=0.954 test_acc=92.33 auc=0.980 (71.7s)
+image resnet50 100X_split0 SVM-linear    val=0.945 test_acc=91.61 auc=0.968 (34.0s)
+image resnet50 100X_split0 LogReg        val=0.952 test_acc=92.33 auc=0.972 (5.4s)
+image resnet50 100X_split0 RandomForest  val=0.921 test_acc=88.01 auc=0.951 (1241.5s)
+image resnet50 100X_split0 KNN           val=0.921 test_acc=89.21 auc=0.921 (32.8s)
+image resnet50 100X_split0 Ridge         val=0.957 test_acc=91.85 auc=0.968 (6.4s)
+image resnet50 100X_split0 RVFL          val=0.957 test_acc=91.85 auc=0.965 (12.4s)
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=7.52413e-18): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=9.99458e-17): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+image resnet50 100X_split1 RFRKM         val=0.928 test_acc=94.00 auc=0.980 (18.2s)
+image resnet50 100X_split1 RFRKM-scaled  val=0.928 test_acc=94.24 auc=0.981 (18.0s)
+image resnet50 100X_split1 SVM-RBF       val=0.935 test_acc=93.05 auc=0.977 (65.8s)
+image resnet50 100X_split1 SVM-linear    val=0.935 test_acc=92.33 auc=0.975 (32.5s)
+image resnet50 100X_split1 LogReg        val=0.930 test_acc=93.29 auc=0.977 (5.8s)
+image resnet50 100X_split1 RandomForest  val=0.889 test_acc=90.65 auc=0.973 (1078.3s)
+image resnet50 100X_split1 KNN           val=0.899 test_acc=91.61 auc=0.886 (35.8s)
+image resnet50 100X_split1 Ridge         val=0.938 test_acc=94.00 auc=0.979 (7.2s)
+image resnet50 100X_split1 RVFL          val=0.935 test_acc=93.76 auc=0.978 (12.2s)
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=9.56264e-18): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+image resnet50 100X_split2 RFRKM         val=0.930 test_acc=93.53 auc=0.974 (18.2s)
+image resnet50 100X_split2 RFRKM-scaled  val=0.954 test_acc=94.24 auc=0.981 (19.1s)
+image resnet50 100X_split2 SVM-RBF       val=0.935 test_acc=93.76 auc=0.977 (67.5s)
+image resnet50 100X_split2 SVM-linear    val=0.918 test_acc=92.33 auc=0.967 (30.3s)
+image resnet50 100X_split2 LogReg        val=0.921 test_acc=92.09 auc=0.969 (4.8s)
+image resnet50 100X_split2 RandomForest  val=0.889 test_acc=88.25 auc=0.950 (873.0s)
+image resnet50 100X_split2 KNN           val=0.913 test_acc=88.97 auc=0.919 (25.2s)
+image resnet50 100X_split2 Ridge         val=0.945 test_acc=92.09 auc=0.977 (5.8s)
+image resnet50 100X_split2 RVFL          val=0.935 test_acc=93.29 auc=0.974 (11.6s)
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=1.05004e-17): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+image resnet50 200X_split0 RFRKM         val=0.943 test_acc=92.56 auc=0.975 (15.2s)
+image resnet50 200X_split0 RFRKM-scaled  val=0.958 test_acc=92.31 auc=0.978 (16.0s)
+image resnet50 200X_split0 SVM-RBF       val=0.960 test_acc=93.55 auc=0.983 (54.7s)
+image resnet50 200X_split0 SVM-linear    val=0.948 test_acc=92.56 auc=0.976 (24.7s)
+image resnet50 200X_split0 LogReg        val=0.953 test_acc=92.80 auc=0.976 (4.4s)
+image resnet50 200X_split0 RandomForest  val=0.913 test_acc=89.08 auc=0.947 (799.9s)
+image resnet50 200X_split0 KNN           val=0.923 test_acc=89.58 auc=0.944 (21.5s)
+image resnet50 200X_split0 Ridge         val=0.953 test_acc=92.31 auc=0.978 (5.5s)
+image resnet50 200X_split0 RVFL          val=0.953 test_acc=92.06 auc=0.977 (12.4s)
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=1.19963e-17): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+image resnet50 200X_split1 RFRKM         val=0.931 test_acc=92.56 auc=0.963 (15.4s)
+image resnet50 200X_split1 RFRKM-scaled  val=0.945 test_acc=93.05 auc=0.978 (16.0s)
+image resnet50 200X_split1 SVM-RBF       val=0.953 test_acc=91.81 auc=0.975 (54.3s)
+image resnet50 200X_split1 SVM-linear    val=0.933 test_acc=90.32 auc=0.958 (23.7s)
+image resnet50 200X_split1 LogReg        val=0.938 test_acc=91.32 auc=0.959 (4.3s)
+image resnet50 200X_split1 RandomForest  val=0.901 test_acc=86.60 auc=0.930 (756.2s)
+image resnet50 200X_split1 KNN           val=0.918 test_acc=91.32 auc=0.882 (24.5s)
+image resnet50 200X_split1 Ridge         val=0.943 test_acc=92.06 auc=0.967 (5.6s)
+image resnet50 200X_split1 RVFL          val=0.938 test_acc=92.56 auc=0.964 (11.8s)
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=1.17531e-17): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+image resnet50 200X_split2 RFRKM         val=0.921 test_acc=92.31 auc=0.976 (15.4s)
+image resnet50 200X_split2 RFRKM-scaled  val=0.950 test_acc=94.54 auc=0.987 (16.1s)
+image resnet50 200X_split2 SVM-RBF       val=0.950 test_acc=94.04 auc=0.983 (54.1s)
+image resnet50 200X_split2 SVM-linear    val=0.931 test_acc=92.80 auc=0.973 (25.6s)
+image resnet50 200X_split2 LogReg        val=0.938 test_acc=93.30 auc=0.972 (4.6s)
+image resnet50 200X_split2 RandomForest  val=0.888 test_acc=89.08 auc=0.950 (848.0s)
+image resnet50 200X_split2 KNN           val=0.913 test_acc=87.84 auc=0.940 (29.5s)
+image resnet50 200X_split2 Ridge         val=0.938 test_acc=92.56 auc=0.978 (5.5s)
+image resnet50 200X_split2 RVFL          val=0.935 test_acc=93.30 auc=0.977 (11.1s)
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=1.53776e-17): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+image resnet50 400X_split0 RFRKM         val=0.896 test_acc=92.03 auc=0.964 (12.9s)
+image resnet50 400X_split0 RFRKM-scaled  val=0.915 test_acc=92.03 auc=0.976 (13.4s)
+image resnet50 400X_split0 SVM-RBF       val=0.920 test_acc=90.38 auc=0.969 (48.2s)
+image resnet50 400X_split0 SVM-linear    val=0.885 test_acc=89.56 auc=0.950 (22.6s)
+image resnet50 400X_split0 LogReg        val=0.896 test_acc=90.38 auc=0.949 (4.4s)
+image resnet50 400X_split0 RandomForest  val=0.879 test_acc=85.99 auc=0.925 (782.2s)
+image resnet50 400X_split0 KNN           val=0.876 test_acc=87.09 auc=0.916 (20.8s)
+image resnet50 400X_split0 Ridge         val=0.901 test_acc=91.48 auc=0.965 (5.2s)
+image resnet50 400X_split0 RVFL          val=0.907 test_acc=91.48 auc=0.963 (10.4s)
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=1.53359e-17): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+image resnet50 400X_split1 RFRKM         val=0.931 test_acc=87.36 auc=0.933 (15.7s)
+image resnet50 400X_split1 RFRKM-scaled  val=0.942 test_acc=89.01 auc=0.945 (15.5s)
+image resnet50 400X_split1 SVM-RBF       val=0.945 test_acc=88.74 auc=0.944 (53.1s)
+image resnet50 400X_split1 SVM-linear    val=0.931 test_acc=87.09 auc=0.927 (24.7s)
+image resnet50 400X_split1 LogReg        val=0.940 test_acc=86.54 auc=0.925 (5.1s)
+image resnet50 400X_split1 RandomForest  val=0.901 test_acc=84.34 auc=0.887 (840.3s)
+image resnet50 400X_split1 KNN           val=0.904 test_acc=85.44 auc=0.821 (22.9s)
+image resnet50 400X_split1 Ridge         val=0.934 test_acc=87.91 auc=0.933 (4.9s)
+image resnet50 400X_split1 RVFL          val=0.934 test_acc=87.91 auc=0.934 (10.6s)
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=1.47632e-17): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+image resnet50 400X_split2 RFRKM         val=0.901 test_acc=90.66 auc=0.959 (12.8s)
+image resnet50 400X_split2 RFRKM-scaled  val=0.915 test_acc=92.31 auc=0.978 (13.0s)
+image resnet50 400X_split2 SVM-RBF       val=0.912 test_acc=92.58 auc=0.980 (50.7s)
+image resnet50 400X_split2 SVM-linear    val=0.893 test_acc=90.93 auc=0.969 (24.9s)
+image resnet50 400X_split2 LogReg        val=0.901 test_acc=90.93 auc=0.966 (4.6s)
+image resnet50 400X_split2 RandomForest  val=0.893 test_acc=87.91 auc=0.949 (892.0s)
+image resnet50 400X_split2 KNN           val=0.887 test_acc=88.19 auc=0.928 (29.6s)
+image resnet50 400X_split2 Ridge         val=0.909 test_acc=90.93 auc=0.963 (5.0s)
+image resnet50 400X_split2 RVFL          val=0.907 test_acc=91.76 auc=0.971 (11.1s)
+ALL DONE
+BREAKHIS_CHAIN_DONE

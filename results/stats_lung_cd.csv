@@ -1,0 +1,9 @@
+n_blocks,k_models,model,avg_rank,CD_alpha05,within_CD_of_best,note
+9,8,SVM-RBF,1.2222222222222223,3.499756977531834,True,blocks = 3 seeds x 3 backbones; test images reused and seeds share training data -> not independent
+9,8,SVM-linear,5.166666666666667,3.499756977531834,False,blocks = 3 seeds x 3 backbones; test images reused and seeds share training data -> not independent
+9,8,LogReg,5.055555555555555,3.499756977531834,False,blocks = 3 seeds x 3 backbones; test images reused and seeds share training data -> not independent
+9,8,RandomForest,7.777777777777778,3.499756977531834,False,blocks = 3 seeds x 3 backbones; test images reused and seeds share training data -> not independent
+9,8,KNN,4.277777777777778,3.499756977531834,True,blocks = 3 seeds x 3 backbones; test images reused and seeds share training data -> not independent
+9,8,Ridge,5.722222222222222,3.499756977531834,False,blocks = 3 seeds x 3 backbones; test images reused and seeds share training data -> not independent
+9,8,RVFL,4.5,3.499756977531834,True,blocks = 3 seeds x 3 backbones; test images reused and seeds share training data -> not independent
+9,8,RFRKM-final,2.2777777777777777,3.499756977531834,True,blocks = 3 seeds x 3 backbones; test images reused and seeds share training data -> not independent

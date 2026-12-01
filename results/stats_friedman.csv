@@ -1,0 +1,11 @@
+setting,protocol,backbone,n_blocks,k_models,friedman_chi2,friedman_p,note
+fine-tuned,paper,densenet121,5,8,25.232558139534873,0.0006900204480781622,blocks are seeds on one fixed 36-image test set: not independent data samples
+fine-tuned,paper,resnet50,5,8,17.219251336898406,0.016035816407975072,blocks are seeds on one fixed 36-image test set: not independent data samples
+fine-tuned,robust,densenet121,10,8,13.947169811320743,0.052129007229011017,"blocks are 5x2-CV folds: overlapping training data, indicative"
+fine-tuned,robust,resnet50,10,8,9.864900662251664,0.19635958295442582,"blocks are 5x2-CV folds: overlapping training data, indicative"
+frozen,paper,densenet121,5,8,27.333333333333325,0.00029023234618855175,blocks are seeds on one fixed 36-image test set: not independent data samples
+frozen,paper,efficientnet_b0,5,8,13.09189189189189,0.0699008638801945,blocks are seeds on one fixed 36-image test set: not independent data samples
+frozen,paper,resnet50,5,8,24.767810026385217,0.0008341599389921733,blocks are seeds on one fixed 36-image test set: not independent data samples
+frozen,robust,densenet121,10,8,32.21750000000001,3.7012937030431414e-05,"blocks are 5x2-CV folds: overlapping training data, indicative"
+frozen,robust,efficientnet_b0,10,8,22.767412935323403,0.001871037932504095,"blocks are 5x2-CV folds: overlapping training data, indicative"
+frozen,robust,resnet50,10,8,14.678841309823678,0.04034376188587007,"blocks are 5x2-CV folds: overlapping training data, indicative"

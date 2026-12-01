@@ -1,0 +1,57 @@
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\audit.py:66: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  ex = R("extraction_log.csv").groupby("backbone").apply(lambda g: g.seconds.sum() / 60); chk("paper: extraction 1.5-2.3 min per backbone", 1.4 < ex.min() and ex.max() < 2.4, ex.round(2).to_dict())
+PASS summary files equal recomputation from raw per-run CSVs | 100 (protocol, backbone, model) groups, 0 mismatches
+PASS run counts: paper 5 seeds, robust 10 folds for every backbone | {('paper', 'densenet121'): 5, ('paper', 'efficientnet_b0'): 5, ('paper', 'ft-densenet121'): 5, ('paper', 'ft-resnet50'): 5, ('paper', 'resnet50'): 5, ('robust', 'densenet121'): 10, ('robust', 'efficientnet_b0'): 10, ('robust', 'ft-densenet121'): 10, ('robust', 'ft-resnet50'): 10, ('robust', 'resnet50'): 10}
+PASS no NaN in accuracy/AUC
+PASS BI counts 249 (124/125) train, 36 (18/18) test, 285 pooled (142/143)
+PASS median squared distance 3881 -> 1.89 after scaling | (3880.6, 1.895)
+PASS mean |XX^T| off-diagonal ~285; Frobenius ratio RBF/XX^T ~0.1% | (285.3, 0.00106)
+PASS 32 verification runs, identical predictions, max rel diff 1.1e-11 | 1.1382428252581495e-11
+PASS scores for (C,c1)=(10,100),(1000,1),(1,1000) agree to ~1e-14 | 1.1005085731596864e-14
+PASS paper: DenseNet-121 FP/FN 109/144 (RFRKM-final) and 112/145 (SVM-RBF) | ([[601, 109], [144, 571]], [[598, 112], [145, 570]])
+PASS paper: extraction 1.5-2.3 min per backbone | {'densenet121': 2.33, 'efficientnet_b0': 1.56, 'resnet50': 2.07}
+PASS paper: ResQ Table 2 accuracy range 96-99.8, Table 4 range 84.8-95.2 | (np.float64(96.03), np.float64(99.83), np.float64(84.75), np.float64(95.19))
+PASS paper: Distill-FusionNet 99.58 stated
+PASS timing file: RFRKM keeps 510,450 numbers (ResNet-50)
+PASS robust folds: train/test index sets disjoint in all 10 outer folds, every image tested 5 times
+PASS tuning logs contain only validation metrics (no test columns) | ['cfg_idx', 'model', 'params', 'protocol', 'run', 'seed', 'selected', 'tune_seconds_total', 'val_acc', 'val_auc']
+PASS select_final_rfrkm uses only val_acc / val_auc | inputs: val_acc, val_auc
+PASS tune() has no test-data argument
+PASS fine-tuned robust features exist for all 10 folds x 2 backbones (per-fold fine-tuning)
+PASS BI: no exact duplicate files between train and test (md5) | exact train/test duplicates 0; exact duplicates inside train 0
+INFO BI near-duplicate test images (16x16 average-hash Hamming <= 8 of 256): 0 | min Hamming over test images: 36
+PASS claim: frozen DenseNet-121 robust: significantly better than exactly 5 baselines after Holm | ['LogReg', 'RandomForest', 'KNN', 'Ridge', 'RVFL']
+PASS claim: no baseline significantly better than RFRKM-final after Holm (all groups, both protocols)
+PASS claim: vs SVM-RBF never significant after Holm
+PASS claim: frozen DenseNet-121 robust: RFRKM-final has the highest mean accuracy | RFRKM-final
+PASS claim: paper-style overall position 6 of 8
+PASS claim: fine-tuning changes accuracy by <2 points in most (16 of 18) pairs | 16
+PASS claim: RFRKM-final within Nemenyi CD of best in 9 of 10 groups
+PASS label column in BI_paper_reported.csv is reported_in_paper
+PASS label column in BreakHis_paper_reported.csv is reported_in_paper
+PASS label column in Lung_paper_reported.csv is reported_in_paper
+PASS Lung notebook outputs labelled notebook_output (separate file)
+PASS BreakHis: pooled summary equals recomputation from raw per-run CSVs | 50 groups, 0 mismatches
+PASS BreakHis: run counts (patient frozen 20 per backbone, patient ft-resnet50 4, image resnet50 12) | {('image', 'resnet50'): 12, ('patient', 'densenet121'): 20, ('patient', 'efficientnet_b0'): 20, ('patient', 'ft-resnet50'): 4, ('patient', 'resnet50'): 20}
+PASS BreakHis: every run has all 9 models
+PASS BreakHis: no NaN in accuracy/AUC
+PASS BreakHis patient-wise: patients_overlap_train_test == 0 in every run (logged)
+PASS BreakHis patient-wise: recomputed patient overlap train/val/test = 0 for 5 seeds x 4 magnifications; every part has both classes | overlap=0, single-class parts=0
+PASS BreakHis dataset: 7909 images, 82 patients, 4 magnifications | 7909 images, 82 patients
+PASS BreakHis image-level: patients overlap (labelled secondary protocol)
+PASS BreakHis: no exact duplicate file between test and train/validation (md5), patient-wise and image-level
+PASS BreakHis: patient-wise duplicate-check table shows zero patient overlap
+PASS BreakHis tuning logs contain only validation columns (no test columns) | ['cfg_idx', 'model', 'params', 'protocol', 'run', 'seed', 'selected', 'tune_seconds_total', 'val_acc', 'val_auc']
+PASS claim: BreakHis frozen DenseNet-121: RFRKM-final has the highest mean accuracy | {'densenet121': 'RFRKM-final', 'resnet50': 'RVFL', 'efficientnet_b0': 'SVM-RBF', 'ft-resnet50': 'LogReg'}
+PASS claim: BreakHis frozen ResNet-50 and EfficientNet-B0: RFRKM-final is not the best by mean
+PASS claim: BreakHis fine-tuned ResNet-50: best head by mean is LogReg | LogReg
+PASS claim: BreakHis patient-wise: significantly better than 3 baselines (DenseNet-121), 1 (ResNet-50: KNN), 0 (EfficientNet-B0) | {'densenet121': ['LogReg', 'RandomForest', 'KNN'], 'resnet50': ['KNN']}
+PASS claim: BreakHis: no baseline significantly better than RFRKM-final after Holm
+PASS claim: BreakHis EfficientNet-B0: RFRKM-final below five baselines by mean accuracy
+PASS BreakHis: Friedman rejects equality on all three frozen backbones
+PASS BreakHis_paper_reported.csv contains Tables 2, 4 and 5 of ResQ only
+PASS no unresolved placeholders / '??' in main.tex
+PASS no pending markers remain in the paper; lung stated as not run
+PASS paper avoids superiority wording
+
+ALL CHECKS PASSED 

@@ -1,0 +1,22 @@
+{
+ "n_checks": 32,
+ "all_pred_identical": true,
+ "max_rel_score_diff": 1.1382428252581495e-11,
+ "label_mapping_ok": true,
+ "aus": [
+  {
+   "C": 1e-05,
+   "c1": 1e-05,
+   "sig": 4.0,
+   "acc_orig": 77.88461538461539,
+   "acc_new": 77.88461538461539
+  },
+  {
+   "C": 1e-05,
+   "c1": 1e-05,
+   "sig": 2.0,
+   "acc_orig": 83.65384615384616,
+   "acc_new": 83.65384615384616
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+dataset,backbone,split,n,dim,seconds,device
+BI,resnet50,train,249,2048,114.28,cpu
+BI,resnet50,test,36,2048,10.11,cpu
+BI,efficientnet_b0,train,249,1280,85.05,cpu
+BI,efficientnet_b0,test,36,1280,8.27,cpu
+BI,densenet121,train,249,1024,122.0,cpu
+BI,densenet121,test,36,1024,17.87,cpu

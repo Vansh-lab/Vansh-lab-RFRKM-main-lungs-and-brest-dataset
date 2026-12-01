@@ -1,0 +1,4 @@
+seed,n_test,n_trainval,exact_dup_test_images_in_trainval,exact_dup_unique_hashes,near_dup_test_images_hamming_le8,near_dup_fraction_pct,min_hamming,near_dup_nearest_label_agrees,near_dup_nearest_label_conflicts
+42,5239,12222,426,391,743,14.18,0,743,0
+70,5239,12222,408,385,707,13.49,0,707,0
+165,5239,12222,411,378,730,13.93,0,730,0

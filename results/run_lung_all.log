@@ -1,0 +1,171 @@
+[skip] resnet50
+[skip] efficientnet_b0
+  densenet121 images 1536-2048 of 17461: 113s
+  densenet121 images 2048-2560 of 17461: 95s
+  densenet121 images 2560-3072 of 17461: 101s
+  densenet121 images 3072-3584 of 17461: 65s
+  densenet121 images 3584-4096 of 17461: 70s
+  densenet121 images 4096-4608 of 17461: 70s
+  densenet121 images 4608-5120 of 17461: 125s
+  densenet121 images 5120-5632 of 17461: 119s
+  densenet121 images 5632-6144 of 17461: 131s
+  densenet121 images 6144-6656 of 17461: 146s
+  densenet121 images 6656-7168 of 17461: 169s
+  densenet121 images 7168-7680 of 17461: 74s
+  densenet121 images 7680-8192 of 17461: 85s
+  densenet121 images 8192-8704 of 17461: 82s
+  densenet121 images 8704-9216 of 17461: 114s
+  densenet121 images 9216-9728 of 17461: 85s
+  densenet121 images 9728-10240 of 17461: 66s
+  densenet121 images 10240-10752 of 17461: 79s
+  densenet121 images 10752-11264 of 17461: 75s
+  densenet121 images 11264-11776 of 17461: 68s
+  densenet121 images 11776-12288 of 17461: 81s
+  densenet121 images 12288-12800 of 17461: 94s
+  densenet121 images 12800-13312 of 17461: 42s
+  densenet121 images 13312-13824 of 17461: 42s
+  densenet121 images 13824-14336 of 17461: 43s
+  densenet121 images 14336-14848 of 17461: 50s
+  densenet121 images 14848-15360 of 17461: 49s
+  densenet121 images 15360-15872 of 17461: 52s
+  densenet121 images 15872-16384 of 17461: 51s
+  densenet121 images 16384-16896 of 17461: 48s
+  densenet121 images 16896-17408 of 17461: 47s
+  densenet121 images 17408-17461 of 17461: 5s
+densenet121: (17461, 1024), nan=0, 2536s total, 145.2 ms/image
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=8.29082e-19): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=1.38615e-17): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=1.05171e-17): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+lung resnet50 split42 RFRKM         val=0.9987 test_acc=99.75 auc=1.0000 (2477.2s)
+lung resnet50 split42 RFRKM-scaled  val=0.9985 test_acc=99.81 auc=1.0000 (2123.7s)
+lung resnet50 split42 SVM-RBF       val=0.9985 test_acc=99.83 auc=1.0000 (3420.7s)
+lung resnet50 split42 SVM-linear    val=0.9980 test_acc=99.73 auc=0.9999 (638.7s)
+lung resnet50 split42 LogReg        val=0.9984 test_acc=99.75 auc=0.9999 (45.2s)
+lung resnet50 split42 RandomForest  val=0.9966 test_acc=99.37 auc=0.9998 (6139.3s)
+lung resnet50 split42 KNN           val=0.9980 test_acc=99.73 auc=0.9966 (2091.4s)
+lung resnet50 split42 Ridge         val=0.9984 test_acc=99.75 auc=0.9998 (47.8s)
+lung resnet50 split42 RVFL          val=0.9985 test_acc=99.79 auc=0.9996 (131.4s)
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=2.06008e-18): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=2.08693e-17): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=2.09056e-17): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+lung efficientnet_b0 split42 RFRKM         val=0.9985 test_acc=99.79 auc=1.0000 (1430.8s)
+lung efficientnet_b0 split42 RFRKM-scaled  val=0.9989 test_acc=99.85 auc=1.0000 (1407.2s)
+lung efficientnet_b0 split42 SVM-RBF       val=0.9990 test_acc=99.89 auc=1.0000 (1913.9s)
+lung efficientnet_b0 split42 SVM-linear    val=0.9982 test_acc=99.81 auc=0.9996 (450.8s)
+lung efficientnet_b0 split42 LogReg        val=0.9987 test_acc=99.75 auc=0.9998 (23.4s)
+lung efficientnet_b0 split42 RandomForest  val=0.9966 test_acc=99.50 auc=0.9998 (4395.4s)
+lung efficientnet_b0 split42 KNN           val=0.9982 test_acc=99.81 auc=0.9973 (1293.0s)
+lung efficientnet_b0 split42 Ridge         val=0.9977 test_acc=99.71 auc=0.9998 (21.2s)
+lung efficientnet_b0 split42 RVFL          val=0.9980 test_acc=99.64 auc=0.9992 (85.4s)
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=1.88725e-18): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=2.98684e-17): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=2.24436e-17): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+lung densenet121 split42 RFRKM         val=0.9989 test_acc=99.90 auc=1.0000 (1253.4s)
+lung densenet121 split42 RFRKM-scaled  val=0.9989 test_acc=99.90 auc=1.0000 (1225.9s)
+lung densenet121 split42 SVM-RBF       val=0.9989 test_acc=99.90 auc=1.0000 (1318.0s)
+lung densenet121 split42 SVM-linear    val=0.9984 test_acc=99.71 auc=0.9999 (333.4s)
+lung densenet121 split42 LogReg        val=0.9980 test_acc=99.75 auc=0.9999 (20.5s)
+lung densenet121 split42 RandomForest  val=0.9972 test_acc=99.50 auc=0.9999 (2930.8s)
+lung densenet121 split42 KNN           val=0.9992 test_acc=99.81 auc=0.9981 (1035.5s)
+lung densenet121 split42 Ridge         val=0.9979 test_acc=99.60 auc=0.9999 (15.4s)
+lung densenet121 split42 RVFL          val=0.9987 test_acc=99.83 auc=1.0000 (69.8s)
+ALL DONE
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=9.02699e-19): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=1.05983e-17): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=1.05898e-17): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+lung resnet50 split70 RFRKM         val=0.9987 test_acc=99.92 auc=1.0000 (1989.5s)
+lung resnet50 split70 RFRKM-scaled  val=0.9989 test_acc=99.92 auc=1.0000 (2832.9s)
+lung resnet50 split70 SVM-RBF       val=0.9989 test_acc=99.90 auc=1.0000 (4820.7s)
+lung resnet50 split70 SVM-linear    val=0.9969 test_acc=99.85 auc=0.9999 (725.8s)
+lung resnet50 split70 LogReg        val=0.9967 test_acc=99.75 auc=0.9997 (35.2s)
+lung resnet50 split70 RandomForest  val=0.9967 test_acc=99.75 auc=1.0000 (12746.9s)
+lung resnet50 split70 KNN           val=0.9985 test_acc=99.89 auc=0.9989 (5000.9s)
+lung resnet50 split70 Ridge         val=0.9977 test_acc=99.85 auc=0.9994 (96.3s)
+lung resnet50 split70 RVFL          val=0.9979 test_acc=99.85 auc=0.9995 (235.2s)
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=2.26731e-18): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=2.23882e-17): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=2.2406e-17): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+lung efficientnet_b0 split70 RFRKM         val=0.9987 test_acc=99.92 auc=1.0000 (2276.8s)
+lung efficientnet_b0 split70 RFRKM-scaled  val=0.9987 test_acc=99.94 auc=1.0000 (2161.1s)
+lung efficientnet_b0 split70 SVM-RBF       val=0.9990 test_acc=99.96 auc=1.0000 (3008.1s)
+lung efficientnet_b0 split70 SVM-linear    val=0.9977 test_acc=99.89 auc=0.9996 (688.2s)
+lung efficientnet_b0 split70 LogReg        val=0.9980 test_acc=99.89 auc=0.9995 (58.3s)
+lung efficientnet_b0 split70 RandomForest  val=0.9971 test_acc=99.73 auc=1.0000 (8577.8s)
+lung efficientnet_b0 split70 KNN           val=0.9989 test_acc=99.89 auc=0.9987 (2001.0s)
+lung efficientnet_b0 split70 Ridge         val=0.9979 test_acc=99.83 auc=0.9997 (37.6s)
+lung efficientnet_b0 split70 RVFL          val=0.9984 test_acc=99.85 auc=0.9995 (152.0s)
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=2.21205e-18): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=2.18666e-17): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=2.18681e-17): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+lung densenet121 split70 RFRKM         val=0.9987 test_acc=99.89 auc=1.0000 (2358.9s)
+lung densenet121 split70 RFRKM-scaled  val=0.9987 test_acc=99.89 auc=1.0000 (2323.6s)
+lung densenet121 split70 SVM-RBF       val=0.9993 test_acc=99.96 auc=1.0000 (3449.3s)
+lung densenet121 split70 SVM-linear    val=0.9971 test_acc=99.85 auc=0.9998 (953.2s)
+lung densenet121 split70 LogReg        val=0.9975 test_acc=99.85 auc=0.9999 (61.1s)
+lung densenet121 split70 RandomForest  val=0.9974 test_acc=99.81 auc=1.0000 (3313.8s)
+lung densenet121 split70 KNN           val=0.9995 test_acc=99.92 auc=0.9993 (1544.2s)
+lung densenet121 split70 Ridge         val=0.9969 test_acc=99.71 auc=0.9999 (26.3s)
+lung densenet121 split70 RVFL          val=0.9977 test_acc=99.85 auc=0.9999 (119.4s)
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=1.00571e-18): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=1.40598e-17): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+lung resnet50 split165 RFRKM         val=0.9995 test_acc=99.89 auc=1.0000 (3876.9s)
+lung resnet50 split165 RFRKM-scaled  val=0.9995 test_acc=99.85 auc=1.0000 (3830.3s)
+lung resnet50 split165 SVM-RBF       val=0.9993 test_acc=99.94 auc=1.0000 (15608.3s)
+lung resnet50 split165 SVM-linear    val=0.9975 test_acc=99.69 auc=0.9999 (1472.0s)
+lung resnet50 split165 LogReg        val=0.9974 test_acc=99.77 auc=1.0000 (70.9s)
+lung resnet50 split165 RandomForest  val=0.9967 test_acc=99.60 auc=1.0000 (7140.7s)
+lung resnet50 split165 KNN           val=0.9992 test_acc=99.87 auc=0.9997 (2734.4s)
+lung resnet50 split165 Ridge         val=0.9982 test_acc=99.85 auc=0.9999 (78.3s)
+lung resnet50 split165 RVFL          val=0.9985 test_acc=99.83 auc=0.9999 (893.5s)
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=2.30946e-18): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=2.27601e-17): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=2.27951e-17): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+lung efficientnet_b0 split165 RFRKM         val=0.9995 test_acc=99.94 auc=0.9997 (3849.7s)
+lung efficientnet_b0 split165 RFRKM-scaled  val=0.9997 test_acc=99.90 auc=0.9999 (3183.3s)
+lung efficientnet_b0 split165 SVM-RBF       val=0.9997 test_acc=99.92 auc=1.0000 (2270.0s)
+lung efficientnet_b0 split165 SVM-linear    val=0.9990 test_acc=99.83 auc=0.9997 (614.8s)
+lung efficientnet_b0 split165 LogReg        val=0.9993 test_acc=99.87 auc=0.9997 (54.5s)
+lung efficientnet_b0 split165 RandomForest  val=0.9974 test_acc=99.77 auc=0.9999 (9427.4s)
+lung efficientnet_b0 split165 KNN           val=0.9985 test_acc=99.81 auc=0.9973 (3316.1s)
+lung efficientnet_b0 split165 Ridge         val=0.9987 test_acc=99.83 auc=0.9998 (61.5s)
+lung efficientnet_b0 split165 RVFL          val=0.9990 test_acc=99.87 auc=0.9998 (245.6s)
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=2.23741e-18): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=2.21201e-17): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\src\rfrkm.py:64: LinAlgWarning: Ill-conditioned matrix (rcond=2.94377e-17): result may not be accurate.
+  self.beta_ = solve(A, Y, overwrite_a=True, check_finite=False)
+lung densenet121 split165 RFRKM         val=0.9992 test_acc=99.94 auc=1.0000 (1564.5s)
+lung densenet121 split165 RFRKM-scaled  val=0.9992 test_acc=99.92 auc=1.0000 (1546.9s)
+lung densenet121 split165 SVM-RBF       val=0.9993 test_acc=99.94 auc=1.0000 (1372.1s)
+lung densenet121 split165 SVM-linear    val=0.9984 test_acc=99.85 auc=1.0000 (363.5s)
+lung densenet121 split165 LogReg        val=0.9975 test_acc=99.85 auc=1.0000 (20.5s)
+lung densenet121 split165 RandomForest  val=0.9980 test_acc=99.83 auc=1.0000 (3111.0s)
+lung densenet121 split165 KNN           val=0.9987 test_acc=99.83 auc=0.9977 (1033.9s)
+lung densenet121 split165 Ridge         val=0.9984 test_acc=99.85 auc=0.9999 (15.2s)
+lung densenet121 split165 RVFL          val=0.9989 test_acc=99.87 auc=0.9999 (64.9s)
+ALL DONE
+LUNG_CHAIN_DONE

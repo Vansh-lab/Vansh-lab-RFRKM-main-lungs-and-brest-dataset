@@ -1,0 +1,108 @@
+% BI results, frozen and fine-tuned, robust 5x2 CV and paper-style (mean ± std)
+\begin{tabular}{lllllllll}
+\hline
+setting & protocol & backbone & model & accuracy & F1 & ROC-AUC & MCC & rank (acc) \\
+\hline
+frozen & robust 5x2 CV & ResNet-50 & RFRKM & 76.42 $\pm$ 3.64 & 76.19 $\pm$ 3.85 & 0.853 $\pm$ 0.043 & 0.531 $\pm$ 0.073 & 5 \\
+frozen & robust 5x2 CV & ResNet-50 & RFRKM-scaled & 76.98 $\pm$ 3.58 & 76.65 $\pm$ 4.05 & 0.852 $\pm$ 0.036 & 0.543 $\pm$ 0.072 & 3 \\
+frozen & robust 5x2 CV & ResNet-50 & RFRKM-final & 76.77 $\pm$ 3.32 & 76.30 $\pm$ 3.73 & 0.854 $\pm$ 0.039 & 0.539 $\pm$ 0.067 & 4* \\
+frozen & robust 5x2 CV & ResNet-50 & SVM-RBF & 77.97 $\pm$ 2.58 & 77.86 $\pm$ 3.11 & 0.862 $\pm$ 0.025 & 0.563 $\pm$ 0.051 & 1 \\
+frozen & robust 5x2 CV & ResNet-50 & SVM-linear & 76.35 $\pm$ 3.89 & 76.33 $\pm$ 4.22 & 0.845 $\pm$ 0.035 & 0.529 $\pm$ 0.078 & 6 \\
+frozen & robust 5x2 CV & ResNet-50 & LogReg & 77.62 $\pm$ 2.83 & 77.46 $\pm$ 3.23 & 0.861 $\pm$ 0.028 & 0.555 $\pm$ 0.056 & 2 \\
+frozen & robust 5x2 CV & ResNet-50 & RandomForest & 74.46 $\pm$ 3.35 & 73.50 $\pm$ 2.66 & 0.838 $\pm$ 0.031 & 0.496 $\pm$ 0.073 & 8 \\
+frozen & robust 5x2 CV & ResNet-50 & KNN & 73.41 $\pm$ 4.06 & 74.50 $\pm$ 4.02 & 0.822 $\pm$ 0.038 & 0.471 $\pm$ 0.082 & 9 \\
+frozen & robust 5x2 CV & ResNet-50 & Ridge & 76.91 $\pm$ 3.51 & 76.83 $\pm$ 3.79 & 0.856 $\pm$ 0.039 & 0.540 $\pm$ 0.070 & 4 \\
+frozen & robust 5x2 CV & ResNet-50 & RVFL & 76.07 $\pm$ 3.48 & 75.88 $\pm$ 3.77 & 0.850 $\pm$ 0.043 & 0.524 $\pm$ 0.070 & 7 \\
+frozen & robust 5x2 CV & EfficientNet-B0 & RFRKM & 76.07 $\pm$ 1.80 & 75.88 $\pm$ 2.07 & 0.839 $\pm$ 0.019 & 0.522 $\pm$ 0.036 & 6 \\
+frozen & robust 5x2 CV & EfficientNet-B0 & RFRKM-scaled & 76.77 $\pm$ 2.25 & 76.36 $\pm$ 2.40 & 0.845 $\pm$ 0.024 & 0.537 $\pm$ 0.045 & 3 \\
+frozen & robust 5x2 CV & EfficientNet-B0 & RFRKM-final & 76.77 $\pm$ 2.25 & 76.41 $\pm$ 2.31 & 0.845 $\pm$ 0.023 & 0.537 $\pm$ 0.045 & 3* \\
+frozen & robust 5x2 CV & EfficientNet-B0 & SVM-RBF & 76.91 $\pm$ 2.85 & 76.63 $\pm$ 2.79 & 0.851 $\pm$ 0.027 & 0.540 $\pm$ 0.058 & 1 \\
+frozen & robust 5x2 CV & EfficientNet-B0 & SVM-linear & 75.09 $\pm$ 2.34 & 74.76 $\pm$ 2.46 & 0.833 $\pm$ 0.021 & 0.503 $\pm$ 0.047 & 8 \\
+frozen & robust 5x2 CV & EfficientNet-B0 & LogReg & 76.56 $\pm$ 2.49 & 76.30 $\pm$ 2.61 & 0.844 $\pm$ 0.020 & 0.532 $\pm$ 0.050 & 4 \\
+frozen & robust 5x2 CV & EfficientNet-B0 & RandomForest & 75.24 $\pm$ 3.96 & 73.83 $\pm$ 4.65 & 0.819 $\pm$ 0.041 & 0.509 $\pm$ 0.078 & 7 \\
+frozen & robust 5x2 CV & EfficientNet-B0 & KNN & 71.09 $\pm$ 3.89 & 71.05 $\pm$ 4.12 & 0.744 $\pm$ 0.059 & 0.424 $\pm$ 0.077 & 9 \\
+frozen & robust 5x2 CV & EfficientNet-B0 & Ridge & 76.49 $\pm$ 1.87 & 76.10 $\pm$ 1.76 & 0.845 $\pm$ 0.021 & 0.531 $\pm$ 0.038 & 5 \\
+frozen & robust 5x2 CV & EfficientNet-B0 & RVFL & 76.77 $\pm$ 2.30 & 76.49 $\pm$ 2.17 & 0.841 $\pm$ 0.021 & 0.536 $\pm$ 0.046 & 2 \\
+frozen & robust 5x2 CV & DenseNet-121 & RFRKM & 80.57 $\pm$ 2.16 & 80.16 $\pm$ 2.49 & 0.881 $\pm$ 0.025 & 0.613 $\pm$ 0.044 & 3 \\
+frozen & robust 5x2 CV & DenseNet-121 & RFRKM-scaled & 82.25 $\pm$ 2.48 & 81.87 $\pm$ 2.44 & 0.901 $\pm$ 0.033 & 0.647 $\pm$ 0.051 & 1 \\
+frozen & robust 5x2 CV & DenseNet-121 & RFRKM-final & 82.25 $\pm$ 2.48 & 81.87 $\pm$ 2.44 & 0.901 $\pm$ 0.033 & 0.647 $\pm$ 0.051 & 1* \\
+frozen & robust 5x2 CV & DenseNet-121 & SVM-RBF & 81.97 $\pm$ 2.26 & 81.54 $\pm$ 2.72 & 0.897 $\pm$ 0.035 & 0.642 $\pm$ 0.045 & 2 \\
+frozen & robust 5x2 CV & DenseNet-121 & SVM-linear & 80.28 $\pm$ 1.78 & 79.83 $\pm$ 1.98 & 0.878 $\pm$ 0.025 & 0.609 $\pm$ 0.036 & 4 \\
+frozen & robust 5x2 CV & DenseNet-121 & LogReg & 80.21 $\pm$ 2.72 & 79.97 $\pm$ 2.90 & 0.882 $\pm$ 0.032 & 0.606 $\pm$ 0.055 & 6 \\
+frozen & robust 5x2 CV & DenseNet-121 & RandomForest & 77.62 $\pm$ 4.00 & 76.81 $\pm$ 4.01 & 0.856 $\pm$ 0.042 & 0.556 $\pm$ 0.083 & 8 \\
+frozen & robust 5x2 CV & DenseNet-121 & KNN & 75.72 $\pm$ 3.76 & 75.23 $\pm$ 4.22 & 0.808 $\pm$ 0.048 & 0.518 $\pm$ 0.076 & 9 \\
+frozen & robust 5x2 CV & DenseNet-121 & Ridge & 79.44 $\pm$ 2.71 & 78.98 $\pm$ 3.01 & 0.872 $\pm$ 0.032 & 0.591 $\pm$ 0.056 & 7 \\
+frozen & robust 5x2 CV & DenseNet-121 & RVFL & 80.22 $\pm$ 2.40 & 79.94 $\pm$ 2.70 & 0.881 $\pm$ 0.029 & 0.606 $\pm$ 0.049 & 5 \\
+frozen & paper-style (given split, 5 seeds) & ResNet-50 & RFRKM & 76.67 $\pm$ 3.73 & 78.38 $\pm$ 3.26 & 0.871 $\pm$ 0.006 & 0.540 $\pm$ 0.073 & 3 \\
+frozen & paper-style (given split, 5 seeds) & ResNet-50 & RFRKM-scaled & 74.44 $\pm$ 3.04 & 77.00 $\pm$ 2.74 & 0.883 $\pm$ 0.006 & 0.501 $\pm$ 0.062 & 6 \\
+frozen & paper-style (given split, 5 seeds) & ResNet-50 & RFRKM-final & 74.44 $\pm$ 3.04 & 77.00 $\pm$ 2.74 & 0.883 $\pm$ 0.006 & 0.501 $\pm$ 0.062 & 5* \\
+frozen & paper-style (given split, 5 seeds) & ResNet-50 & SVM-RBF & 77.78 $\pm$ 0.00 & 80.00 $\pm$ 0.00 & 0.872 $\pm$ 0.003 & 0.570 $\pm$ 0.000 & 1 \\
+frozen & paper-style (given split, 5 seeds) & ResNet-50 & SVM-linear & 72.78 $\pm$ 3.04 & 75.42 $\pm$ 2.12 & 0.855 $\pm$ 0.004 & 0.466 $\pm$ 0.056 & 7 \\
+frozen & paper-style (given split, 5 seeds) & ResNet-50 & LogReg & 77.22 $\pm$ 1.24 & 79.38 $\pm$ 1.38 & 0.859 $\pm$ 0.010 & 0.557 $\pm$ 0.028 & 2 \\
+frozen & paper-style (given split, 5 seeds) & ResNet-50 & RandomForest & 72.78 $\pm$ 3.04 & 76.60 $\pm$ 1.99 & 0.844 $\pm$ 0.021 & 0.481 $\pm$ 0.054 & 7 \\
+frozen & paper-style (given split, 5 seeds) & ResNet-50 & KNN & 67.22 $\pm$ 3.04 & 73.10 $\pm$ 1.81 & 0.768 $\pm$ 0.071 & 0.382 $\pm$ 0.056 & 9 \\
+frozen & paper-style (given split, 5 seeds) & ResNet-50 & Ridge & 76.11 $\pm$ 1.52 & 78.15 $\pm$ 1.69 & 0.876 $\pm$ 0.010 & 0.532 $\pm$ 0.034 & 5 \\
+frozen & paper-style (given split, 5 seeds) & ResNet-50 & RVFL & 76.67 $\pm$ 3.73 & 78.38 $\pm$ 3.26 & 0.873 $\pm$ 0.008 & 0.540 $\pm$ 0.073 & 3 \\
+frozen & paper-style (given split, 5 seeds) & EfficientNet-B0 & RFRKM & 71.67 $\pm$ 1.24 & 71.11 $\pm$ 2.48 & 0.834 $\pm$ 0.004 & 0.434 $\pm$ 0.022 & 6 \\
+frozen & paper-style (given split, 5 seeds) & EfficientNet-B0 & RFRKM-scaled & 69.44 $\pm$ 0.00 & 68.57 $\pm$ 0.00 & 0.841 $\pm$ 0.010 & 0.389 $\pm$ 0.000 & 9 \\
+frozen & paper-style (given split, 5 seeds) & EfficientNet-B0 & RFRKM-final & 69.44 $\pm$ 0.00 & 68.57 $\pm$ 0.00 & 0.841 $\pm$ 0.010 & 0.389 $\pm$ 0.000 & 8* \\
+frozen & paper-style (given split, 5 seeds) & EfficientNet-B0 & SVM-RBF & 72.22 $\pm$ 2.78 & 72.73 $\pm$ 3.53 & 0.833 $\pm$ 0.006 & 0.446 $\pm$ 0.057 & 5 \\
+frozen & paper-style (given split, 5 seeds) & EfficientNet-B0 & SVM-linear & 72.22 $\pm$ 0.00 & 72.22 $\pm$ 0.00 & 0.836 $\pm$ 0.008 & 0.444 $\pm$ 0.000 & 3 \\
+frozen & paper-style (given split, 5 seeds) & EfficientNet-B0 & LogReg & 72.22 $\pm$ 1.96 & 70.61 $\pm$ 1.47 & 0.838 $\pm$ 0.003 & 0.448 $\pm$ 0.042 & 3 \\
+frozen & paper-style (given split, 5 seeds) & EfficientNet-B0 & RandomForest & 76.11 $\pm$ 5.41 & 74.09 $\pm$ 6.73 & 0.791 $\pm$ 0.039 & 0.528 $\pm$ 0.107 & 1 \\
+frozen & paper-style (given split, 5 seeds) & EfficientNet-B0 & KNN & 73.89 $\pm$ 2.48 & 72.76 $\pm$ 3.41 & 0.748 $\pm$ 0.011 & 0.479 $\pm$ 0.048 & 2 \\
+frozen & paper-style (given split, 5 seeds) & EfficientNet-B0 & Ridge & 71.67 $\pm$ 1.24 & 71.17 $\pm$ 1.61 & 0.836 $\pm$ 0.008 & 0.434 $\pm$ 0.025 & 6 \\
+frozen & paper-style (given split, 5 seeds) & EfficientNet-B0 & RVFL & 71.11 $\pm$ 3.17 & 70.68 $\pm$ 4.18 & 0.833 $\pm$ 0.012 & 0.423 $\pm$ 0.063 & 8 \\
+frozen & paper-style (given split, 5 seeds) & DenseNet-121 & RFRKM & 83.33 $\pm$ 0.00 & 83.33 $\pm$ 0.00 & 0.898 $\pm$ 0.000 & 0.667 $\pm$ 0.000 & 1 \\
+frozen & paper-style (given split, 5 seeds) & DenseNet-121 & RFRKM-scaled & 79.44 $\pm$ 1.52 & 78.80 $\pm$ 2.18 & 0.910 $\pm$ 0.006 & 0.591 $\pm$ 0.029 & 7 \\
+frozen & paper-style (given split, 5 seeds) & DenseNet-121 & RFRKM-final & 79.44 $\pm$ 1.52 & 78.80 $\pm$ 2.18 & 0.910 $\pm$ 0.006 & 0.591 $\pm$ 0.029 & 6* \\
+frozen & paper-style (given split, 5 seeds) & DenseNet-121 & SVM-RBF & 80.56 $\pm$ 1.96 & 79.52 $\pm$ 2.14 & 0.897 $\pm$ 0.011 & 0.615 $\pm$ 0.040 & 5 \\
+frozen & paper-style (given split, 5 seeds) & DenseNet-121 & SVM-linear & 82.22 $\pm$ 2.48 & 81.83 $\pm$ 2.32 & 0.902 $\pm$ 0.047 & 0.646 $\pm$ 0.051 & 3 \\
+frozen & paper-style (given split, 5 seeds) & DenseNet-121 & LogReg & 80.56 $\pm$ 0.00 & 80.00 $\pm$ 0.00 & 0.909 $\pm$ 0.003 & 0.612 $\pm$ 0.000 & 5 \\
+frozen & paper-style (given split, 5 seeds) & DenseNet-121 & RandomForest & 75.00 $\pm$ 3.40 & 74.49 $\pm$ 4.00 & 0.812 $\pm$ 0.020 & 0.501 $\pm$ 0.068 & 8 \\
+frozen & paper-style (given split, 5 seeds) & DenseNet-121 & KNN & 72.78 $\pm$ 3.04 & 72.74 $\pm$ 4.19 & 0.727 $\pm$ 0.029 & 0.460 $\pm$ 0.061 & 9 \\
+frozen & paper-style (given split, 5 seeds) & DenseNet-121 & Ridge & 83.33 $\pm$ 0.00 & 83.51 $\pm$ 0.39 & 0.910 $\pm$ 0.011 & 0.667 $\pm$ 0.002 & 1 \\
+frozen & paper-style (given split, 5 seeds) & DenseNet-121 & RVFL & 81.67 $\pm$ 1.52 & 81.33 $\pm$ 1.83 & 0.902 $\pm$ 0.003 & 0.634 $\pm$ 0.030 & 4 \\
+fine-tuned & robust 5x2 CV & ResNet-50 & RFRKM & 76.64 $\pm$ 4.31 & 76.50 $\pm$ 4.73 & 0.851 $\pm$ 0.032 & 0.536 $\pm$ 0.086 & 4 \\
+fine-tuned & robust 5x2 CV & ResNet-50 & RFRKM-scaled & 76.29 $\pm$ 4.68 & 75.87 $\pm$ 5.95 & 0.849 $\pm$ 0.038 & 0.529 $\pm$ 0.091 & 7 \\
+fine-tuned & robust 5x2 CV & ResNet-50 & RFRKM-final & 76.29 $\pm$ 4.88 & 75.89 $\pm$ 6.07 & 0.849 $\pm$ 0.039 & 0.529 $\pm$ 0.096 & 6* \\
+fine-tuned & robust 5x2 CV & ResNet-50 & SVM-RBF & 78.18 $\pm$ 3.87 & 78.02 $\pm$ 3.86 & 0.865 $\pm$ 0.025 & 0.566 $\pm$ 0.077 & 1 \\
+fine-tuned & robust 5x2 CV & ResNet-50 & SVM-linear & 77.83 $\pm$ 3.43 & 77.84 $\pm$ 3.28 & 0.852 $\pm$ 0.027 & 0.559 $\pm$ 0.068 & 2 \\
+fine-tuned & robust 5x2 CV & ResNet-50 & LogReg & 76.15 $\pm$ 5.63 & 75.64 $\pm$ 6.61 & 0.847 $\pm$ 0.039 & 0.526 $\pm$ 0.111 & 8 \\
+fine-tuned & robust 5x2 CV & ResNet-50 & RandomForest & 76.43 $\pm$ 4.40 & 76.41 $\pm$ 4.86 & 0.849 $\pm$ 0.036 & 0.532 $\pm$ 0.087 & 6 \\
+fine-tuned & robust 5x2 CV & ResNet-50 & KNN & 77.06 $\pm$ 3.66 & 76.39 $\pm$ 4.55 & 0.859 $\pm$ 0.032 & 0.551 $\pm$ 0.068 & 3 \\
+fine-tuned & robust 5x2 CV & ResNet-50 & Ridge & 76.15 $\pm$ 4.89 & 75.90 $\pm$ 6.11 & 0.848 $\pm$ 0.040 & 0.526 $\pm$ 0.095 & 9 \\
+fine-tuned & robust 5x2 CV & ResNet-50 & RVFL & 76.56 $\pm$ 3.86 & 76.46 $\pm$ 4.43 & 0.851 $\pm$ 0.032 & 0.535 $\pm$ 0.076 & 5 \\
+fine-tuned & robust 5x2 CV & DenseNet-121 & RFRKM & 81.41 $\pm$ 2.00 & 81.39 $\pm$ 2.23 & 0.883 $\pm$ 0.016 & 0.630 $\pm$ 0.043 & 3 \\
+fine-tuned & robust 5x2 CV & DenseNet-121 & RFRKM-scaled & 82.04 $\pm$ 1.81 & 81.95 $\pm$ 2.16 & 0.892 $\pm$ 0.019 & 0.643 $\pm$ 0.038 & 1 \\
+fine-tuned & robust 5x2 CV & DenseNet-121 & RFRKM-final & 82.04 $\pm$ 1.81 & 81.95 $\pm$ 2.16 & 0.891 $\pm$ 0.019 & 0.643 $\pm$ 0.038 & 1* \\
+fine-tuned & robust 5x2 CV & DenseNet-121 & SVM-RBF & 81.97 $\pm$ 2.37 & 81.82 $\pm$ 2.79 & 0.892 $\pm$ 0.013 & 0.642 $\pm$ 0.049 & 2 \\
+fine-tuned & robust 5x2 CV & DenseNet-121 & SVM-linear & 81.34 $\pm$ 2.37 & 81.28 $\pm$ 2.66 & 0.884 $\pm$ 0.016 & 0.629 $\pm$ 0.048 & 4 \\
+fine-tuned & robust 5x2 CV & DenseNet-121 & LogReg & 81.20 $\pm$ 1.99 & 81.07 $\pm$ 2.75 & 0.886 $\pm$ 0.013 & 0.627 $\pm$ 0.041 & 5 \\
+fine-tuned & robust 5x2 CV & DenseNet-121 & RandomForest & 79.24 $\pm$ 3.47 & 78.75 $\pm$ 4.09 & 0.871 $\pm$ 0.025 & 0.587 $\pm$ 0.068 & 9 \\
+fine-tuned & robust 5x2 CV & DenseNet-121 & KNN & 80.78 $\pm$ 2.33 & 79.89 $\pm$ 2.79 & 0.892 $\pm$ 0.018 & 0.620 $\pm$ 0.046 & 6 \\
+fine-tuned & robust 5x2 CV & DenseNet-121 & Ridge & 80.63 $\pm$ 1.83 & 80.60 $\pm$ 2.36 & 0.885 $\pm$ 0.019 & 0.615 $\pm$ 0.039 & 7 \\
+fine-tuned & robust 5x2 CV & DenseNet-121 & RVFL & 80.35 $\pm$ 1.32 & 80.34 $\pm$ 1.49 & 0.882 $\pm$ 0.015 & 0.610 $\pm$ 0.028 & 8 \\
+fine-tuned & paper-style (given split, 5 seeds) & ResNet-50 & RFRKM & 72.22 $\pm$ 0.00 & 72.22 $\pm$ 0.00 & 0.812 $\pm$ 0.000 & 0.444 $\pm$ 0.000 & 3 \\
+fine-tuned & paper-style (given split, 5 seeds) & ResNet-50 & RFRKM-scaled & 69.44 $\pm$ 2.78 & 70.31 $\pm$ 1.90 & 0.809 $\pm$ 0.015 & 0.390 $\pm$ 0.055 & 7 \\
+fine-tuned & paper-style (given split, 5 seeds) & ResNet-50 & RFRKM-final & 70.56 $\pm$ 2.48 & 71.07 $\pm$ 1.71 & 0.811 $\pm$ 0.014 & 0.412 $\pm$ 0.049 & 5* \\
+fine-tuned & paper-style (given split, 5 seeds) & ResNet-50 & SVM-RBF & 75.00 $\pm$ 3.40 & 76.21 $\pm$ 2.96 & 0.854 $\pm$ 0.013 & 0.503 $\pm$ 0.067 & 1 \\
+fine-tuned & paper-style (given split, 5 seeds) & ResNet-50 & SVM-linear & 72.22 $\pm$ 2.78 & 72.86 $\pm$ 1.77 & 0.823 $\pm$ 0.021 & 0.447 $\pm$ 0.054 & 5 \\
+fine-tuned & paper-style (given split, 5 seeds) & ResNet-50 & LogReg & 66.67 $\pm$ 1.96 & 68.74 $\pm$ 1.87 & 0.804 $\pm$ 0.012 & 0.336 $\pm$ 0.040 & 9 \\
+fine-tuned & paper-style (given split, 5 seeds) & ResNet-50 & RandomForest & 70.56 $\pm$ 3.17 & 71.37 $\pm$ 2.76 & 0.793 $\pm$ 0.022 & 0.412 $\pm$ 0.063 & 6 \\
+fine-tuned & paper-style (given split, 5 seeds) & ResNet-50 & KNN & 73.33 $\pm$ 5.41 & 74.02 $\pm$ 4.55 & 0.818 $\pm$ 0.012 & 0.468 $\pm$ 0.107 & 2 \\
+fine-tuned & paper-style (given split, 5 seeds) & ResNet-50 & Ridge & 68.33 $\pm$ 1.52 & 69.53 $\pm$ 1.01 & 0.807 $\pm$ 0.007 & 0.368 $\pm$ 0.030 & 8 \\
+fine-tuned & paper-style (given split, 5 seeds) & ResNet-50 & RVFL & 72.22 $\pm$ 0.00 & 72.22 $\pm$ 0.00 & 0.810 $\pm$ 0.003 & 0.444 $\pm$ 0.000 & 3 \\
+fine-tuned & paper-style (given split, 5 seeds) & DenseNet-121 & RFRKM & 77.22 $\pm$ 4.56 & 76.88 $\pm$ 5.75 & 0.890 $\pm$ 0.012 & 0.546 $\pm$ 0.090 & 7 \\
+fine-tuned & paper-style (given split, 5 seeds) & DenseNet-121 & RFRKM-scaled & 78.89 $\pm$ 3.73 & 78.98 $\pm$ 4.69 & 0.893 $\pm$ 0.009 & 0.579 $\pm$ 0.074 & 4 \\
+fine-tuned & paper-style (given split, 5 seeds) & DenseNet-121 & RFRKM-final & 78.89 $\pm$ 3.73 & 78.98 $\pm$ 4.69 & 0.893 $\pm$ 0.009 & 0.579 $\pm$ 0.074 & 4* \\
+fine-tuned & paper-style (given split, 5 seeds) & DenseNet-121 & SVM-RBF & 81.67 $\pm$ 1.52 & 82.33 $\pm$ 1.71 & 0.896 $\pm$ 0.004 & 0.636 $\pm$ 0.032 & 1 \\
+fine-tuned & paper-style (given split, 5 seeds) & DenseNet-121 & SVM-linear & 78.33 $\pm$ 1.24 & 78.44 $\pm$ 1.48 & 0.898 $\pm$ 0.001 & 0.567 $\pm$ 0.025 & 6 \\
+fine-tuned & paper-style (given split, 5 seeds) & DenseNet-121 & LogReg & 81.67 $\pm$ 1.52 & 82.16 $\pm$ 1.51 & 0.890 $\pm$ 0.004 & 0.635 $\pm$ 0.031 & 1 \\
+fine-tuned & paper-style (given split, 5 seeds) & DenseNet-121 & RandomForest & 77.22 $\pm$ 2.32 & 78.33 $\pm$ 1.75 & 0.856 $\pm$ 0.008 & 0.548 $\pm$ 0.044 & 8 \\
+fine-tuned & paper-style (given split, 5 seeds) & DenseNet-121 & KNN & 70.56 $\pm$ 1.52 & 71.05 $\pm$ 1.07 & 0.868 $\pm$ 0.023 & 0.411 $\pm$ 0.030 & 9 \\
+fine-tuned & paper-style (given split, 5 seeds) & DenseNet-121 & Ridge & 80.00 $\pm$ 1.24 & 80.42 $\pm$ 1.48 & 0.891 $\pm$ 0.002 & 0.601 $\pm$ 0.025 & 3 \\
+fine-tuned & paper-style (given split, 5 seeds) & DenseNet-121 & RVFL & 78.89 $\pm$ 3.73 & 78.98 $\pm$ 4.69 & 0.890 $\pm$ 0.008 & 0.579 $\pm$ 0.074 & 4 \\
+\hline
+\end{tabular}
+% takeaway: By mean accuracy an RFRKM variant is first in 3 of 10 groups (frozen/robust/DenseNet-121; frozen/paper/DenseNet-121; fine-tuned/robust/DenseNet-121); in the others a baseline is first (RandomForest, SVM-RBF). After Holm correction RFRKM-final is significantly better than some baselines only in: frozen/robust/densenet121 (vs LogReg, RandomForest, KNN, Ridge, RVFL); frozen/robust/efficientnet_b0 (vs KNN); significantly worse than a baseline after Holm in 0 comparisons. Against SVM-RBF: 0 of 10 group comparisons are significant after Holm.
