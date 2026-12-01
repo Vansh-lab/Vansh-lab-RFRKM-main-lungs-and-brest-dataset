@@ -16,6 +16,8 @@
 \usepackage{enumitem}
 \usepackage[labelfont=bf,labelsep=period,font=small]{caption}
 \usepackage{microtype}
+\usepackage{subfigure}
+\newcommand{\circled}[1]{\textcircled{\small#1}}
 \renewcommand{\figurename}{Fig.}
 \newcommand{\pending}[1]{\textcolor{red}{\textit{[PENDING: #1]}}}
 \newcommand{\verify}{\textcolor{red}{[VERIFY]}}
@@ -127,12 +129,12 @@ BreakHis \cite{spanhol2016} is a widely used breast histopathology benchmark. Re
 
 \section{Method}\label{sec:method}
 \subsection{Pipeline}
-Figure~\ref{fig:f1} shows the pipeline used in all experiments: an image is mapped to a feature vector by a CNN with ImageNet weights, either frozen or fine-tuned on the training part of the data; features are standardized with training statistics only; optionally multiplied by $1/\sqrt{d}$; and passed to a classifier that is tuned on validation data.
+Figures~\ref{fig:f1}--\ref{fig:r10} illustrate the pipeline and architecture (details in Supplementary Figs.~\ref{fig:r2}, \ref{fig:r8}, \ref{fig:r9}, \ref{fig:r11}). Figure~\ref{fig:f1} shows the pipeline used in all experiments: an image is mapped to a feature vector by a CNN with ImageNet weights, either frozen or fine-tuned on the training part of the data; features are standardized with training statistics only; optionally multiplied by $1/\sqrt{d}$; and passed to a classifier that is tuned on validation data.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.95\textwidth]{../figures/F1_workflow.pdf}
-\caption{Workflow of the study. The classifier (RFRKM or one of seven baselines) is tuned with 60 configurations on training or validation data; the test data are used once per run. RFRKM-final denotes the variant (RFRKM or RFRKM-scaled) selected per run on validation data.}
+\includegraphics[width=0.95\textwidth]{../figures/R1_pipeline.pdf}
+\caption{RFRKM evaluation pipeline. Datasets are split into train/validation and test; images are preprocessed and passed through a frozen ImageNet backbone; the RFRKM head is fitted in closed form ($\beta=(K/C+c_1 I)^{-1}Y$) and tuned on validation data only; the test set is used once per run. RFRKM-final denotes the variant (RFRKM or RFRKM-scaled) chosen per run on validation data.}
 \label{fig:f1}
 \end{figure*}
 
@@ -155,8 +157,8 @@ Our implementation (\texttt{src/rfrkm.py}) changes only the numerics of the orig
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{../figures/F2_rfrkm_formulation.pdf}
-\caption{RFRKM formulation as implemented: RBF and linear kernels are summed, one linear system is solved for $\beta$ (no back-propagation), and scores are obtained from kernel evaluations against the stored training samples.}
+\includegraphics[width=\columnwidth]{../figures/R3_closed_form.pdf}
+\caption{RFRKM closed-form solution (left) versus iterative gradient methods (right). $K=\text{RBF}(X,X)+XX^\top$, $\beta=(K/C+c_1 I)^{-1}Y$; score $=k_\text{test}\beta$. No back-propagation; solution computed in a single linear-system solve.}
 \label{fig:f2}
 \end{figure}
 
@@ -192,7 +194,7 @@ Lung (two-class)$^\ddagger$ & 6{,}111 & 6{,}111 & 5{,}239 & run \\
 \subsection{Features}
 \emph{Frozen:} ResNet-50, EfficientNet-B0 and DenseNet-121 with torchvision ImageNet weights, final classifier removed, global-pooled features of dimension 2048, 1280 and 1024. Preprocessing: resize to 256, centre crop 224, ImageNet normalisation, no augmentation, identical for all splits (lung dataset: direct resize to 224$\times$224 without centre crop, as in the Distill-FusionNet notebooks).
 
-\emph{Fine-tuned:} ResNet-50 and DenseNet-121 are fine-tuned on training images only (full network trainable, new two-class head; SGD with learning rate $10^{-3}$, momentum 0.9, StepLR(7, 0.1), cross-entropy; at most 30 epochs; early stopping on the validation loss with patience 5; RandomResizedCrop(224) and horizontal flip on training images only, as in the ResQ code). A stratified 20\% of the training images is held out as validation for early stopping. Batch size is 16 (ResQ uses 64; we have about 200 training images and a CPU), and images are cached at 512 pixels short side before cropping. Features are the penultimate layer outputs (2048-d and 1024-d) for all images, extracted with the same evaluation transform as the frozen features. In the paper-style protocol the network is fine-tuned once per backbone (seed 0; ResNet-50 stopped after @@ftpaper|epochs|resnet50@@ epochs, DenseNet-121 after @@ftpaper|epochs|densenet121@@). In the robust protocol it is fine-tuned inside every fold on that fold's outer-training images only (about 114 of them for fine-tuning and 28--29 for early stopping), so that no information from the outer-test fold reaches the features; this took on average @@ftinfo|epochs|resnet50@@ (ResNet-50) and @@ftinfo|epochs|densenet121@@ (DenseNet-121) epochs per fold.
+\emph{Fine-tuned:} The two backbone variants (frozen and fine-tuned) are illustrated in Supplementary Figure~\ref{fig:r2}. Supplementary Figure~\ref{fig:r7} shows training and validation loss during fine-tuning. ResNet-50 and DenseNet-121 are fine-tuned on training images only (full network trainable, new two-class head; SGD with learning rate $10^{-3}$, momentum 0.9, StepLR(7, 0.1), cross-entropy; at most 30 epochs; early stopping on the validation loss with patience 5; RandomResizedCrop(224) and horizontal flip on training images only, as in the ResQ code). A stratified 20\% of the training images is held out as validation for early stopping. Batch size is 16 (ResQ uses 64; we have about 200 training images and a CPU), and images are cached at 512 pixels short side before cropping. Features are the penultimate layer outputs (2048-d and 1024-d) for all images, extracted with the same evaluation transform as the frozen features. In the paper-style protocol the network is fine-tuned once per backbone (seed 0; ResNet-50 stopped after @@ftpaper|epochs|resnet50@@ epochs, DenseNet-121 after @@ftpaper|epochs|densenet121@@). In the robust protocol it is fine-tuned inside every fold on that fold's outer-training images only (about 114 of them for fine-tuning and 28--29 for early stopping), so that no information from the outer-test fold reaches the features; this took on average @@ftinfo|epochs|resnet50@@ (ResNet-50) and @@ftinfo|epochs|densenet121@@ (DenseNet-121) epochs per fold.
 
 \emph{BreakHis:} frozen features of all three backbones are extracted once for all 7{,}909 images with the same transform. Fine-tuned features are used for ResNet-50 only and for patient split 0 (one fine-tuning run per magnification, as in ResQ: SGD, learning rate $10^{-3}$, StepLR(7, 0.1), batch 16, early stopping with patience 5 on the validation split of the given split, at most 30 epochs); the fine-tuned network never sees the test patients. Because there is one run per magnification, fine-tuned BreakHis results carry no standard deviation and no significance test.
 
@@ -233,7 +235,7 @@ Tables~\ref{tab:frozen_robust}--\ref{tab:ft_paper} give accuracy and ROC-AUC; th
 @@TABLE|RES_frozen_robust@@
 
 \subsection{Frozen features, robust protocol}
-Table~\ref{tab:frozen_robust} shows the results of the 10 outer folds. With DenseNet-121 features RFRKM-final obtains @@acc|frozen|robust|densenet121|RFRKM-final@@\% (ROC-AUC @@auc|frozen|robust|densenet121|RFRKM-final@@), the highest mean accuracy, followed by SVM-RBF at @@acc|frozen|robust|densenet121|SVM-RBF@@\%. The paired difference to SVM-RBF is @@bdiff|frozen|robust|densenet121|RFRKM-final|SVM-RBF@@ points with a 95\% bootstrap interval @@ci|frozen|robust|densenet121|RFRKM-final|SVM-RBF@@, so the two are not significantly different; Wilcoxon p after Holm correction is @@holm|frozen|robust|densenet121|SVM-RBF@@. The validation rule picked RFRKM-scaled in @@choice|frozen|robust|densenet121@@ folds. Against @@nsigb|frozen|robust|densenet121@@ other baselines the difference is significant after Holm correction (@@sigbeat|frozen|robust|densenet121@@; Table~\ref{tab:holm}). With EfficientNet-B0 and ResNet-50, SVM-RBF has the highest mean accuracy (@@accm|frozen|robust|efficientnet_b0|SVM-RBF@@\% and @@accm|frozen|robust|resnet50|SVM-RBF@@\%); RFRKM-final obtains @@acc|frozen|robust|efficientnet_b0|RFRKM-final@@\% and @@acc|frozen|robust|resnet50|RFRKM-final@@\%, differences of @@bdiff|frozen|robust|efficientnet_b0|RFRKM-final|SVM-RBF@@ and @@bdiff|frozen|robust|resnet50|RFRKM-final|SVM-RBF@@ points to SVM-RBF with intervals @@ci|frozen|robust|efficientnet_b0|RFRKM-final|SVM-RBF@@ and @@ci|frozen|robust|resnet50|RFRKM-final|SVM-RBF@@ that include zero. On EfficientNet-B0 RFRKM-final is significantly better than KNN only. DenseNet-121 features give the highest mean accuracy among the three backbones (@@accm|frozen|robust|densenet121|RFRKM-final@@\% for RFRKM-final against @@accm|frozen|robust|resnet50|RFRKM-final@@\% and @@accm|frozen|robust|efficientnet_b0|RFRKM-final@@\% for the other two), and the classifiers are most clearly separated on them. Overall RFRKM-final is competitive: it is within the Nemenyi critical difference of the best-ranked model in @@num|nwithin@@ of 10 configurations of Table~\ref{tab:holm}, but the data do not show it to be better than SVM-RBF anywhere.
+Table~\ref{tab:frozen_robust} shows the results of the 10 outer folds. With DenseNet-121 features RFRKM-final obtains @@acc|frozen|robust|densenet121|RFRKM-final@@\% (ROC-AUC @@auc|frozen|robust|densenet121|RFRKM-final@@), the highest mean accuracy, followed by SVM-RBF at @@acc|frozen|robust|densenet121|SVM-RBF@@\%. The paired difference to SVM-RBF is @@bdiff|frozen|robust|densenet121|RFRKM-final|SVM-RBF@@ points with a 95\% bootstrap interval @@ci|frozen|robust|densenet121|RFRKM-final|SVM-RBF@@, so the two are not significantly different; Wilcoxon p after Holm correction is @@holm|frozen|robust|densenet121|SVM-RBF@@. The validation rule picked RFRKM-scaled in @@choice|frozen|robust|densenet121@@ folds. Against @@nsigb|frozen|robust|densenet121@@ other baselines the difference is significant after Holm correction (@@sigbeat|frozen|robust|densenet121@@; Table~\ref{tab:holm}). With EfficientNet-B0 and ResNet-50, SVM-RBF has the highest mean accuracy (@@accm|frozen|robust|efficientnet_b0|SVM-RBF@@\% and @@accm|frozen|robust|resnet50|SVM-RBF@@\%); RFRKM-final obtains @@acc|frozen|robust|efficientnet_b0|RFRKM-final@@\% and @@acc|frozen|robust|resnet50|RFRKM-final@@\%, differences of @@bdiff|frozen|robust|efficientnet_b0|RFRKM-final|SVM-RBF@@ and @@bdiff|frozen|robust|resnet50|RFRKM-final|SVM-RBF@@ points to SVM-RBF with intervals @@ci|frozen|robust|efficientnet_b0|RFRKM-final|SVM-RBF@@ and @@ci|frozen|robust|resnet50|RFRKM-final|SVM-RBF@@ that include zero. On EfficientNet-B0 RFRKM-final is significantly better than KNN only. DenseNet-121 features give the highest mean accuracy among the three backbones (@@accm|frozen|robust|densenet121|RFRKM-final@@\% for RFRKM-final against @@accm|frozen|robust|resnet50|RFRKM-final@@\% and @@accm|frozen|robust|efficientnet_b0|RFRKM-final@@\% for the other two), and the classifiers are most clearly separated on them (Supplementary Figure~\ref{fig:r16} shows four metrics side by side). Overall RFRKM-final is competitive: it is within the Nemenyi critical difference of the best-ranked model in @@num|nwithin@@ of 10 configurations of Table~\ref{tab:holm}, but the data do not show it to be better than SVM-RBF anywhere.
 
 @@TABLE|RES_frozen_paper@@
 
@@ -348,6 +350,13 @@ Supplementary Figure~@@SREF|fig:f7@@ shows confusion matrices summed over the fo
 \caption{Confusion matrices summed over the 10 folds (frozen features, robust protocol): RFRKM-final (top) and the baseline with the highest mean accuracy on that backbone (bottom).}
 \label{fig:f7}
 \end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../figures/R12_confusion.pdf}
+\caption{Confusion matrices for RFRKM-final on the lung dataset (DenseNet-121 features, three seeds: 42, 70, 165). Counts and class-level sensitivity/specificity are shown per seed. Positive class = cancerous.}
+\label{fig:r12s}
+\end{figure}
 %%SUPP_END
 
 %%SUPP_BEGIN radar
@@ -388,8 +397,8 @@ our\_run & RFRKM-final, fine-tuned DenseNet-121, robust & @@acc|ft|robust|densen
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.85\textwidth]{../figures/F17_reported_vs_ours.pdf}
-\caption{BI accuracy: ResQ-paper numbers (hatched, label \texttt{reported\_in\_paper}) next to our RFRKM-final runs (label \texttt{our\_run}); different protocols, not like-for-like.}
+\includegraphics[width=0.95\textwidth]{../figures/R18_comparison.pdf}
+\caption{BI accuracy comparison. Left (a): results reported in the ResQ paper (hatched, label \texttt{reported\_in\_paper}). Right (b): our RFRKM-final results under our own protocol. Different protocols; not like-for-like. See Table~\ref{tab:reported} for exact numbers.}
 \label{fig:f17}
 \end{figure*}
 
@@ -399,6 +408,15 @@ Table~\ref{tab:bh_frozen} gives the main BreakHis result and Table~\ref{tab:bh_m
 @@TABLE|BH_FROZEN@@
 
 @@TABLE|BH_MAG@@
+
+Figure~\ref{fig:r4} shows the per-magnification breakdown of RFRKM-final for each backbone. Performance is broadly consistent across magnifications (within 2--4 points per backbone), with DenseNet-121 giving the highest accuracy at every magnification.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/R4_breakhis_mag.pdf}
+\caption{BreakHis per-magnification performance of RFRKM-final (patient-wise protocol, frozen features). Four panels (40$\times$, 100$\times$, 200$\times$, 400$\times$); grouped bars show accuracy, precision, recall and F1 for three backbones (mean $\pm$ std over five splits). EfficientNet-B0 is abbreviated EffNet-B0.}
+\label{fig:r4}
+\end{figure*}
 
 @@FIG|FB8_grouped_bars|BreakHis, frozen features, patient-wise split: mean accuracy, F1 and ROC-AUC (times 100) of RFRKM-final and the seven baselines (mean$\pm$std over 20 runs).|wide@@
 
@@ -428,6 +446,13 @@ The lung dataset (17{,}461 images, two classes) was supplied after the breast ex
 Table~\ref{tab:lung_main} gives the results (mean over the three seeds). With DenseNet-121 features RFRKM-final reaches @@lgacc|densenet121|RFRKM-final@@\% accuracy; the best baseline is @@lgbest|densenet121@@ (@@lgbestacc|densenet121@@\%). With EfficientNet-B0 it reaches @@lgacc|efficientnet_b0|RFRKM-final@@\% (best baseline @@lgbest|efficientnet_b0@@, @@lgbestacc|efficientnet_b0@@\%) and with ResNet-50 @@lgacc|resnet50|RFRKM-final@@\% (best @@lgbest|resnet50@@, @@lgbestacc|resnet50@@\%). On the primary split (seed 42), RFRKM-final minus the baseline with the best mean accuracy is @@lgdiffbest|resnet50@@ points (95\% paired-bootstrap interval @@lgcibest|resnet50@@) with ResNet-50, @@lgdiffbest|efficientnet_b0@@ @@lgcibest|efficientnet_b0@@ with EfficientNet-B0 and @@lgdiffbest|densenet121@@ @@lgcibest|densenet121@@ with DenseNet-121; one test image is 0.019 points. Over the nine (seed $\times$ backbone) blocks the Friedman test gives a $p$-value of @@lgfried@@ and RFRKM-final has average rank @@lgrank|RFRKM-final@@ of 8 (critical difference @@lgcd@@); after Holm correction it is significantly better than @@lgnsig@@ of the seven baselines (@@lgsigbeat@@) and significantly worse than @@lgsigworse@@ of them. The blocks are not independent (the same images recur across backbones and the seeds share training data), so these $p$-values are indicative. The scaled variant was selected on validation data in @@lgchoice|resnet50@@, @@lgchoice|efficientnet_b0@@ and @@lgchoice|densenet121@@ of the runs (ResNet-50/EfficientNet-B0/DenseNet-121).
 
 @@TABLE|LUNG_MAIN@@
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../figures/R12_confusion.pdf}
+\caption{Confusion matrices for RFRKM-final on the lung dataset (DenseNet-121 features, frozen, three seeds). Rows = true class, columns = predicted class; sensitivity (true-positive rate) and specificity (true-negative rate) stated per seed in the caption of Supplementary Figure~\ref{fig:r12s}.}
+\label{fig:r12}
+\end{figure}
 
 \emph{Saturation and duplicates.} All eight heads have mean accuracies between @@lgminacc@@\% and @@lgmaxacc@@\%, so a single test image (0.019 points) is a visible part of the differences between the top heads, and the comparison is close to saturated. The lung data also contain duplicate images: @@lgdupds|inDup@@ of the @@lgdupds|n@@ images lie in @@lgdupds|groups@@ groups of byte-identical files, and no group spans both classes. In our three splits, @@lgduprange|exact|min@@--@@lgduprange|exact|max@@ of the 5{,}239 test images (@@lgduprange|exactpct|min@@--@@lgduprange|exactpct|max@@\%) have a byte-identical copy among the training or validation images and @@lgduprange|near|min@@--@@lgduprange|near|max@@ (@@lgduprange|nearpct|min@@--@@lgduprange|nearpct|max@@\%) have a near duplicate (16$\times$16 average hash, Hamming distance $\le 8$, the rule used for BreakHis); for every such image the nearest training or validation image has the same label. The data carry no patient identifiers, so a patient-wise split as for BreakHis is not possible, and whether this inflates the accuracies above is not settled by the analysis below. As a \emph{post-hoc} sensitivity analysis (Table~\ref{tab:lung_clean}; the saved predictions are re-scored, nothing is re-tuned, and Table~\ref{tab:lung_main} remains the primary result) we compute accuracy on the hash-filtered subset of each test part, i.e. the test images with no exact or near duplicate (average hash) in training or validation; flipped or rotated copies are not removed (@@lgnclean|42@@ of 5{,}239 for seed 42). Relative to the full test part, the accuracy of RFRKM-final changes by @@lgcldiff|resnet50|RFRKM-final@@, @@lgcldiff|efficientnet_b0|RFRKM-final@@ and @@lgcldiff|densenet121|RFRKM-final@@ points (ResNet-50/EfficientNet-B0/DenseNet-121); on the hash-filtered subset the eight heads range from @@lgclmin@@ to @@lgclmax@@\%, and RFRKM-final has average rank @@lgclrank|RFRKM-final@@ of 8 over the nine blocks (Friedman $p$-value @@lgclp@@).
 
@@ -462,8 +487,8 @@ Setting / protocol / backbone & Sum (original) & Sum, scaled & RBF only & RBF on
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.7\textwidth]{../figures/F14_hyper_sensitivity.pdf}
-\caption{Validation accuracy (5-fold CV on the training set, paper-style tuning logs of 5 seeds $\times$ 60 sampled configurations) versus $\log_{10}(Cc_1)$ (top) and $\log_2\sigma$ (bottom); mean $\pm$ std over configurations sharing the $x$ value.}
+\includegraphics[width=0.92\textwidth]{../figures/R19_sensitivity.pdf}
+\caption{Sensitivity analysis (BI, paper-style, 5 seeds $\times$ 60 configurations, ResNet-50 features; validation data only). (a) Validation accuracy heatmap over $C$ and $\sigma$. (b) Validation AUC heatmap. (c) Effect of combined regularisation $Cc_1$ on validation accuracy. (d) Training-set size sensitivity requires re-running on subsets; see \texttt{figures/SKIPPED.md}.}
 \label{fig:f14}
 \end{figure*}
 
@@ -549,14 +574,14 @@ RVFL & @@time|resnet50|RVFL@@ & @@timems|resnet50|RVFL@@ & @@params|resnet50|RVF
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.95\textwidth]{../figures/F13_time_accuracy.pdf}
-\caption{Accuracy (robust protocol, frozen features) versus fit time of each model's selected configuration (249 samples, single thread, log axis).}
+\includegraphics[width=0.95\textwidth]{../figures/R17_efficiency.pdf}
+\caption{Efficiency analysis. Left: accuracy (robust protocol, frozen ResNet-50 features) versus fit time (log scale, 249 samples, single thread). Right: accuracy versus number of parameters kept at inference (log scale). RFRKM-final highlighted in red.}
 \label{fig:f13}
 \end{figure*}
 
 %%SUPP_BEGIN error
 \section{Feature Space and Error Analysis}\label{sec:error}
-Figure~\ref{fig:f15} shows t-SNE embeddings of the standardized features. @@TSNE@@ Figure~\ref{fig:f18} shows the test images that RFRKM-final misclassifies most often with frozen DenseNet-121 features in the paper-style protocol; @@err|ever@@ of the 36 test images were misclassified by RFRKM-final in at least one of the five seeds and @@err|all@@ in all five seeds, and we do not attempt a clinical interpretation, which would require a pathologist. Figure~\ref{fig:f3} and Figure~\ref{fig:f4} show example images and the class balance. Sample images and class distributions of BreakHis are in \texttt{figures/FB3\_sample\_images} and \texttt{FB4\_class\_distribution}; lung figure FL1 is in the main paper, FL2 is in the supplement (Figure~\ref{fig:fl2}), and the critical-difference diagram is \texttt{figures/FL3\_lung\_cd\_diagram}.
+Figure~\ref{fig:f15} shows t-SNE embeddings of the standardized features. @@TSNE@@ Figure~\ref{fig:r13} shows the t-SNE of DenseNet-121 features with class coloring. Figure~\ref{fig:f18} shows the test images that RFRKM-final misclassifies most often with frozen DenseNet-121 features in the paper-style protocol; @@err|ever@@ of the 36 test images were misclassified by RFRKM-final in at least one of the five seeds and @@err|all@@ in all five seeds, and we do not attempt a clinical interpretation, which would require a pathologist. Figure~\ref{fig:f3} and Figure~\ref{fig:f4} show example images and the class balance. Sample images of BreakHis and BI datasets are shown in Figures~\ref{fig:r5} and \ref{fig:r6}. Figure~\ref{fig:r14} shows gradient saliency maps. Sample images and class distributions of BreakHis are in \texttt{figures/FB3\_sample\_images} and \texttt{FB4\_class\_distribution}; lung figure FL1 is in the main paper, FL2 is in the supplement (Figure~\ref{fig:fl2}), and the critical-difference diagram is \texttt{figures/FL3\_lung\_cd\_diagram}.
 
 \begin{figure*}[t]
 \centering
@@ -567,9 +592,37 @@ Figure~\ref{fig:f15} shows t-SNE embeddings of the standardized features. @@TSNE
 
 \begin{figure*}[t]
 \centering
+\includegraphics[width=0.8\textwidth]{../figures/R13_tsne.pdf}
+\caption{t-SNE of DenseNet-121 features (BI training set, up to 500 points, perplexity 30, seed 42). Left: coloured by class (benign/malignant). Right: coloured by distance from class centroid (darker = farther from centroid, indicating harder cases). Classes are largely separable in feature space.}
+\label{fig:r13}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
 \includegraphics[width=0.8\textwidth]{../figures/F18_error_analysis.pdf}
 \caption{BI test images most often misclassified by RFRKM-final (frozen DenseNet-121, paper-style, five seeds).}
 \label{fig:f18}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/R5_samples.pdf}
+\caption{Sample images. Top two rows: BreakHis benign (B) and malignant (M) at four magnifications (40$\times$, 100$\times$, 200$\times$, 400$\times$). Bottom row: Bioimaging2015 (BI) benign and malignant. Selected by fixed seed 42, deterministic index; not cherry-picked. BreakHis images shown as colour placeholders if the dataset path was unavailable at build time.}
+\label{fig:r5}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/R6_predictions.pdf}
+\caption{First 12 BI test images with RFRKM and SVM-RBF predictions (DenseNet-121 features, best hyperparameters from paper-style tuning logs). Tick = correct, cross = wrong. Not cherry-picked: first 12 images in the test file list (seed 42 ordering).}
+\label{fig:r6}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{../figures/R14_saliency.pdf}
+\caption{Gradient saliency maps (input-gradient magnitude, averaged over colour channels, overlaid on the original image) for frozen DenseNet-121 features. Rows: (a) lung non-cancerous CT, (b) BI benign histology, (c) lung cancerous CT, (d) BI malignant histology. This is an explanation of which input regions influence the backbone features, not proof of clinical localisation. Computed via vanilla input gradients w.r.t.\ the backbone output; ``pretrained=True'' deprecation warning from torchvision is cosmetic only.}
+\label{fig:r14}
 \end{figure*}
 
 \begin{figure}[t]
@@ -585,6 +638,72 @@ Figure~\ref{fig:f15} shows t-SNE embeddings of the standardized features. @@TSNE
 \caption{BI class distribution.}
 \label{fig:f4}
 \end{figure}
+%%SUPP_END
+
+%%SUPP_BEGIN newmeth
+\section{Method Illustrations}\label{sec:newmeth}
+Figure~\ref{fig:r2} shows the two backbone variants (frozen and fine-tuned) side by side. Figure~\ref{fig:r7} shows training and validation loss curves for the fine-tuned baseline backbones; RFRKM uses a closed-form solve and has no loss curve. Figure~\ref{fig:r8} gives the full end-to-end framework. Figure~\ref{fig:r9} shows original versus preprocessed images. Figure~\ref{fig:r10} illustrates the RFRKM architecture. Figure~\ref{fig:r11} shows the three-track training framework.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{../figures/R2_architectures.pdf}
+\caption{Architecture variants. (a) Frozen backbone: ImageNet pre-trained weights locked; RFRKM closed-form head. (b) Fine-tuned backbone: full network trainable; linear head with gradient descent. The backbone output dimension is 2048 (ResNet-50), 1280 (EfficientNet-B0) or 1024 (DenseNet-121).}
+\label{fig:r2}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{../figures/R7_loss_curves.pdf}
+\caption{Training and validation loss for the fine-tuned baseline backbones (paper protocol, seed 0). (a) ResNet-50: stopped after @@ftpaper|epochs|resnet50@@ epochs. (b) DenseNet-121: stopped after @@ftpaper|epochs|densenet121@@ epochs. RFRKM fits a closed-form solution and has no loss curve; this figure applies to the fine-tuned ResNet-50 and DenseNet-121 baselines only.}
+\label{fig:r7}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/R8_framework.pdf}
+\caption{End-to-end framework overview. Numbered circles correspond to pipeline stages: \circled{1} input images (CT and histopathology), \circled{2} preprocessing (resize, crop, normalise), \circled{3} dataset preparation (stratified split; validation used for hyperparameter tuning only), \circled{4} RFRKM fit (closed-form $\beta$), \circled{5} prediction and analysis (benign/malignant output with metrics).}
+\label{fig:r8}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{../figures/R9_preprocessing.pdf}
+\caption{Preprocessing: original and transformed lung images (5 cancerous + 5 non-cancerous; CT and histopathology mix). Transformation: resize to 256, centre-crop to 224, ImageNet normalisation. Selected by fixed seed 42; not cherry-picked.}
+\label{fig:r9}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{../figures/R10_architecture.pdf}
+\caption{RFRKM architecture diagram. Frozen backbone (Convolution + ReLU blocks, global average pooling) produces a feature vector $x\in\mathbb{R}^d$; the kernel block computes $K=\text{RBF}(X,X)+XX^\top$; $\beta=(K/C+c_1 I)^{-1}Y$ is solved once; the score $k_\text{test}\beta$ gives the class prediction.}
+\label{fig:r10}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{../figures/R11_framework.pdf}
+\caption{RFRKM training framework showing three data tracks. Training data: closed-form fit ($\beta=(K/C+c_1 I)^{-1}Y$, no back-propagation, no epochs). Validation data: hyperparameter selection (val\_acc and val\_auc; test data never enter this step). Test data: accessed once for final reporting. This contrasts with iterative gradient methods that require multiple passes over training data.}
+\label{fig:r11}
+\end{figure*}
+%%SUPP_END
+
+%%SUPP_BEGIN newresults
+\section{Additional Results}\label{sec:newresults}
+Figure~\ref{fig:r16} compares backbone performance on four metrics. Figure~\ref{fig:r15} shows an inference interface mock-up with real RFRKM predictions and timing.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/R16_backbone_bars.pdf}
+\caption{Backbone comparison for RFRKM-final (BI, paper-style protocol): accuracy, F1, MCC and specificity (mean $\pm$ std over five seeds). Three frozen backbones shown; RFRKM-final highlighted in red.}
+\label{fig:r16}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{../figures/R15_interface.pdf}
+\caption{Inference interface mock-up rendered from real RFRKM predictions and timing. Red banner = cancerous prediction; green = non-cancerous. Confidence and timing figures are from the DenseNet-121 Lung results (Table~\ref{tab:lung_main}). This is an illustrative mock-up, not a deployed system.}
+\label{fig:r15}
+\end{figure*}
 %%SUPP_END
 
 \section{Discussion}\label{sec:discussion}

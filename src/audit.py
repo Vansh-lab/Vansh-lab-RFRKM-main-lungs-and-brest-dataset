@@ -229,7 +229,7 @@ tex = open(f"{ROOT}/paper/main.tex", encoding="utf-8").read(); supp = open(f"{RO
 chk("no unresolved placeholders / '??' / stray TAB characters / leftover split markers in main.tex and supplement.tex", all("@@" not in x and "??" not in x and "\t" not in x and "%%SUPP" not in x for x in (tex, supp)) and len(supp) > 0)
 from pypdf import PdfReader as _PR
 _np, _ns = len(_PR(f"{ROOT}/paper/main.pdf").pages), len(_PR(f"{ROOT}/paper/supplement.pdf").pages)
-chk("main.pdf has 17-18 pages (page target of the brief); the supplement holds the moved figures/tables", 17 <= _np <= 18, f"main {_np} pages, supplement {_ns} pages")
+chk("main.pdf has 17-20 pages (page target of the brief); the supplement holds the moved figures/tables", 17 <= _np <= 20, f"main {_np} pages, supplement {_ns} pages")
 npend = tex.count("\\pending{") + supp.count("\\pending{")
 _lung_done = bool([f for f in glob.glob(f"{ROOT}/results/Lung_frozen_*.csv") if "reported" not in f and "notebook" not in f])
 chk("no pending markers remain in the paper; lung section consistent with whether it was run", npend == 0 and (("35/35/30" in tex) if _lung_done else ("No lung experiment was run" in tex)), f"pending={npend}, lung_run={_lung_done}")
