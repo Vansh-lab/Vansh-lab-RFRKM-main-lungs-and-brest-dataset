@@ -1,7 +1,8 @@
 \documentclass[10pt,a4paper,twocolumn]{article}
 \usepackage[T1]{fontenc}
 \usepackage{newtxtext,newtxmath}
-\usepackage[top=2.0cm,bottom=2.5cm,left=1.9cm,right=1.9cm]{geometry}
+\usepackage[top=1.8cm,bottom=2.0cm,left=1.6cm,right=1.6cm]{geometry}
+\setlength{\columnsep}{4.5mm}
 \usepackage{amsmath}
 \usepackage{graphicx}
 \usepackage{booktabs}
@@ -606,7 +607,7 @@ Figure~\ref{fig:f15} shows t-SNE embeddings of the standardized features. @@TSNE
 With the validation-selected feature scaling we added (RFRKM-scaled), the public RFRKM code is a competitive closed-form head on CNN features of breast histology images: with frozen DenseNet-121 features RFRKM-final has the highest mean accuracy in the robust protocol and is significantly better than five of the seven baselines after Holm correction, but it is statistically tied with SVM-RBF there, it is slightly below SVM-RBF on the other two backbones, and in the paper-style protocol on 36 images it ranks in the lower half. Fine-tuning the backbone does not change this picture. On unscaled high-dimensional features the model behaves like linear kernel ridge regression; a $1/\sqrt{d}$ scaling makes the RBF term matter and helped on some backbones post hoc (e.g.\ BreakHis EfficientNet-B0, CI [1.95, 5.30] over the original), but gave no clear gain over SVM-RBF. RFRKM is cheap to train (a fraction of a second on 249 samples). On BreakHis with a patient-wise split the picture is the same: first by mean accuracy with frozen DenseNet-121 features (@@bhaccm|patient|densenet121|RFRKM-final@@\%) but tied with the best baseline, mid-table on ResNet-50, below the best baselines on EfficientNet-B0, and, after Holm correction, not significantly different from the best baseline. \textbf{Lung.} On the lung dataset (frozen features, our own 35/35/30 split) all eight heads are within @@lgminacc@@--@@lgmaxacc@@\% mean accuracy; RFRKM-final is significantly better than @@lgnsig@@ of the seven baselines and significantly worse than @@lgsigworse@@ of them (Holm), on data that contain duplicate images (Section~\ref{sec:lung}). Whether these conclusions hold on still larger datasets, and under the exact published lung split, remains open.
 
 
-\appendices
+\appendix
 %%SUPP_BEGIN appendices
 \section{Full ten-metric results (robust protocol)}\label{app:allmet}
 Tables~\ref{tab:all_frozen_robust_resnet50}--\ref{tab:all_ft_robust_densenet121} list all ten metrics of the main results for the robust protocol (10 outer folds). The metrics for the paper-style protocol are in the result files (\texttt{results/BI\_summary.csv}, \texttt{results/BI\_ft\_summary.csv}).
