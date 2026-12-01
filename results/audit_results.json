@@ -332,6 +332,14 @@
   "ok": true,
   "detail": "found: []"
  },
+ "figure scripts: no comments containing placeholder/grey image/dummy": {
+  "ok": true,
+  "detail": "found: []"
+ },
+ "figure scripts: no direct ImageNet 1000-class head indexing (out[0,N] or model(x)[0,N])": {
+  "ok": true,
+  "detail": "found: []"
+ },
  "Lung: duplicate finding and the clean-subset analysis are in the paper and labelled post hoc": {
   "ok": true,
   "detail": ""

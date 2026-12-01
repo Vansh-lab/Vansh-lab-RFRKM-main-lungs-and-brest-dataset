@@ -263,6 +263,30 @@ for _fpath in sorted(_fig_scripts):
     if _p_except_fallback.search(_src):
         _synth_hits.append(f"{os.path.basename(_fpath)}: except-block with imshow/set_facecolor/add_patch fallback")
 chk("figure scripts: no placeholder/stand-in/dummy/np.random.rand/except-imshow-fallback", not _synth_hits, f"found: {_synth_hits}")
+# (e) comment lines containing placeholder/grey image/dummy
+_p_comment_placeholder = re.compile(r'#[^\n]*(placeholder|grey image|dummy)', re.IGNORECASE)
+_comment_hits = []
+for _fpath in sorted(_fig_scripts):
+    _src = open(_fpath, encoding="utf-8", errors="ignore").read()
+    m = _p_comment_placeholder.search(_src)
+    if m:
+        _comment_hits.append(f"{os.path.basename(_fpath)}: comment '{m.group(0).strip()[:80]}'")
+chk("figure scripts: no comments containing placeholder/grey image/dummy", not _comment_hits, f"found: {_comment_hits}")
+# (f) ImageNet 1000-class head used directly: model(x) logits indexed by class index (not backbone/Identity)
+# Pattern: torch model output indexed into 1000-class space in forward pass (out[0, N] where N is a fixed literal)
+# This catches make_R14-style bugs where out[0, 0] or out[0, 1] was used as RFRKM class score
+_p_imagenet_head = re.compile(
+    r'(?:out|logits|pred|output)\s*\[\s*0\s*,\s*\d+\s*\]'   # out[0, 0], out[0, 1], logits[0, 1000]
+    r'|model\s*\(\s*x[^)]*\)\s*\[\s*0\s*,\s*(?:0|1|[2-9]\d{1,3})\s*\]'  # model(x)[0, 1]
+    r'|\.forward\s*\(\s*x[^)]*\)\s*\[\s*0\s*,\s*\d+\s*\]'   # .forward(x)[0, N]
+)
+_imagenet_hits = []
+for _fpath in sorted(_fig_scripts):
+    _src = open(_fpath, encoding="utf-8", errors="ignore").read()
+    m = _p_imagenet_head.search(_src)
+    if m:
+        _imagenet_hits.append(f"{os.path.basename(_fpath)}: ImageNet head indexing '{m.group(0).strip()[:80]}'")
+chk("figure scripts: no direct ImageNet 1000-class head indexing (out[0,N] or model(x)[0,N])", not _imagenet_hits, f"found: {_imagenet_hits}")
 if _lung_done: chk("Lung: duplicate finding and the clean-subset analysis are in the paper and labelled post hoc", ("post-hoc" in tex or "post hoc" in tex) and "tab:lung_clean" in tex and "byte-identical" in tex)
 json.dump(OUT, open(f"{ROOT}/results/audit_results.json", "w"), indent=1, default=str)
 print("\nFAILED:" if issues else "\nALL CHECKS PASSED", issues if issues else "")
