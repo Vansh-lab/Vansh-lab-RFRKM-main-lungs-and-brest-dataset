@@ -25,21 +25,32 @@ README_KAGGLE.md                — This file
 
 ---
 
+## Before You Start — Kaggle Constraints
+
+| Constraint | Detail |
+|---|---|
+| **Internet ON** | Required in notebook settings — pretrained ImageNet weights (ResNet-50, EfficientNet-B0) download from torchvision on first run (~100 MB). Turn on in Notebook Settings → Internet. |
+| **GPU accelerator** | Settings → Accelerator → GPU T4 x2 (or P100). CPU-only is 10–20× slower. |
+| **Session time limit** | Kaggle GPU notebooks run up to **12 hours** per session. The full run takes ~10–12 h; if it times out, re-run — `--full` skips already-completed rows. |
+| **Weekly GPU quota** | ~30 GPU hours/week (free tier). The full run uses ~10–12 h; leave quota for one retry. |
+| **Always run `--quick` first** | Smoke test catches dataset path errors in ~15 min before spending GPU quota. |
+
 ## Quickstart (Kaggle GPU notebook)
 
 ```bash
-# 1. Smoke test first (~10-20 min): 1 seed, 1 mag, 2 epochs
+# 1. ALWAYS smoke test first (~10-15 min on GPU): catches path errors early
 !python run_all_kaggle.py --quick \
     --breakhis_root /kaggle/input/breakhis-dataset/ \
     --lung_root     /kaggle/input/lung-dataset/
 
-# 2. Full run if smoke test passes (~10-12 hours):
+# 2. Full run if smoke test passes (~10-12 hours on GPU):
 !python run_all_kaggle.py --full \
     --breakhis_root /kaggle/input/breakhis-dataset/ \
     --lung_root     /kaggle/input/lung-dataset/
 ```
 
-**Resumable**: re-run the same command after interruption; completed rows are skipped.
+**Resumable**: if the notebook times out or crashes, re-run the exact same `--full` command.
+Completed (seed, mag, model) rows are skipped — no re-training.
 
 ---
 
@@ -53,11 +64,34 @@ README_KAGGLE.md                — This file
 
 ### 1. Upload datasets to Kaggle
 
-Upload these two datasets as Kaggle datasets:
-- **BreakHis**: `BreaKHis_v1/` directory (see BreakHis website)
-- **Lung**: directory containing `lung-cancerous/` and `lung-non-cancerous/`
+Upload these two datasets as Kaggle datasets. The expected **folder structure** is:
 
-Note the dataset mount paths (e.g. `/kaggle/input/breakhis-v1/` and `/kaggle/input/lung-dataset/`).
+**BreakHis** (mount path e.g. `/kaggle/input/breakhis-dataset/`):
+```
+/kaggle/input/breakhis-dataset/
+└── BreaKHis_v1/
+    └── histology_slides/
+        └── breast/
+            ├── benign/
+            │   └── SOB/
+            │       └── adenosis/SOB_B_A.../100X/SOB_B_A-...png
+            └── malignant/
+                └── SOB/
+                    └── ductal_carcinoma/SOB_M_DC.../...png
+```
+Pass the path to the `breast/` directory (or any parent that the split CSV `filepath` column resolves against). The splits CSV uses relative paths like `benign/SOB/adenosis/.../file.png`, joined with `--data_root`.
+
+**Lung** (mount path e.g. `/kaggle/input/lung-dataset/`):
+```
+/kaggle/input/lung-dataset/
+├── lung-cancerous/
+│   ├── adenocarcinoma-test_1.png
+│   └── ...
+└── lung-non-cancerous/
+    ├── normal-test_1.png
+    └── ...
+```
+The splits CSV uses relative paths like `lung-cancerous/adenocarcinoma-test_1.png`, joined with `--lung_root`.
 
 ### 2. Upload this package
 
@@ -163,5 +197,5 @@ See `../results/SAMEPROTOCOL_RULES.md` for the full pre-registered rule.
 2. **Validation for model selection only**: Both scripts use validation accuracy/loss to select the best epoch. The test set is accessed once per run, at the very end.
 3. **ClassicalResNet50 is NOT the same as RFRKM-final**: ClassicalResNet50 is a fine-tuned ResNet-50 head, while RFRKM-final uses frozen features + closed-form solver. They are separate comparison points.
 4. **Quantum VQC caveat**: The 1-qubit VQC in ResQ uses `Aer.get_backend("aer_simulator")`, which is CPU-bound. A Kaggle GPU does not speed it up. The classical ResNet-50 backbone forward pass uses GPU, but the quantum backward pass iterates sample-by-sample on CPU.
-5. **Distill-FusionNet student architecture**: The paper specifies CNN3 (~10,967 params in original; our implementation: 3-conv CNN ~10,514 params). The paper's CNN4 architecture (~105K params) is not used here. See run_distill.py for the exact CNN3 definition.
+5. **Distill-FusionNet student architecture**: Our CNN3 implementation has **10,514 parameters** (verified: `sum(p.numel() for p in CNN3().parameters()) == 10514`). The user requirement originally quoted 10,967 — that figure likely comes from a different layer configuration or batch-norm inclusion. The paper's CNN4 student (~105K params) is NOT used here. Architecture is exactly: Conv(3→8,3×3)+ReLU+MaxPool, Conv(8→16,3×3)+ReLU+MaxPool, Conv(16→32,3×3)+ReLU+AdaptiveAvgPool(1) → Flatten → Linear(32→128)+ReLU+Dropout(0.5) → Linear(128→2). See CNN3 class in run_distill.py.
 6. **Published numbers**: ResQ (BreakHis) and Distill-FusionNet (Lung) published numbers are reproduced from the respective papers and labelled "reported in paper, protocol alag". They are NOT from this same-protocol rerun.

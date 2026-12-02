@@ -27,30 +27,36 @@ Yeh numbered Hinglish steps hain. Ek ek karo, beech mein mat jump karo.
 
 ## PART B: Smoke Test (20 min — GPU notebook)
 
-**Step 4 — GPU notebook banao, GPU accelerator enable karo**
-- Kaggle → New Notebook → Settings → Accelerator → GPU T4 x2
+**Step 4 — GPU notebook banao, settings sahi karo**
+- Kaggle → New Notebook → Settings:
+  - **Accelerator → GPU T4 x2** (ya P100; CPU pe 10x zyada time lagega)
+  - **Internet → ON** (pretrained ImageNet weights download hoti hain ~100 MB)
+- Note: free tier mein **~30 GPU hours/week** milte hain; full run ~10-12h use karta hai
 
-**Step 5 — Smoke test chalao (~10-20 min)**
+**Step 5 — PEHLE smoke test chalao (harr baar, path error pakdne ke liye)**
   ```bash
   !python run_all_kaggle.py --quick \
       --breakhis_root /kaggle/input/breakhis-dataset/ \
       --lung_root     /kaggle/input/lung-dataset/
   ```
-- Output mein `SUMMARY` dekho — teeno `OK` hona chahiye
-- Agar koi FAIL ho: error message padhо aur data path check karo
+- ~15 min lagega; `SUMMARY` mein teeno `OK` hona chahiye
+- Agar FAIL ho: error mein path check karo; README_KAGGLE.md mein folder structure dekho
 
 ---
 
 ## PART C: Full Run (~10-12 hours, GPU)
 
-**Step 6 — Full run chalao**
+**Step 6 — Full run chalao (~10-12 hours)**
   ```bash
   !python run_all_kaggle.py --full \
       --breakhis_root /kaggle/input/breakhis-dataset/ \
       --lung_root     /kaggle/input/lung-dataset/
   ```
-- Resumable hai — agar notebook crash ho to same command dobara chalao, skip karega already-done runs
-- Estimated time: ClassicalResNet50 ~8h + CNN3 student ~2h = ~10 hours
+- ClassicalResNet50 ~8h + CNN3 student ~2h = ~10-12 hours total
+- **12h session limit**: agar notebook timeout ho jaye → same `--full` command dobara chalao
+  - Already-completed (seed, mag, model) rows automatically skip hote hain — koi re-training nahi
+  - `ckpt_*.ckpt` files checkpoint store karte hain; agar mid-epoch crash ho to wahan se resume
+- **Weekly quota**: ~30h free; full run ~10-12h use karta hai; 1 retry ke liye quota bachao
 
 **Step 7 — 4 CSV files download karo**
 - Notebook Output files mein yeh milenge:

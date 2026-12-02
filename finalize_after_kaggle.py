@@ -190,16 +190,18 @@ def update_main_tex(section_text, dry_run):
     with open(tex_path, encoding="utf-8") as f:
         content = f.read()
 
-    # Find the same-protocol comment block and replace it
-    pattern = r'%% ---- SAME-PROTOCOL COMPARISON.*?%% ----\s*\n'
+    # Find the same-protocol comment block and replace it.
+    # Closing marker is exactly: %% ---- END SAME-PROTOCOL COMPARISON ----
+    # (Works for both the placeholder and re-runs after prior insertion.)
+    pattern = r'%% ---- SAME-PROTOCOL COMPARISON.*?%% ---- END SAME-PROTOCOL COMPARISON ----[^\n]*\n'
     flags = re.DOTALL
     if re.search(pattern, content, flags):
         new_block = (
             "%% ---- SAME-PROTOCOL COMPARISON (filled by finalize_after_kaggle.py) ----\n"
             + section_text
-            + "%% ---- END SAME-PROTOCOL ----\n"
+            + "%% ---- END SAME-PROTOCOL COMPARISON ----\n"
         )
-        content = re.sub(pattern, new_block, content, flags=flags)
+        content = re.sub(pattern, lambda m: new_block, content, flags=flags)
         print("  Replaced same-protocol comment block with generated section.")
     else:
         print("  WARNING: same-protocol comment block not found in main.tex. Skipping section insert.")
@@ -247,25 +249,29 @@ def rebuild_paper(dry_run):
 
 # ── Audit ─────────────────────────────────────────────────────────────────────
 def run_audit(bh_data, lung_data, dry_run):
-    # Extra check: BEST_ALLOWED enforcement
-    for data, label in [(bh_data, "BreakHis"), (lung_data, "Lung")]:
-        if not data.get("BEST_ALLOWED", False):
-            tex_path = os.path.join(PAPER, "main.tex")
-            with open(tex_path, encoding="utf-8") as f:
-                tex = f.read()
-            # Only check the same-protocol section
-            sp_match = re.search(
-                r'%% ---- SAME-PROTOCOL COMPARISON.*?%% ---- END SAME-PROTOCOL',
-                tex, re.DOTALL)
-            if sp_match:
-                sp_text = sp_match.group()
-                for word in ["best", "highest", "outperforms", "state-of-the-art"]:
-                    if re.search(r'\b' + word + r'\b', sp_text, re.IGNORECASE):
-                        print(f"  AUDIT FAIL: '{word}' in same-protocol section but BEST_ALLOWED=False ({label})")
-                        return False
     if dry_run:
-        print("  [DRY-RUN] Skipping full audit.py (tex not modified)")
+        print("  [DRY-RUN] Skipping audit (main.tex not written in dry-run mode)")
         return True
+    # Extra check: BEST_ALLOWED enforcement on the actual written section
+    tex_path = os.path.join(PAPER, "main.tex")
+    with open(tex_path, encoding="utf-8") as f:
+        tex = f.read()
+    sp_match = re.search(
+        r'%% ---- SAME-PROTOCOL COMPARISON.*?%% ---- END SAME-PROTOCOL COMPARISON ----',
+        tex, re.DOTALL)
+    if sp_match:
+        sp_text = sp_match.group()
+        # Strip comment-only lines (lines starting with %%) before checking wording
+        active_lines = [l for l in sp_text.splitlines() if not l.strip().startswith("%%")]
+        active_text  = "\n".join(active_lines)
+        for data, label in [(bh_data, "BreakHis"), (lung_data, "Lung")]:
+            if not data.get("BEST_ALLOWED", False):
+                for word in ["best", "highest", "outperforms", "state-of-the-art"]:
+                    if re.search(r'\b' + word + r'\b', active_text, re.IGNORECASE):
+                        print(f"  AUDIT FAIL: '{word}' in same-protocol section (non-comment) "
+                              f"but BEST_ALLOWED=False ({label})")
+                        return False
+        print("  BEST_ALLOWED wording check: PASS")
     return run_cmd(["python", os.path.join(ROOT, "src", "audit.py")], label="audit.py")
 
 

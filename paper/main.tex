@@ -125,7 +125,7 @@ BreakHis \cite{spanhol2016} is a widely used breast histopathology benchmark. Re
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{../figures/FC1_method_comparison.pdf}
-\caption{Pipeline comparison. RFRKM (ours): frozen ImageNet backbone $\to$ standardize and $1/\sqrt{d}$ scale $\to$ closed-form kernel head (fit in 0.02--0.04\,s). ResQ \cite{guha2025}: fine-tuned ResNet $\to$ 1-qubit variational quantum circuit. Distill-FusionNet \cite{tomal2026}: fine-tuned EfficientNet-B0 teacher $\to$ knowledge distillation $\to$ lightweight student CNN ($\sim$11K parameters) with Grad-CAM++. ResQ and Distill-FusionNet backbones are trained end to end; RFRKM backbone is frozen, so the numbers are not directly comparable.}
+\caption{Pipeline comparison. RFRKM (ours): frozen ImageNet backbone $\to$ standardize and $1/\sqrt{d}$ scale $\to$ closed-form kernel head (fit in 0.02--0.04\,s). ResQ \cite{guha2025}: fine-tuned ResNet $\to$ 1-qubit variational quantum circuit. Distill-FusionNet \cite{tomal2026}: fine-tuned EfficientNet-B0 teacher $\to$ knowledge distillation $\to$ lightweight student CNN ($\sim$10.5K parameters, our CNN3 implementation) with Grad-CAM++. ResQ and Distill-FusionNet backbones are trained end to end; RFRKM backbone is frozen, so the numbers are not directly comparable.}
 \label{fig:fc1}
 \end{figure}
 
@@ -696,21 +696,19 @@ our\_run & RFRKM-final, frozen DenseNet-121 & 99.91 \\
 \end{tabular}
 \end{table}
 
-%% ---- SAME-PROTOCOL COMPARISON (comment block --- fill after kaggle_package reruns) ----
-%% After running kaggle_package/run_resq.py + run_distill.py on Kaggle and ingesting with
-%% ingest_baselines.py, add a subsection here:
+%% ---- SAME-PROTOCOL COMPARISON (placeholder; filled by finalize_after_kaggle.py) ----
+%% After running kaggle_package/run_all_kaggle.py --full on Kaggle GPU and ingesting with
+%% kaggle_package/ingest_baselines.py, run: python finalize_after_kaggle.py
+%% That script replaces this whole block (opening to closing marker) with the generated
+%% subsection. Wording ("best" / "competitive") is chosen by the pre-registered decision
+%% rule in results/SAMEPROTOCOL_RULES.md (commit 0d15774, amended 2026-12-02).
 %%
-%%   \subsection{Same-protocol comparison}
-%%   ClassicalResNet50 (BreakHis patient-wise, 5 seeds) and EfficientNet-B0 teacher +
-%%   student KD (Lung, 3 seeds) were rerun on our exact splits to allow a direct comparison.
-%%   [Table~\ref{tab:sameprotocol}] Decision rule (pre-registered; commit 0d15774):
-%%   "best" only if RFRKM-final has highest mean accuracy AND Holm p<0.05 vs all models;
-%%   otherwise "competitive / comparable".
-%%   [Results and claim word filled by ingest_baselines.py after reruns complete.]
-%%
-%% Note: ResQ quantum VQC rerun is pending (1-qubit Aer simulator; estimated 15-100h on CPU).
-%%   ClassicalResNet50 (non-quantum head) completes in ~8h on Kaggle GPU.
-%% -----------------------------------------------------------------------------------------
+%% Decision rule: "best/highest" only when ALL of:
+%%   (i) RFRKM-final mean accuracy highest
+%%   (ii) bootstrap 95% CI above zero (10k resamples, Holm-corrected)
+%%   (iii) McNemar exact test Holm-corrected p<0.05
+%% Otherwise: "competitive / comparable / statistically tied"
+%% ---- END SAME-PROTOCOL COMPARISON ----
 
 \begin{figure*}[t]
 \centering
