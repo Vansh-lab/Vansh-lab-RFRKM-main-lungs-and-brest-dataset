@@ -1,16 +1,21 @@
-"""run_distill.py — Distill-FusionNet (teacher EfficientNet-B0 + KD student CNN) on our Lung splits.
+"""run_distill.py — Distill-FusionNet (teacher EfficientNet-B0 + CNN3 student KD) on our Lung splits.
 
-Based on Distill-FusionNet paper: teacher EfficientNet-B0 fine-tuned on train; student simple CNN
+Based on Distill-FusionNet paper: teacher EfficientNet-B0 fine-tuned on train; student CNN3
 trained with knowledge distillation (T=2, alpha=0.5). Same splits as our RFRKM experiments
 (seeds 42, 70, 165; 35/35/30; listdir order).
+
+Student model: CNN3 (repo implementation). Parameter count is printed at startup.
+Note: the paper's CNN4 architecture (~105K params) is a separate, larger model.
+      CNN3 is the compact 3-conv student from the Distill-FusionNet repository.
 
 Usage:
   !python run_distill.py --data_root /kaggle/input/lung-dataset/ --splits splits/lung_splits.csv
 
 Output:
   results/lung_distill.csv (seed, model, accuracy, f1, mcc, auc, specificity, n_test)
+  results/lung_distill_preds.csv (seed, model, filepath, y_true, y_pred, score)
   - model='Teacher_EfficientNet-B0': fine-tuned teacher (our rerun, NOT the published Distill-FusionNet number)
-  - model='Student_KD': student trained with KD from above teacher
+  - model='Distill-FusionNet (repo implementation)': CNN3 student trained with KD
 """
 import os, sys, time, argparse
 import numpy as np, pandas as pd
@@ -43,7 +48,12 @@ class LungDataset(Dataset):
         row = self.df.iloc[i]
         path = os.path.join(self.root, row["filepath"])
         img = Image.open(path).convert("RGB")
-        return self.transform(img), int(row["label"])
+        return self.transform(img), int(row["label"]), row["filepath"]
+
+
+def _collate(batch):
+    imgs, labels, paths = zip(*batch)
+    return torch.stack(imgs), torch.tensor(labels), list(paths)
 
 
 def make_loaders(splits_df, seed, data_root, batch):
@@ -55,7 +65,8 @@ def make_loaders(splits_df, seed, data_root, batch):
     loaders = {}
     for spl, tfm, sh in [("train", tfm_train, True), ("val", tfm_eval, False), ("test", tfm_eval, False)]:
         ds = LungDataset(sub[sub["split"] == spl], data_root, tfm)
-        loaders[spl] = DataLoader(ds, batch_size=batch, shuffle=sh, num_workers=4, pin_memory=True)
+        loaders[spl] = DataLoader(ds, batch_size=batch, shuffle=sh,
+                                  num_workers=4, pin_memory=True, collate_fn=_collate)
     return loaders
 
 
@@ -66,19 +77,25 @@ def build_teacher():
     return m
 
 
-# ── Student model: simple CNN (matches Distill-FusionNet paper description) ───
-class StudentCNN(nn.Module):
-    """Lightweight student CNN for KD. Architecture: 3 conv blocks + FC."""
+# ── Student model: CNN3 (Distill-FusionNet repo implementation) ───────────────
+class CNN3(nn.Module):
+    """Compact 3-conv student CNN (Distill-FusionNet repo implementation).
+
+    Three convolutional blocks with decreasing spatial resolution followed by
+    a small fully-connected head. Designed for knowledge distillation from
+    EfficientNet-B0 teacher. Architecture matches the compact CNN3 student
+    from the Distill-FusionNet codebase.
+    """
     def __init__(self):
         super().__init__()
         self.features = nn.Sequential(
-            nn.Conv2d(3, 32, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),
-            nn.Conv2d(32, 64, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),
-            nn.Conv2d(64, 128, 3, padding=1), nn.ReLU(), nn.AdaptiveAvgPool2d(4),
+            nn.Conv2d(3, 8, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),
+            nn.Conv2d(8, 16, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),
+            nn.Conv2d(16, 32, 3, padding=1), nn.ReLU(), nn.AdaptiveAvgPool2d(1),
         )
         self.classifier = nn.Sequential(
-            nn.Flatten(), nn.Linear(128*4*4, 256), nn.ReLU(), nn.Dropout(0.5),
-            nn.Linear(256, 2)
+            nn.Flatten(), nn.Linear(32, 128), nn.ReLU(), nn.Dropout(0.5),
+            nn.Linear(128, 2)
         )
     def forward(self, x): return self.classifier(self.features(x))
 
@@ -99,13 +116,13 @@ def train_teacher(model, loaders, device, seed, out_dir, epochs=TEACHER_EPOCHS):
         best_state = ck.get("best_state"); print(f"  Teacher: resuming from epoch {start_ep}")
     for ep in range(start_ep, epochs):
         model.train()
-        for xb, yb in loaders["train"]:
+        for xb, yb, _ in loaders["train"]:
             xb, yb = xb.to(device), yb.to(device)
             opt.zero_grad(); loss = crit(model(xb), yb); loss.backward(); opt.step()
         sched.step()
         model.eval(); correct = total = 0
         with torch.no_grad():
-            for xb, yb in loaders["val"]:
+            for xb, yb, _ in loaders["val"]:
                 xb, yb = xb.to(device), yb.to(device)
                 p = model(xb).argmax(1); correct += (p == yb).sum().item(); total += len(yb)
         val_acc = correct / total
@@ -135,13 +152,12 @@ def train_student_kd(student, teacher_state, loaders, device, seed, out_dir, epo
         best_state = ck.get("best_state"); print(f"  Student: resuming from epoch {start_ep}")
     for ep in range(start_ep, epochs):
         student.train()
-        for xb, yb in loaders["train"]:
+        for xb, yb, _ in loaders["train"]:
             xb, yb = xb.to(device), yb.to(device)
             with torch.no_grad():
                 t_logits = teacher(xb)
             s_logits = student(xb)
             loss_ce = crit_ce(s_logits, yb)
-            # KD loss: soft targets from teacher
             soft_t = F.softmax(t_logits / KD_T, dim=1)
             soft_s = F.log_softmax(s_logits / KD_T, dim=1)
             loss_kd = F.kl_div(soft_s, soft_t, reduction="batchmean") * (KD_T ** 2)
@@ -149,7 +165,7 @@ def train_student_kd(student, teacher_state, loaders, device, seed, out_dir, epo
             opt.zero_grad(); loss.backward(); opt.step()
         student.eval(); correct = total = 0
         with torch.no_grad():
-            for xb, yb in loaders["val"]:
+            for xb, yb, _ in loaders["val"]:
                 xb, yb = xb.to(device), yb.to(device)
                 p = student(xb).argmax(1); correct += (p == yb).sum().item(); total += len(yb)
         val_acc = correct / total
@@ -165,14 +181,15 @@ def train_student_kd(student, teacher_state, loaders, device, seed, out_dir, epo
 def evaluate(model, state, loader, device):
     model.load_state_dict({k: v.to(device) for k, v in state.items()})
     model.eval(); model.to(device)
-    all_y, all_p, all_s = [], [], []
+    all_y, all_p, all_s, all_fp = [], [], [], []
     with torch.no_grad():
-        for xb, yb in loader:
+        for xb, yb, fps in loader:
             xb = xb.to(device)
             out = model(xb)
             probs = torch.softmax(out, 1)[:, 1].cpu().numpy()
             preds = out.argmax(1).cpu().numpy()
-            all_y.extend(yb.numpy()); all_p.extend(preds); all_s.extend(probs)
+            all_y.extend(yb.numpy()); all_p.extend(preds)
+            all_s.extend(probs); all_fp.extend(fps)
     y, p, s = np.array(all_y), np.array(all_p), np.array(all_s)
     acc  = float((y == p).mean())
     f1   = float(f1_score(y, p, average="macro", zero_division=0))
@@ -180,8 +197,10 @@ def evaluate(model, state, loader, device):
     auc  = float(roc_auc_score(y, s)) if len(np.unique(y)) > 1 else float("nan")
     cm   = confusion_matrix(y, p, labels=[0,1])
     spec = float(cm[0,0] / cm[0].sum()) if cm[0].sum() > 0 else float("nan")
-    return dict(accuracy=round(acc*100,4), f1=round(f1,6), mcc=round(mcc,6),
-                auc=round(auc,6), specificity=round(spec,6), n_test=len(y))
+    metrics = dict(accuracy=round(acc*100,4), f1=round(f1,6), mcc=round(mcc,6),
+                   auc=round(auc,6), specificity=round(spec,6), n_test=len(y))
+    preds_df = pd.DataFrame({"filepath": all_fp, "y_true": y, "y_pred": p, "score": s})
+    return metrics, preds_df
 
 
 # ── Main ───────────────────────────────────────────────────────────────────────
@@ -191,6 +210,8 @@ def main():
                     help="Root dir of Lung dataset (contains lung-cancerous/ and lung-non-cancerous/)")
     ap.add_argument("--splits", default="splits/lung_splits.csv")
     ap.add_argument("--out",    default="results/lung_distill.csv")
+    ap.add_argument("--preds_out", default="results/lung_distill_preds.csv",
+                    help="Per-test-image predictions CSV (filepath,y_true,y_pred,score)")
     ap.add_argument("--seeds",  nargs="+", type=int, default=[42, 70, 165])
     ap.add_argument("--teacher_epochs", type=int, default=TEACHER_EPOCHS)
     ap.add_argument("--student_epochs", type=int, default=STUDENT_EPOCHS)
@@ -198,19 +219,21 @@ def main():
 
     device   = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Device: {device}")
-    out_path = args.out; os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    student_params = sum(p.numel() for p in CNN3().parameters())
+    print(f"CNN3 (Distill-FusionNet repo implementation) parameters: {student_params:,}")
+
+    os.makedirs(os.path.dirname(args.out), exist_ok=True)
     ckpt_dir = "ckpts_distill"; os.makedirs(ckpt_dir, exist_ok=True)
-    existing = pd.read_csv(out_path) if os.path.exists(out_path) else pd.DataFrame()
+    existing   = pd.read_csv(args.out) if os.path.exists(args.out) else pd.DataFrame()
+    existing_p = pd.read_csv(args.preds_out) if os.path.exists(args.preds_out) else pd.DataFrame()
 
     splits_df = pd.read_csv(args.splits)
-    rows = []
+    rows, pred_rows = [], []
 
     for seed in args.seeds:
         print(f"\n{'='*60}\nSeed {seed}\n{'='*60}")
         loaders = make_loaders(splits_df, seed, args.data_root, BATCH)
 
-        # Teacher
-        teacher_key = f"seed={seed} model=Teacher_EfficientNet-B0"
         teacher_done = (not existing.empty and
                         len(existing[(existing.seed==seed) & (existing.model=="Teacher_EfficientNet-B0")]) > 0)
         teacher = build_teacher()
@@ -218,13 +241,16 @@ def main():
         if not teacher_done:
             print(f"[Teacher] Training... (expected ~{args.teacher_epochs*0.5:.0f}-{args.teacher_epochs:.0f} min on GPU)")
             best_t = train_teacher(teacher, loaders, device, seed, ckpt_dir, args.teacher_epochs)
-            metrics_t = evaluate(teacher, best_t, loaders["test"], device)
+            metrics_t, preds_t = evaluate(teacher, best_t, loaders["test"], device)
             elapsed = time.time() - t0
             row_t = dict(seed=seed, model="Teacher_EfficientNet-B0",
                          protocol="same_split_35_35_30",
                          note="same-protocol rerun (our split); NOT the published Distill-FusionNet number",
                          **metrics_t, train_seconds=round(elapsed,1))
-            rows.append(row_t); pd.DataFrame(rows).to_csv(out_path, index=False)
+            rows.append(row_t); pd.DataFrame(rows).to_csv(args.out, index=False)
+            preds_t["seed"] = seed; preds_t["model"] = "Teacher_EfficientNet-B0"
+            pred_rows.append(preds_t)
+            pd.concat([existing_p] + pred_rows, ignore_index=True).to_csv(args.preds_out, index=False)
             print(f"  Teacher acc={metrics_t['accuracy']:.2f}% in {elapsed/60:.1f} min")
         else:
             print(f"  Teacher exists, loading checkpoint...")
@@ -236,27 +262,30 @@ def main():
             else:
                 raise FileNotFoundError(f"Teacher checkpoint missing: {ckpt}. Delete result row and re-run.")
 
-        # Student
-        student_key = f"seed={seed} model=Student_KD"
         student_done = (not existing.empty and
-                        len(existing[(existing.seed==seed) & (existing.model=="Student_KD")]) > 0)
+                        len(existing[(existing.seed==seed) &
+                                     (existing.model=="Distill-FusionNet (repo implementation)")]) > 0)
         if not student_done:
-            print(f"[Student KD] Training (T={KD_T}, alpha={KD_A})...")
-            student = StudentCNN()
+            print(f"[CNN3 Student KD] Training (T={KD_T}, alpha={KD_A})...")
+            student = CNN3()
             t0 = time.time()
             best_s = train_student_kd(student, best_t, loaders, device, seed, ckpt_dir, args.student_epochs)
-            metrics_s = evaluate(student, best_s, loaders["test"], device)
+            metrics_s, preds_s = evaluate(student, best_s, loaders["test"], device)
             elapsed = time.time() - t0
-            row_s = dict(seed=seed, model="Student_KD",
+            row_s = dict(seed=seed, model="Distill-FusionNet (repo implementation)",
                          protocol="same_split_35_35_30",
-                         note="same-protocol rerun (our split); KD from Teacher_EfficientNet-B0; NOT published Distill-FusionNet",
+                         note=(f"same-protocol rerun (our split); CNN3 ({student_params:,} params); "
+                               f"KD from Teacher_EfficientNet-B0; NOT published Distill-FusionNet"),
                          **metrics_s, train_seconds=round(elapsed,1))
-            rows.append(row_s); pd.DataFrame(rows).to_csv(out_path, index=False)
-            print(f"  Student acc={metrics_s['accuracy']:.2f}% in {elapsed/60:.1f} min")
+            rows.append(row_s); pd.DataFrame(rows).to_csv(args.out, index=False)
+            preds_s["seed"] = seed; preds_s["model"] = "Distill-FusionNet (repo implementation)"
+            pred_rows.append(preds_s)
+            pd.concat([existing_p] + pred_rows, ignore_index=True).to_csv(args.preds_out, index=False)
+            print(f"  CNN3 student acc={metrics_s['accuracy']:.2f}% in {elapsed/60:.1f} min")
         else:
             print(f"  Student exists, skipping.")
 
-    print(f"\nAll done. Results in {out_path}")
+    print(f"\nAll done. Metrics: {args.out}  Predictions: {args.preds_out}")
 
 
 if __name__ == "__main__":

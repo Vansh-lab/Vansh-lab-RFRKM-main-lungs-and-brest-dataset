@@ -1,18 +1,23 @@
-"""run_resq.py — ResQ-50 and ClassicalResNet50 on our exact BreakHis patient-wise splits.
+"""run_resq.py — ClassicalResNet50 (default) and optional ResQ-50 on BreakHis patient-wise splits.
 
 Usage (Kaggle GPU notebook):
-  !python run_resq.py --data_root /kaggle/input/breakhis-dataset/ --splits splits/breakhis_patient_splits.csv
-  # Quantum circuit is CPU-bound (Qiskit Aer); use --no_quantum to skip it and run only ClassicalResNet50.
-  # Resumable: existing rows in results/breakhis_resq.csv are skipped.
+  !python run_resq.py --data_root /kaggle/input/breakhis-dataset/
+
+  # To also run the 1-qubit VQC ResQ (~40-400 hours on CPU-bound Aer simulator):
+  !python run_resq.py --data_root /kaggle/input/breakhis-dataset/ --quantum
+
+  # Quick subset (1 seed, 1 mag):
+  !python run_resq.py --data_root ... --seeds 0 --mags 400X
+
+Default: ClassicalResNet50 only (~8 hours on GPU for 5 seeds × 4 mags).
+Resumable: existing rows in the output CSV are skipped.
 
 NOTE on quantum time:
-  1-qubit Aer simulator: ~0.5-5ms per circuit call. Each training batch (size 64) needs
-  64 × 3 = 192 circuit calls (1 forward + 2 backward parameter-shift per sample).
-  Estimated: 1 epoch ≈ 15-150s per magnification. With 500 epochs × 5 seeds × 4 mags → 40-400 hours.
-  RECOMMENDATION: use --no_quantum (ClassicalResNet50 only) unless a GPU cluster with fast
-  CPU cores is available. The classical head is what most papers compare against anyway.
+  1-qubit Aer simulator: each training batch needs 192 circuit calls.
+  Estimated: 500 epochs × 5 seeds × 4 mags → 40-400 hours.
+  RECOMMENDATION: omit --quantum unless GPU with fast CPU cores is available.
 """
-import os, sys, time, json, argparse
+import os, sys, time, argparse
 import numpy as np, pandas as pd
 import torch, torch.nn as nn, torch.nn.functional as F
 import torchvision.models as models
@@ -38,7 +43,7 @@ class BreaKHisDataset(Dataset):
         row = self.df.iloc[i]
         path = os.path.join(self.root, row["filepath"])
         img = Image.open(path).convert("RGB")
-        return self.transform(img), int(row["label"])
+        return self.transform(img), int(row["label"]), row["filepath"]
 
 
 def make_loaders(splits_df, seed, mag, data_root, batch):
@@ -50,8 +55,14 @@ def make_loaders(splits_df, seed, mag, data_root, batch):
     loaders = {}
     for spl, tfm, sh in [("train", tfm_train, True), ("val", tfm_eval, False), ("test", tfm_eval, False)]:
         ds = BreaKHisDataset(sub[sub["split"] == spl], data_root, tfm)
-        loaders[spl] = DataLoader(ds, batch_size=batch, shuffle=sh, num_workers=2, pin_memory=True)
+        loaders[spl] = DataLoader(ds, batch_size=batch, shuffle=sh,
+                                  num_workers=2, pin_memory=True, collate_fn=_collate)
     return loaders
+
+
+def _collate(batch):
+    imgs, labels, paths = zip(*batch)
+    return torch.stack(imgs), torch.tensor(labels), list(paths)
 
 
 # ── Models ─────────────────────────────────────────────────────────────────────
@@ -71,10 +82,8 @@ def build_quantum_model():
         import qiskit
         from qiskit_aer import Aer
         from qiskit.circuit import Parameter
-        import qiskit.circuit
     except ImportError:
         raise ImportError("qiskit and qiskit-aer must be installed: pip install qiskit qiskit-aer")
-    # Inline quantum circuit (matches ResQ_model.py exactly)
     import qiskit as qk
     class _QC:
         def __init__(self, n_qubits, backend, shots):
@@ -84,7 +93,7 @@ def build_quantum_model():
             circ.ry(self.theta, range(n_qubits)); circ.measure_all()
             self._circuit = circ; self.backend = backend; self.shots = shots
         def run(self, thetas):
-            from qiskit import transpile; from qiskit_aer import AerSimulator
+            from qiskit import transpile
             tc = transpile(self._circuit, self.backend)
             job = self.backend.run(tc, shots=self.shots,
                                    parameter_binds=[{self.theta: t} for t in thetas])
@@ -140,32 +149,29 @@ def build_quantum_model():
 
 
 # ── Training ───────────────────────────────────────────────────────────────────
-def train_one(model, loaders, device, out_path, epochs=EPOCHS):
+def train_one(model, loaders, device, ckpt_prefix, epochs=EPOCHS):
     model = model.to(device)
     crit = nn.CrossEntropyLoss()
     opt  = torch.optim.SGD(model.parameters(), lr=LR, momentum=0.9)
     sched = torch.optim.lr_scheduler.StepLR(opt, step_size=7, gamma=0.1)
     best_val_loss = float("inf"); best_state = None
-
-    ckpt_path = out_path.replace(".tmp", "") + ".ckpt"
+    ckpt_path = ckpt_prefix + ".ckpt"
     start_ep = 0
     if os.path.exists(ckpt_path):
         ck = torch.load(ckpt_path, map_location=device)
         model.load_state_dict(ck["model"]); opt.load_state_dict(ck["opt"])
         start_ep = ck["epoch"] + 1; best_val_loss = ck["best_val_loss"]
         best_state = ck.get("best_state"); print(f"  Resuming from epoch {start_ep}")
-
     for ep in range(start_ep, epochs):
         model.train()
-        for xb, yb in loaders["train"]:
+        for xb, yb, _ in loaders["train"]:
             xb, yb = xb.to(device), yb.to(device)
             opt.zero_grad(); out = model(xb)
             loss = crit(F.log_softmax(out, 1), yb); loss.backward(); opt.step()
         sched.step()
-        # Validation
         model.eval(); val_loss = 0.0
         with torch.no_grad():
-            for xb, yb in loaders["val"]:
+            for xb, yb, _ in loaders["val"]:
                 xb, yb = xb.to(device), yb.to(device)
                 val_loss += crit(model(xb), yb).item()
         val_loss /= len(loaders["val"])
@@ -179,15 +185,16 @@ def train_one(model, loaders, device, out_path, epochs=EPOCHS):
 
 
 def evaluate(model, state, loader, device):
-    model.load_state_dict(state); model.eval(); model.to(device)
-    all_y, all_p, all_s = [], [], []
+    model.load_state_dict({k: v.to(device) for k, v in state.items()}); model.eval(); model.to(device)
+    all_y, all_p, all_s, all_fp = [], [], [], []
     with torch.no_grad():
-        for xb, yb in loader:
+        for xb, yb, fps in loader:
             xb = xb.to(device)
             out = model(xb)
             probs = torch.softmax(out, 1)[:, 1].cpu().numpy()
             preds = out.argmax(1).cpu().numpy()
-            all_y.extend(yb.numpy()); all_p.extend(preds); all_s.extend(probs)
+            all_y.extend(yb.numpy()); all_p.extend(preds)
+            all_s.extend(probs); all_fp.extend(fps)
     y, p, s = np.array(all_y), np.array(all_p), np.array(all_s)
     acc  = float((y == p).mean())
     f1   = float(f1_score(y, p, average="macro", zero_division=0))
@@ -195,8 +202,10 @@ def evaluate(model, state, loader, device):
     auc  = float(roc_auc_score(y, s)) if len(np.unique(y)) > 1 else float("nan")
     cm   = confusion_matrix(y, p, labels=[0,1])
     spec = float(cm[0,0] / cm[0].sum()) if cm[0].sum() > 0 else float("nan")
-    return dict(accuracy=round(acc*100,4), f1=round(f1,6), mcc=round(mcc,6),
-                auc=round(auc,6), specificity=round(spec,6), n_test=len(y))
+    metrics = dict(accuracy=round(acc*100,4), f1=round(f1,6), mcc=round(mcc,6),
+                   auc=round(auc,6), specificity=round(spec,6), n_test=len(y))
+    preds_df = pd.DataFrame({"filepath": all_fp, "y_true": y, "y_pred": p, "score": s})
+    return metrics, preds_df
 
 
 # ── Main ───────────────────────────────────────────────────────────────────────
@@ -205,51 +214,52 @@ def main():
     ap.add_argument("--data_root", required=True, help="Path to BreaKHis_v1/.../breast/")
     ap.add_argument("--splits",    default="splits/breakhis_patient_splits.csv")
     ap.add_argument("--out",       default="results/breakhis_resq.csv")
+    ap.add_argument("--preds_out", default="results/breakhis_resq_preds.csv",
+                    help="Per-test-image predictions CSV (filepath,y_true,y_pred,score)")
     ap.add_argument("--mags",      nargs="+", default=MAGS)
     ap.add_argument("--seeds",     nargs="+", type=int, default=list(range(5)))
     ap.add_argument("--epochs",    type=int, default=EPOCHS)
-    ap.add_argument("--no_quantum", action="store_true", help="Skip 1-qubit VQC (runs ClassicalResNet50 only)")
+    ap.add_argument("--quantum",   action="store_true",
+                    help="Also run 1-qubit VQC ResQ-50 (WARNING: 40-400+ hours CPU-bound)")
     args = ap.parse_args()
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Device: {device}")
     if not torch.cuda.is_available():
-        print("WARNING: no GPU. ClassicalResNet50 will be slow; quantum VQC will be VERY slow.")
-        if not args.no_quantum:
-            print("Strongly recommend --no_quantum on CPU-only machines (quantum sim is CPU-bound).")
+        print("WARNING: no GPU. ClassicalResNet50 will be slow.")
+    if args.quantum and not torch.cuda.is_available():
+        print("WARNING: ResQ quantum circuit is CPU-bound. Strongly recommend GPU machine.")
 
     splits_df = pd.read_csv(args.splits)
-    out_path  = args.out; os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    existing  = pd.read_csv(out_path) if os.path.exists(out_path) else pd.DataFrame()
+    os.makedirs(os.path.dirname(args.out), exist_ok=True)
+    existing  = pd.read_csv(args.out) if os.path.exists(args.out) else pd.DataFrame()
+    existing_p = pd.read_csv(args.preds_out) if os.path.exists(args.preds_out) else pd.DataFrame()
 
-    model_names = ["ClassicalResNet50"] + ([] if args.no_quantum else ["ResQ-50"])
+    model_names = ["ClassicalResNet50"] + (["ResQ-50"] if args.quantum else [])
+    rows, pred_rows = [], []
 
-    rows = []
     for seed in args.seeds:
         for mag in args.mags:
             for mname in model_names:
-                key = f"seed={seed} mag={mag} model={mname}"
-                if not existing.empty and len(existing[(existing.seed==seed) & (existing.mag==mag) & (existing.model==mname)]) > 0:
-                    print(f"  SKIP (exists): {key}"); continue
-                print(f"\n=== {key} ===")
+                if not existing.empty and len(
+                        existing[(existing.seed==seed) & (existing.mag==mag) & (existing.model==mname)]) > 0:
+                    print(f"  SKIP (exists): seed={seed} mag={mag} model={mname}"); continue
+                print(f"\n=== seed={seed} mag={mag} model={mname} ===")
                 loaders = make_loaders(splits_df, seed, mag, args.data_root, BATCH)
                 t0 = time.time()
-                if mname == "ClassicalResNet50":
-                    model = ClassicalResNet50()
-                else:
-                    model = build_quantum_model()
-                    if not torch.cuda.is_available():
-                        print(f"  QUANTUM on CPU: estimated >>24h for all seeds/mags. Consider --no_quantum.")
+                model = ClassicalResNet50() if mname == "ClassicalResNet50" else build_quantum_model()
                 ckpt_prefix = f"ckpt_{mname}_{seed}_{mag}"
                 best_state = train_one(model, loaders, device, ckpt_prefix, args.epochs)
-                metrics = evaluate(model, best_state, loaders["test"], device)
+                metrics, preds_df = evaluate(model, best_state, loaders["test"], device)
                 elapsed = time.time() - t0
                 row = dict(seed=seed, mag=mag, model=mname, protocol="same_split_patient_wise",
                            note="same-protocol rerun (our split)", **metrics, train_seconds=round(elapsed,1))
-                rows.append(row)
-                pd.DataFrame(rows).to_csv(out_path, index=False)
+                rows.append(row); pd.DataFrame(rows).to_csv(args.out, index=False)
+                preds_df["seed"] = seed; preds_df["mag"] = mag; preds_df["model"] = mname
+                pred_rows.append(preds_df)
+                pd.concat([existing_p] + pred_rows, ignore_index=True).to_csv(args.preds_out, index=False)
                 print(f"  Done: acc={metrics['accuracy']:.2f}% in {elapsed/60:.1f} min")
-    print(f"\nAll done. Results in {out_path}")
+    print(f"\nAll done. Metrics: {args.out}  Predictions: {args.preds_out}")
 
 
 if __name__ == "__main__":
