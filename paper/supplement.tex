@@ -45,6 +45,57 @@
 \noindent This supplement holds the figures and tables that were moved out of the main paper to respect its page limit. Every number comes from the result files of the project (\texttt{results/*.csv}) through the same scripts as the main paper; nothing here was tuned or selected differently.
 
 \section{Additional figures}\label{sec:suppfig}
+\subsection{Method overview}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/R2_architectures.pdf}
+\caption{Architecture comparison: (a) frozen ImageNet backbone with RFRKM closed-form head ($\beta$ fitted in one matrix solve, backbone weights fixed); (b) fine-tuned backbone with linear classification head (gradient descent, backbone weights updated).}
+\label{fig:r2}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/R8_framework.pdf}
+\caption{End-to-end RFRKM framework overview: five stages from input images to prediction and evaluation. Preprocessing box shows the BI transform (Resize $256\times256$, centre-crop $224\times224$, ImageNet normalise); the Lung dataset uses Resize $(224\times224)$ with no centre-crop (see Fig.~\ref{fig:r9}).}
+\label{fig:r8}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/R10_architecture.pdf}
+\caption{RFRKM architecture with frozen backbone: input image ($224\times224$) passes through the frozen pre-trained backbone (Conv/ReLU blocks → global average pool) to give features $x\in\mathbb{R}^d$; the kernel matrix $K=\mathrm{RBF}(X,X)+XX^\top$ is built and $\beta=(K/C+c_1 I)^{-1}Y$ is solved in one matrix operation; test scores $s=K_{\text{test}}\beta$ determine the class.}
+\label{fig:r10}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/R11_framework.pdf}
+\caption{RFRKM training and evaluation framework showing the three data lanes. Train lane: feature extraction → kernel build → closed-form solve → $\beta$. Val lane: score on validation features → hyperparameter selection (C, $c_1$, $\sigma$); best config triggers re-fit on training data. Test lane: score on test features → final evaluation (Acc, F1, AUC, MCC); test set is accessed once, final reporting only.}
+\label{fig:r11}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/R7_loss_curves.pdf}
+\caption{Training and validation loss during fine-tuning of (a) ResNet-50 (10 epochs, paper protocol, seed 0) and (b) DenseNet-121 (21 epochs, paper protocol, seed 0). RFRKM uses a closed-form solution; no loss curve applies to it.}
+\label{fig:r7}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/R16_backbone_bars.pdf}
+\caption{Backbone comparison for RFRKM-final on the BI dataset (paper protocol, 5 seeds, frozen features): accuracy, F1, MCC, and specificity across ResNet-50, DenseNet-121, and EfficientNet-B0. Error bars show $\pm$1 std across the five seeds. DenseNet-121 achieves the highest mean on all four metrics.}
+\label{fig:r16}
+\end{figure*}
+
+\subsection{Preprocessing}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{../figures/R9_preprocessing.pdf}
+\caption{Lung preprocessing: five cancerous (top two rows) and five non-cancerous (bottom two rows) images before (original) and after transformation applied during feature extraction: resize to $224\times224$, then ImageNet normalisation (no centre-crop). Selected by fixed seed 42, deterministic index; not cherry-picked.}
+\label{fig:r9}
+\end{figure*}
+
 \subsection{ROC and precision--recall curves, score distribution}
 \begin{figure*}[t]
 \centering
@@ -100,8 +151,15 @@ Figure~\ref{fig:f9} shows ten metrics for the five best models per backbone. The
 \label{fig:fl2}
 \end{figure}
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../figures/R15_interface.pdf}
+\caption{RFRKM inference mock-up for two Lung test images (DenseNet-121 frozen features, RFRKM-scaled, seed~42). Confidence $=\sigma(|\text{score}|)=1/(1+\exp(-|\text{score}|))$, where score is the RFRKM-scaled decision function; this confidence is uncalibrated and not a probability. Images are from the held-out test split; not a deployed system.}
+\label{fig:r15}
+\end{figure}
+
 \subsection{Feature space and error analysis}\label{sec:error}
-Figure~\ref{fig:f15} shows t-SNE embeddings of the standardized features. The t-SNE plots are qualitative; we draw no conclusion from them beyond noting that the two classes overlap in all four embeddings, which is consistent with the moderate accuracies reported above (the fine-tuned training features come from a network that has seen those images). Figure~\ref{fig:r13} shows the t-SNE of DenseNet-121 features with class coloring. Figure~\ref{fig:f18} shows the test images that RFRKM-final misclassifies most often with frozen DenseNet-121 features in the paper-style protocol; 9 of the 36 test images were misclassified by RFRKM-final in at least one of the five seeds and 6 in all five seeds, and we do not attempt a clinical interpretation, which would require a pathologist. Figure~\ref{fig:f3} and Figure~\ref{fig:f4} show example images and the class balance. Sample images of BreakHis and BI datasets are shown in Figures~\ref{fig:r5} and \ref{fig:r6}. Figure~\ref{fig:r14} shows gradient saliency maps. Sample images and class distributions of BreakHis are in \texttt{figures/FB3\_sample\_images} and \texttt{FB4\_class\_distribution}; lung figure FL1 is in the main paper, FL2 is in the supplement (Figure~\ref{fig:fl2}), and the critical-difference diagram is \texttt{figures/FL3\_lung\_cd\_diagram}.
+Figure~\ref{fig:f15} shows t-SNE embeddings of the standardized features. The t-SNE plots are qualitative; we draw no conclusion from them beyond noting that the two classes overlap in all four embeddings, which is consistent with the moderate accuracies reported above (the fine-tuned training features come from a network that has seen those images). Figure~\ref{fig:r13} shows the t-SNE of DenseNet-121 Lung features, coloured by class and by image type (CT-like vs histopathology, LC25000 filename heuristic). Figure~\ref{fig:f18} shows the test images that RFRKM-final misclassifies most often with frozen DenseNet-121 features in the paper-style protocol; 9 of the 36 test images were misclassified by RFRKM-final in at least one of the five seeds and 6 in all five seeds, and we do not attempt a clinical interpretation, which would require a pathologist. Figure~\ref{fig:f3} and Figure~\ref{fig:f4} show example images and the class balance. Sample images of BreakHis and BI datasets are shown in Figures~\ref{fig:r5} and \ref{fig:r6}. Figure~\ref{fig:r14} shows input-gradient saliency maps (RFRKM class score) for Lung images. Figure~\ref{fig:r15} shows an RFRKM inference mock-up for two Lung test images. Sample images and class distributions of BreakHis are in \texttt{figures/FB3\_sample\_images} and \texttt{FB4\_class\_distribution}; lung figure FL1 is in the main paper, FL2 and the inference mock-up are in the supplement (Figures~\ref{fig:fl2} and \ref{fig:r15}), and the critical-difference diagram is \texttt{figures/FL3\_lung\_cd\_diagram}. Figure~\ref{fig:r9} shows original and preprocessed Lung images.
 
 \begin{figure*}[t]
 \centering
@@ -113,7 +171,7 @@ Figure~\ref{fig:f15} shows t-SNE embeddings of the standardized features. The t-
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.8\textwidth]{../figures/R13_tsne.pdf}
-\caption{t-SNE of DenseNet-121 features (BI training set, up to 500 points, perplexity 30, seed 42). Left: coloured by class (benign/malignant). Right: coloured by distance from class centroid (darker = farther from centroid, indicating harder cases). Classes are largely separable in feature space.}
+\caption{t-SNE of DenseNet-121 features (Lung dataset, 500-image stratified subsample from all splits, perplexity 30, seed 42; modality inferred from filename: LC25000 = histopathology, otherwise CT-like). (a)~Coloured by class label (cancerous/non-cancerous). (b)~Coloured by image type (histopathology vs CT-like, filename heuristic). Unsupervised; descriptive only.}
 \label{fig:r13}
 \end{figure*}
 
@@ -134,14 +192,14 @@ Figure~\ref{fig:f15} shows t-SNE embeddings of the standardized features. The t-
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.95\textwidth]{../figures/R6_predictions.pdf}
-\caption{First 12 BI test images with RFRKM and SVM-RBF predictions (DenseNet-121 features, best hyperparameters from paper-style tuning logs). Tick = correct, cross = wrong. Not cherry-picked: first 12 images in the test file list (seed 42 ordering).}
+\caption{Twelve BI test images with RFRKM and SVM-RBF predictions (DenseNet-121 features, best hyperparameters from paper-style tuning logs). Tick = correct, cross = wrong. Stratified selection: 6 benign and 6 malignant, interleaved, deterministic (seed 42); not cherry-picked.}
 \label{fig:r6}
 \end{figure*}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.85\textwidth]{../figures/R14_saliency.pdf}
-\caption{Input-gradient saliency on the frozen DenseNet-121 backbone (gradient magnitude averaged over colour channels, overlaid on the original image). Rows: (a) lung non-cancerous CT, (b) BI benign histology, (c) lung cancerous CT, (d) BI malignant histology. This is an explanation aid only: it shows which input regions most influence the frozen backbone features used by the RFRKM head. It is \emph{not} evidence of clinical localisation and is \emph{not} a Grad-CAM++ reproduction; it uses vanilla input gradients w.r.t.\ the backbone output.}
+\includegraphics[height=0.87\textheight,keepaspectratio]{../figures/R14_saliency.pdf}
+\caption{Input-gradient saliency of the RFRKM class score on the frozen DenseNet-121 backbone (gradient magnitude averaged over colour channels, overlaid on the original image). Rows: (a) lung non-cancerous CT-like, (b) lung non-cancerous histopathology (LC25000), (c) lung cancerous CT-like, (d) lung cancerous histopathology (LC25000). This is an explanation aid only; it uses vanilla input gradients w.r.t.\ the RFRKM class score and is \emph{not} Grad-CAM++ and \emph{not} evidence of clinical localisation.}
 \label{fig:r14}
 \end{figure*}
 

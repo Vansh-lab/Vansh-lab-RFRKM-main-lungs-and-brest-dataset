@@ -20,16 +20,14 @@ IMAGENET_MEAN = np.array([0.485, 0.456, 0.406])
 IMAGENET_STD  = np.array([0.229, 0.224, 0.225])
 
 def transform_img(arr):
-    """Resize 256→centre-crop 224→ImageNet normalise (display-safe)."""
+    """Resize (224,224)→ImageNet normalise — matches extract_lung.py (no centre-crop)."""
     from PIL import Image
     img = Image.fromarray(arr if arr.dtype == np.uint8 else (arr * 255).clip(0, 255).astype(np.uint8))
-    img = img.resize((256, 256), Image.BILINEAR)
+    img = img.resize((224, 224), Image.BILINEAR)
     if img.mode != 'RGB':
         img = img.convert('RGB')
-    arr256 = np.array(img).astype(np.float32) / 255.0
-    offset = (256 - 224) // 2
-    cropped = arr256[offset:offset+224, offset:offset+224, :]
-    normed = (cropped - IMAGENET_MEAN) / IMAGENET_STD
+    arr224 = np.array(img).astype(np.float32) / 255.0
+    normed = (arr224 - IMAGENET_MEAN) / IMAGENET_STD
     return np.clip((normed * IMAGENET_STD + IMAGENET_MEAN), 0, 1)
 
 def pick_fixed_files(folder, exts=('*.png', '*.jpg', '*.jpeg'), n=5, seed=42):
@@ -79,7 +77,7 @@ def make():
     fig, axes = plt.subplots(4, n_per_class, figsize=(9, 7))
     fig.suptitle(
         'Preprocessing: Original vs Transformed (Lung Dataset, Fixed Seed 42)\n'
-        'Resize 256 → Centre-crop 224 → ImageNet normalisation',
+        'Resize (224×224) → ImageNet normalisation (no centre-crop)',
         fontsize=9, fontfamily='serif', fontweight='bold')
 
     for ri in range(4):

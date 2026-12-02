@@ -17,6 +17,8 @@
 \usepackage[labelfont=bf,labelsep=period,font=small]{caption}
 \usepackage{microtype}
 \usepackage{subfigure}
+\usepackage{xr}
+\externaldocument{supplement}
 \newcommand{\circled}[1]{\textcircled{\small#1}}
 \renewcommand{\figurename}{Fig.}
 \newcommand{\pending}[1]{\textcolor{red}{\textit{[PENDING: #1]}}}
@@ -129,7 +131,7 @@ BreakHis \cite{spanhol2016} is a widely used breast histopathology benchmark. Re
 
 \section{Method}\label{sec:method}
 \subsection{Pipeline}
-Figures~\ref{fig:f1}--\ref{fig:r10} illustrate the pipeline and architecture (details in Supplementary Figs.~\ref{fig:r2}, \ref{fig:r8}, \ref{fig:r9}, \ref{fig:r11}). Figure~\ref{fig:f1} shows the pipeline used in all experiments: an image is mapped to a feature vector by a CNN with ImageNet weights, either frozen or fine-tuned on the training part of the data; features are standardized with training statistics only; optionally multiplied by $1/\sqrt{d}$; and passed to a classifier that is tuned on validation data.
+Figure~\ref{fig:f1} illustrates the pipeline (architecture details in Supplementary Figs.~\ref{fig:r2}, \ref{fig:r8}, \ref{fig:r10}, \ref{fig:r11}; Lung preprocessing in Supplementary Fig.~\ref{fig:r9}). Figure~\ref{fig:f1} shows the pipeline used in all experiments: an image is mapped to a feature vector by a CNN with ImageNet weights, either frozen or fine-tuned on the training part of the data; features are standardized with training statistics only; optionally multiplied by $1/\sqrt{d}$; and passed to a classifier that is tuned on validation data.
 
 \begin{figure*}[t]
 \centering
@@ -730,7 +732,7 @@ fine-tuned / paper-style / DenseNet-121 & 77.22 $\pm$ 4.56 & 78.89 $\pm$ 3.73 & 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.92\textwidth]{../figures/R19_sensitivity.pdf}
-\caption{Sensitivity analysis (BI, paper-style, 5 seeds $\times$ 60 configurations, ResNet-50 features; validation data only). (a) Validation accuracy heatmap over $C$ and $\sigma$. (b) Validation AUC heatmap. (c) Effect of combined regularisation $Cc_1$ on validation accuracy. (d) Training-set size sensitivity requires re-running on subsets; see \texttt{figures/SKIPPED.md}.}
+\caption{Sensitivity analysis (BI, paper-style, 5 seeds $\times$ 60 configurations, ResNet-50 features; validation data only). (a) Validation accuracy heatmap over $C$ and $\sigma$. (b) Validation AUC heatmap. (c) Effect of combined regularisation $Cc_1$ on validation accuracy. (d) Training-set size sensitivity (BI, DenseNet-121 frozen features, paper-style, given 249/36 split, 5 seeds; 1 test image $=2.78$ percentage points; requires re-running on subsets; see \texttt{figures/SKIPPED.md}).}
 \label{fig:f14}
 \end{figure*}
 
