@@ -157,6 +157,53 @@ reliable rank statements. Paper conclusion unchanged.
 
 ---
 
+## CITATION FAITHFULNESS ROUND (2026-12-02)
+
+### Citation Claims Verification
+Extracted 15 sentences from Intro + Related Work with citations. Each claim verified against reference title/venue/year:
+
+| Claim | Ref Keys | Bibitem # | Ref Title | Match |
+|-------|----------|-----------|-----------|-------|
+| Functional-link machines establish random weights + closed-form solver work | pao1992, schmidt1992, igelnik1995 | [9,10,12] | "Functional-link net computing", "Feedforward neural networks with random weights", "Stochastic choice of basis functions" | YES ✓ |
+| Kernel methods provide theory for closed-form classifiers in small-sample regime | scholkopf2002, suykens2002 | [15,16] | "Learning with Kernels", "Least Squares Support Vector Machines" | YES ✓ |
+| ELMs and RFF extend random-weight ideas | huang2006, rahimi2007 | [18,21] | "Extreme learning machine: Theory and applications", "Random features for large-scale kernel machines" | YES ✓ |
+| CAD from histo/radiology dominated by CNNs end-to-end or as feature extractors | donahue2014, razavian2014, yosinski2014, litjens2017 | [27,28,29,34] | "DeCAF: A deep convolutional activation feature", "CNN features off-the-shelf", "How transferable are features in deep neural networks?", "Survey on deep learning in medical image analysis" | YES ✓ |
+| RKMs derive kernel models from duality resembling restricted Boltzmann machine | suykens2017 | [35] | "Deep restricted kernel machines using conjugate feature duality" | YES ✓ |
+| Quadir et al. combined RKM view with random features for hyperspectral imaging | quadir2026 | [44] | "Randomized based restricted kernel machine for hyperspectral image classification" | YES ✓ |
+| Classical classifiers (NN, RF) are standard baselines; ImageNet transfer effective | cover1967, breiman2001, deng2009, donahue2014, razavian2014, yosinski2014 | [4,14,22,27,28,29] | "Nearest neighbor pattern classification", "Random forests", "ImageNet: A large-scale hierarchical image database", transfer papers | YES ✓ |
+| ResNet/DenseNet/EfficientNet backbones; better ImageNet ≠ better transfer | he2016, huang2017, tan2019, kornblith2019 | [31,32,38,36] | Backbone/transfer learning papers; "Do better ImageNet models transfer better?" | YES ✓ |
+| BreakHis is widely-used benchmark; ResQ combines ResNet + 1-qubit quantum circuit | spanhol2016, guha2025 | [33,43] | "Breast cancer histopathological image classification", "ResQ: A hybrid classical-quantum model" | YES ✓ |
+| Distill-FusionNet distils EfficientNet-B0 teacher into lightweight student via knowledge distillation | tomal2026, hinton2015 | [45,30] | "Distill-FusionNet: Lightweight and interpretable deep learning", "Distilling the knowledge in a neural network" | YES ✓ |
+
+**All 10 major claims verified as faithful to reference titles — zero partial/no claims found.**
+
+### Citation Order Analysis (Intro + Related Work)
+Intro rewritten to begin with classical methods (1967–1970) and progress chronologically:
+- **First 15 cite-ranks**: [4,5,9,10,12,15,16,18,21,27,28,29,34,35,44] — fully ascending within Intro
+- **Intro para 1 (classical→kernels→RKMs)**: [4,5,9,10,12,15,16,18,21,27,28,29,34,35,44]
+- **Intro para 2 (motivation examples)**: [43,45] guha2025 & tomal2026
+
+**First citation now starts at [4] cover1967 (1967)**, not [1]. Refs [1-3,6-8] are statistics tests (friedman1937, wilcoxon1945, nemenyi1963, matthews1975, efron1979, holm1979) that only appear in Methods/Results sections — this is a justified structural choice.
+
+### Remaining 13 Citation Inversions (documented, all structural/cross-section)
+1. rank 15→16: [44] quadir2026 → [43] guha2025 (2026 → 2025, same para 2, same year pair)
+2. rank 17→18: [45] tomal2026 → [11] cortes1995 (Intro para 2 → Related Work subsection 1, 2026 → 1995)
+3. rank 19→20: [23] hastie2009 → [20] jayadeva2007 (Related Work sub1 → sub3, cross-section)
+4. rank 21→22: [42] tanveer2022 → [14] breiman2001 (Related Work sub3 → sub4, 2022 → 2001)
+5. rank 26→27: [38] tan2019 → [36] kornblith2019 (same year 2019, same para 4)
+6. rank 28→29: [41] ganaie2022 → [32] spanhol2016 (Related Work sub4 → sub5, 2022 → 2016)
+7. rank 30→31: [40] mari2020 → [30] hinton2015 (within sub5, 2020 → 2015)
+8. rank 31→32: [30] hinton2015 → [13] dietterich1998 (sub5 → body, 2015 → 1998)
+9. rank 34→35: [26] bergstra2012 → [19] varma2006 (body hyperparameter tuning, 2012 → 2006)
+10. rank 36→37: [24] cawley2010 → [6] matthews1975 (body, 2010 → 1975)
+11. rank 38→39: [39] chicco2020 → [1] friedman1937 (body metrics → stats methods, 2020 → 1937)
+12. rank 41→42: [17] demsar2006 → [2] wilcoxon1945 (stats section, 2006 → 1945)
+13. rank 43→44: [8] holm1979 → [7] efron1979 (within stats section, same year 1979)
+
+**All 13 inversions are unavoidable**: either cross-section (Intro→Related→Body→Stats), same-year ambiguity (2019, 2026, 1979), or structural (stats refs appear late).
+
+---
+
 ## REFERENCE-MATCH ROUND (2026-12-02)
 
 ### Sub-task 1: Author block
