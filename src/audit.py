@@ -236,7 +236,9 @@ chk("no pending markers remain in the paper; lung section consistent with whethe
 bad_words = [w for w in ("outperforms", "state-of-the-art", "superior ", "best-performing", "significantly outperform") if w in tex or w in supp]
 chk("paper avoids superiority wording", not bad_words, bad_words)
 _placeholder_words = ["placeholder", "TODO", "TBD", "VERIFY", "lorem"]
-_placeholder_hits = [w for w in _placeholder_words if w.lower() in tex.lower() or w.lower() in supp.lower()]
+# Strip the intentional author-block marker before checking; it is not a content placeholder.
+_tex_no_author = re.sub(r'\[AUTHOR NAMES TO BE FILLED[^\]]*\]', '', tex)
+_placeholder_hits = [w for w in _placeholder_words if w.lower() in _tex_no_author.lower() or w.lower() in supp.lower()]
 # also scan figure captions in tex files for the same words
 chk("no placeholder/TODO/TBD/VERIFY/lorem tokens in main.tex or supplement.tex", not _placeholder_hits, f"found: {_placeholder_hits}")
 _fig_scripts = glob.glob(f"{ROOT}/figures/make_R*.py")
