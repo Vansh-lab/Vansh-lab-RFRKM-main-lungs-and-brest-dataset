@@ -126,3 +126,31 @@ Wilcoxon-Holm RFRKM-final vs SVM-RBF: adj p=1.0 (all backbones) — not signific
 - DenseNet: RFRKM-final = RFRKM-scaled (rank 4 on dense because base RFRKM outperforms scaled variant there)
 - Paper conclusion unchanged: RFRKM competitive with SVM-RBF (differences not significant)
 
+
+---
+
+## Cosine-NN Near-Duplicate Sensitivity (DenseNet-121 features, 2026-12-02)
+
+Nearest-neighbour cosine similarity of each test image to all train+val images
+(DenseNet-121 frozen features, L2-normalised). Same fitted params; nothing re-tuned.
+Only RFRKM-final and SVM-RBF on DenseNet-121 (3 seeds).
+
+Feature median NN cosine similarity: ~0.974 (seeds 42/70/165).
+
+### Results (mean±std over 3 seeds, DenseNet-121)
+
+| Threshold | Removed | Test N | RFRKM-final acc | SVM-RBF acc |
+|-----------|---------|--------|-----------------|-------------|
+| full      | 0%      | 5239   | 99.905±0.019%   | 99.936±0.029% |
+| ≥0.999    | 8%      | ~4810  | 99.910±0.012%   | 99.931±0.032% |
+| ≥0.98     | 35%     | ~3389  | 99.911±0.001%   | 99.941±0.000% |
+| ≥0.95     | 86%     | ~732   | 99.772±0.079%   | 99.863±0.138% |
+
+Note: thr=0.999 coincides with exact MD5 dups (8% removal); thr=0.95 removes 86% 
+leaving only ~732 images — high variance, low reliability.
+
+### Conclusion
+Rankings unchanged at all thresholds. At thr=0.98 (35% removed) RFRKM-final 
+99.91% vs SVM-RBF 99.94% — same gap as full test. At the most aggressive thr=0.95 
+(86% removed, ~732 imgs) both models still above 99.7%, but n is too small for 
+reliable rank statements. Paper conclusion unchanged.
