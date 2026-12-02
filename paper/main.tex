@@ -696,6 +696,22 @@ our\_run & RFRKM-final, frozen DenseNet-121 & 99.91 \\
 \end{tabular}
 \end{table}
 
+%% ---- SAME-PROTOCOL COMPARISON (comment block --- fill after kaggle_package reruns) ----
+%% After running kaggle_package/run_resq.py + run_distill.py on Kaggle and ingesting with
+%% ingest_baselines.py, add a subsection here:
+%%
+%%   \subsection{Same-protocol comparison}
+%%   ClassicalResNet50 (BreakHis patient-wise, 5 seeds) and EfficientNet-B0 teacher +
+%%   student KD (Lung, 3 seeds) were rerun on our exact splits to allow a direct comparison.
+%%   [Table~\ref{tab:sameprotocol}] Decision rule (pre-registered; commit 0d15774):
+%%   "best" only if RFRKM-final has highest mean accuracy AND Holm p<0.05 vs all models;
+%%   otherwise "competitive / comparable".
+%%   [Results and claim word filled by ingest_baselines.py after reruns complete.]
+%%
+%% Note: ResQ quantum VQC rerun is pending (1-qubit Aer simulator; estimated 15-100h on CPU).
+%%   ClassicalResNet50 (non-quantum head) completes in ~8h on Kaggle GPU.
+%% -----------------------------------------------------------------------------------------
+
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.95\textwidth]{../figures/FL1_lung_grouped_bars.pdf}
