@@ -226,18 +226,17 @@ def make():
 
         ax_orig.imshow(display_arr)
         ax_orig.axis('off')
-        ax_orig.set_title(label_desc, fontsize=7, fontfamily='serif', pad=2)
+        col0_header = 'Original\n' if ri == 0 else ''
+        ax_orig.set_title(col0_header + label_desc, fontsize=7, fontfamily='serif', pad=2)
 
         ax_sal.imshow(display_arr)
         ax_sal.imshow(sal, cmap='hot', alpha=0.55)
         ax_sal.axis('off')
         pred_lbl = 'Cancerous' if decision.item() >= 0 else 'Non-cancerous'
-        ax_sal.set_title(f'decision={decision.item():.3f} → {pred_lbl}',
+        col1_header = 'Saliency Overlay (RFRKM decision gradient)\n' if ri == 0 else ''
+        ax_sal.set_title(col1_header + f'decision={decision.item():.3f} → {pred_lbl}',
                          fontsize=6.5, fontfamily='serif', pad=2)
         print(f"  R14 {label_desc!r}: decision={decision.item():.4f}, pred={pred_lbl}")
-
-    axes[0][0].set_title('Original', fontsize=8, fontfamily='serif')
-    axes[0][1].set_title('Saliency Overlay\n(RFRKM decision gradient)', fontsize=8, fontfamily='serif')
 
     plt.tight_layout()
     out_png = os.path.join(HERE, 'R14_saliency.png')

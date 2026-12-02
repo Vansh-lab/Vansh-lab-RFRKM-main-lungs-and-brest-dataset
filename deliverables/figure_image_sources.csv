@@ -26,14 +26,6 @@ R6,features_test,C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest data
 R6,best_params,C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\results\BI_paper_densenet121.csv,results-csv run=seed0
 R13,features,C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\features\Lung_densenet121_all.npy,feature-npy Lung all (no raw images)
 R13,labels,C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\data\Lung\lung-cancer-two-class-dataset-combined-4,folder-based labels (listdir order)
-R14,Non-cancerous CT,C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\data\Lung\lung-cancer-two-class-dataset-combined-4\lung-non-cancerous\normal-IQ-OTHNCCD_324.jpg,Lung-noncancerous
-R14,Non-cancerous Histo,C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\data\Lung\lung-cancer-two-class-dataset-combined-4\lung-non-cancerous\lung-n-LC25000_4865.jpeg,Lung-noncancerous
-R14,Cancerous CT,C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\data\Lung\lung-cancer-two-class-dataset-combined-4\lung-cancerous\malignant-IQ-OTHNCCD_347.jpg,Lung-cancerous
-R14,Cancerous Histo,C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\data\Lung\lung-cancer-two-class-dataset-combined-4\lung-cancerous\lung-aca-LC25000_977.jpeg,Lung-cancerous
-R15,timing,C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\results\timing_models.csv,results-csv (no raw images)
-R15,lung,C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\results\Lung_summary.csv,results-csv (no raw images)
-R15,cancer_example,C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\data\Lung\lung-cancer-two-class-dataset-combined-4\lung-cancerous\lung-scc-LC25000_3455.jpeg,Lung-cancerous (test split)
-R15,noncancer_example,C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\data\Lung\lung-cancer-two-class-dataset-combined-4\lung-non-cancerous\bengin-IQ-OTHNCCD_40.jpg,Lung-noncancerous (test split)
 R9,cancerous_orig_0,C:\Users\VANSH SACHAN\Downloads\archive\lung-cancer-two-class-dataset-combined-4\lung-cancerous\adenocarcinoma-train_182.png,Lung-cancerous
 R9,cancerous_trans_0,C:\Users\VANSH SACHAN\Downloads\archive\lung-cancer-two-class-dataset-combined-4\lung-cancerous\adenocarcinoma-train_182.png,Lung-cancerous
 R9,cancerous_orig_1,C:\Users\VANSH SACHAN\Downloads\archive\lung-cancer-two-class-dataset-combined-4\lung-cancerous\lung-aca-LC25000_3808.jpeg,Lung-cancerous
@@ -54,3 +46,11 @@ R9,noncancerous_orig_3,C:\Users\VANSH SACHAN\Downloads\archive\lung-cancer-two-c
 R9,noncancerous_trans_3,C:\Users\VANSH SACHAN\Downloads\archive\lung-cancer-two-class-dataset-combined-4\lung-non-cancerous\lung-n-LC25000_3824.jpeg,Lung-noncancerous
 R9,noncancerous_orig_4,C:\Users\VANSH SACHAN\Downloads\archive\lung-cancer-two-class-dataset-combined-4\lung-non-cancerous\lung-n-LC25000_1639.jpeg,Lung-noncancerous
 R9,noncancerous_trans_4,C:\Users\VANSH SACHAN\Downloads\archive\lung-cancer-two-class-dataset-combined-4\lung-non-cancerous\lung-n-LC25000_1639.jpeg,Lung-noncancerous
+R14,Non-cancerous CT,C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\data\Lung\lung-cancer-two-class-dataset-combined-4\lung-non-cancerous\normal-IQ-OTHNCCD_324.jpg,Lung-noncancerous
+R14,Non-cancerous Histo,C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\data\Lung\lung-cancer-two-class-dataset-combined-4\lung-non-cancerous\lung-n-LC25000_4865.jpeg,Lung-noncancerous
+R14,Cancerous CT,C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\data\Lung\lung-cancer-two-class-dataset-combined-4\lung-cancerous\malignant-IQ-OTHNCCD_347.jpg,Lung-cancerous
+R14,Cancerous Histo,C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\data\Lung\lung-cancer-two-class-dataset-combined-4\lung-cancerous\lung-aca-LC25000_977.jpeg,Lung-cancerous
+R15,timing,C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\results\timing_models.csv,results-csv (no raw images)
+R15,lung,C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\results\Lung_summary.csv,results-csv (no raw images)
+R15,cancer_example,C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\data\Lung\lung-cancer-two-class-dataset-combined-4\lung-cancerous\lung-scc-LC25000_3455.jpeg,Lung-cancerous (test split)
+R15,noncancer_example,C:\Users\VANSH SACHAN\Downloads\RFRKM-main lungs and brest dataset\rfrkm_medical\data\Lung\lung-cancer-two-class-dataset-combined-4\lung-non-cancerous\bengin-IQ-OTHNCCD_40.jpg,Lung-noncancerous (test split)

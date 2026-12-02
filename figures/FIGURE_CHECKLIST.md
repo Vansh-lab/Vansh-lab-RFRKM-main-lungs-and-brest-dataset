@@ -37,9 +37,9 @@ Generated: 2026-12-02 (Final-pass — all 19 figures read)
 - **Status**: OK ✓
 
 ### R8 — End-to-end framework overview
-- **Observed**: 5-stage pipeline: Input Images → Preprocessing (Resize 256×256, Centre-crop 224×224, ImageNet normalise) → Dataset Prep (35% train / 35% val / 30% test) → RFRKM Fit (K=RBF(X,X)+XX^T, β=(K/C+c₁I)^{-1}Y) → Predict+Analyse. Clean, no overlap. **NOTE**: Preprocessing box shows BI transform; Lung dataset uses Resize(224×224) only (no crop). Caption in supplement.tex notes this discrepancy.
+- **Observed (post-rebuild 2026-12-02)**: 5-stage pipeline. Preprocessing box now shows BOTH transforms: "BI/BreakHis: Resize 256×256, Centre-crop 224×224; Lung: Resize 224×224; ImageNet normalise". Clean, no overlap.
 - **Labels added**: `\label{fig:r8}` added to supplement.tex this session.
-- **Status**: OK (caption notes BI-only preprocessing) ✓
+- **Status**: OK ✓ (both dataset transforms now shown)
 
 ### R9 — Preprocessing comparison (Lung dataset) [REBUILT]
 - **Observed (post-rebuild)**: Title "Preprocessing: Original vs Transformed (Lung Dataset, Fixed Seed 42) / Resize (224×224) → ImageNet normalisation (no centre-crop)". 4 rows × 5 cols. Row labels: Cancerous (Original), Cancerous (Transformed), Non-cancerous (Original), Non-cancerous (Transformed). CT scans and LC25000 histopathology images. All real. No cut text, legible.
@@ -63,15 +63,15 @@ Generated: 2026-12-02 (Final-pass — all 19 figures read)
 - **Observed (post-rebuild)**: Title "t-SNE of DenseNet-121 Features — Lung Dataset (all split, 500 subsampled) / LC25000 filename heuristic: histopathology (H&E) vs CT-like images". (a) Class Label — Cancerous (red) / Non-cancerous (blue), clear two-cluster separation. (b) Image Type (filename heuristic) — Histopathology LC25000 (purple) / CT-like non-LC25000 (orange), two distinct clusters. Clean, no overlap. Labels legible.
 - **Status**: OK ✓ (rebuilt correctly for Lung dataset)
 
-### R14 — Gradient saliency [REBUILT]
-- **Observed (post-rebuild)**: Title "Gradient Saliency — RFRKM Class Score (Lung, DenseNet-121 backbone) / Pipeline: input px → backbone → standardise (train stats) → RFRKM-scaled decision function". 4 rows × 2 cols. Rows: (1) Non-cancerous CT [row 1 label MISSING in col 1; decision value MISSING in col 2], (2) Non-cancerous Histo (LC25000) — decision=-1.077 → Non-cancerous, (3) Cancerous CT — decision=0.334 → Cancerous, (4) Cancerous Histo (LC25000) — decision=0.573 → Cancerous. Saliency overlays real and visible. No empty panels.
-- **Minor issue**: Row 1 is missing the row-label text in col 1 and the decision-value annotation in col 2. Rows 2–4 have both. Caption covers all 4 rows (a)–(d). Content is not misleading.
-- **Status**: OK (minor annotation gap in row 1; caption covers it) ✓
+### R14 — Gradient saliency [REBUILT + FIXED 2026-12-02]
+- **Fix applied**: Row 1 label ("Original\nNon-cancerous CT") and decision annotation ("Saliency Overlay\ndecision=-1.516 → Non-cancerous") now show in col 1 and col 2 respectively. Root cause: `axes[0][0].set_title('Original')` was overwriting the row label after the loop — fixed by embedding column header into row 0 title in the loop.
+- **Observed (post-fix)**: 4 rows × 2 cols, ALL rows have label + decision annotation. Row 1: decision=-1.516 → Non-cancerous CT. Row 2: -1.077 → Non-cancerous Histo. Row 3: 0.334 → Cancerous CT. Row 4: 0.573 → Cancerous Histo.
+- **Status**: OK ✓ (row 1 annotation gap fixed)
 
-### R15 — Inference interface mock-up [REBUILT]
-- **Observed (post-rebuild)**: Two side-by-side panels. Left (CANCEROUS): purple/pink histopathology image (Lung test split, 224×224), decision=0.7133, confidence=67.11%, conf=sigmoid(|score|)=67.11%. Right (NON-CANCEROUS): CT scan, decision=-1.5848, confidence=82.99%, conf=sigmoid(|score|)=82.99%. Footer: "Backbone: DenseNet-121 | RFRKM-scaled (sig=1.0, c1=10.0, C=1e-05) | Fit: 21.1 ms | Infer: 0.34 ms/img | Lung test acc: 99.91%". Real images, real scores.
-- **Minor issue**: Header banner text clipped — reads "Lu...ble" and "Lu...mple" (likely "Lung test sample" or similar; truncated by layout). Core content (class, confidence, decision, formula) fully readable.
-- **Status**: OK (header text clipped but core content readable) ✓
+### R15 — Inference interface mock-up [REBUILT + FIXED 2026-12-02]
+- **Fix applied**: figsize increased from (10,5.5) to (10,6.5), `clip_on=False` added to header text, tight_layout rect adjusted to [0,0.05,1,0.98]. Header banner now fully readable: "Lung Cancer RFRKM — Cancerous Example" and "Lung Cancer RFRKM — Non-cancerous Example".
+- **Observed (post-fix)**: Two side-by-side panels. Left (CANCEROUS): decision=0.7133, confidence=67.11%. Right (NON-CANCEROUS): decision=-1.5848, confidence=82.99%. Header banners fully visible. Footer: Backbone: DenseNet-121 | RFRKM-scaled params | timing | acc.
+- **Status**: OK ✓ (header clip fixed)
 
 ### R16 — Backbone bar chart [REBUILT/ADDED]
 - **Observed**: Title "Backbone Comparison — RFRKM-final, BI Dataset (Paper Protocol, 5 Seeds)". 4 bar charts: Accuracy, F1, MCC, Specificity. 3 bars each: ResNet-50 (blue), DenseNet-121 (red), EfficientNet-B0 (green). DenseNet-121 highest on all 4 metrics. Error bars (±1 std) present. Clean, no overlap, legible.

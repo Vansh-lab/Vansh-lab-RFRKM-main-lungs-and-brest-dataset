@@ -51,3 +51,78 @@ All near-duplicate nearest-training-label matches agree (0 conflicts).
 
 **Status:** Already reported in main.tex (line 645) and in paper Limitations. ✓
 
+---
+
+## Task 1g: BI and BreakHis Hash Check (test vs train)
+
+Exact MD5 hash check for BI (Bioimaging2015) and BreakHis datasets.
+
+### BI (Bioimaging2015) dataset
+- Dataset comes with a pre-defined train/test split (directory structure: `train/B`, `train/M`, `test/B`, `test/M`)
+- Train: 249 images, Test: 36 images
+- All 285 images have unique MD5 hashes (0 duplicates within dataset)
+- **Test-train exact MD5 overlap: 0/36 (0.00%)**
+
+### BreakHis dataset
+- 7,909 images total; 7,909 unique MD5 hashes (0 duplicates within dataset)
+- Benign: 2,480 | Malignant: 5,429
+- Random stratified 70/30 split for each of 5 seeds (0–4)
+
+| seed | test | overlap |
+|------|------|---------|
+| 0 | 2373 | 0 (0.00%) |
+| 1 | 2373 | 0 (0.00%) |
+| 2 | 2373 | 0 (0.00%) |
+| 3 | 2373 | 0 (0.00%) |
+| 4 | 2373 | 0 (0.00%) |
+
+**Result: BI and BreakHis have ZERO exact test-train overlap. No duplicate contamination in breast cancer experiments.**
+
+---
+
+## Task 1c: Lung Dedup Sensitivity Analysis
+
+Full-test vs dedup-test (exact MD5 dups removed from test set).
+
+### Dedup mask stats
+| seed | test_n | exact_dups | dup_pct | dedup_test_n |
+|------|--------|------------|---------|--------------|
+| 42   | 5239   | 428        | 8.17%   | 4811         |
+| 70   | 5239   | 436        | 8.32%   | 4803         |
+| 165  | 5239   | 423        | 8.07%   | 4816         |
+
+Val exact dups in train: seed42=257, seed70=251, seed165=263
+
+### Rank comparison: full-test vs dedup-test (by accuracy, mean over 3 seeds)
+
+#### DenseNet-121
+| Model | Full acc | Dedup acc | Full rank | Dedup rank |
+|-------|----------|-----------|-----------|------------|
+| SVM-RBF | 99.936±0.029 | 99.931±0.032 | 1 | 1 |
+| RFRKM | 99.911±0.029 | 99.917±0.021 | 2 | 2 |
+| RFRKM-scaled | 99.905±0.019 | 99.910±0.012 | 3 | 3 |
+| RFRKM-final | 99.905±0.019 | 99.910±0.012 | 4 | 4 |
+
+#### EfficientNet-B0
+| Model | Full acc | Dedup acc | Full rank | Dedup rank |
+|-------|----------|-----------|-----------|------------|
+| SVM-RBF | 99.924±0.038 | 99.917±0.042 | 1 | 1 |
+| RFRKM-final | 99.898±0.048 | 99.889±0.052 | 2 | 2 |
+
+#### ResNet-50
+| Model | Full acc | Dedup acc | Full rank | Dedup rank |
+|-------|----------|-----------|-----------|------------|
+| SVM-RBF | 99.892±0.058 | 99.882±0.064 | 1 | 1 |
+| RFRKM-final | 99.860±0.058 | 99.868±0.079 | 2 | 2 |
+
+### Statistical tests (dedup set)
+Friedman: DenseNet chi2=15.2 p=0.0005; EfficientNet chi2=13.4 p=0.0012; ResNet chi2=16.2 p=0.0003
+
+Wilcoxon-Holm RFRKM-final vs SVM-RBF: adj p=1.0 (all backbones) — not significant (n=3 seeds too few).
+
+### Conclusion: **RFRKM-final RANK DID NOT CHANGE** on dedup-test vs full-test.
+- Accuracy delta: <0.03 pp across all backbones
+- Rankings identical for EfficientNet and ResNet (rank 2 both conditions)
+- DenseNet: RFRKM-final = RFRKM-scaled (rank 4 on dense because base RFRKM outperforms scaled variant there)
+- Paper conclusion unchanged: RFRKM competitive with SVM-RBF (differences not significant)
+

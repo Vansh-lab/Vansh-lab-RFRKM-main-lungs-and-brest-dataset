@@ -171,8 +171,8 @@ def make():
     pred_c  = 'CANCEROUS'     if score_c  >= 0 else 'NON-CANCEROUS'
     pred_nc = 'NON-CANCEROUS' if score_nc <  0 else 'CANCEROUS'
 
-    print(f"R15 cancerous   img: score={score_c:.4f} → {pred_c}, conf={conf_c:.2f}%")
-    print(f"R15 noncancerous img: score={score_nc:.4f} → {pred_nc}, conf={conf_nc:.2f}%")
+    print(f"R15 cancerous   img: score={score_c:.4f} -> {pred_c}, conf={conf_c:.2f}%")
+    print(f"R15 noncancerous img: score={score_nc:.4f} -> {pred_nc}, conf={conf_nc:.2f}%")
 
     # Log image sources
     sources_extra = [
@@ -192,7 +192,7 @@ def make():
     df.to_csv(csv_path, index=False)
 
     # ---- Figure ----
-    fig, axes = plt.subplots(1, 2, figsize=(10, 5.5))
+    fig, axes = plt.subplots(1, 2, figsize=(10, 6.5))
     fig.patch.set_facecolor('#F8F9FA')
 
     titles = ['Cancerous Example', 'Non-cancerous Example']
@@ -215,7 +215,7 @@ def make():
         ax.add_patch(title_box)
         ax.text(5, 10.1, f'Lung Cancer RFRKM — {titles[col]}',
                 ha='center', va='center', fontsize=8.5, color='white',
-                fontfamily='serif', fontweight='bold')
+                fontfamily='serif', fontweight='bold', clip_on=False)
 
         # Real image
         img_ax = ax.inset_axes([0.05, 0.42, 0.9, 0.52])
@@ -247,7 +247,7 @@ def make():
              ha='center', va='bottom', fontsize=7, fontstyle='italic',
              color='#777', fontfamily='serif')
 
-    plt.tight_layout(rect=[0, 0.04, 1, 1])
+    plt.tight_layout(rect=[0, 0.05, 1, 0.98])
     out_png = os.path.join(HERE, 'R15_interface.png')
     out_pdf = os.path.join(HERE, 'R15_interface.pdf')
     fig.savefig(out_png, dpi=300, bbox_inches='tight')

@@ -26,7 +26,7 @@ def make():
     ]
     contents = [
         'CT scans\nHistopathology\nimages',
-        'Resize 256×256\nCentre-crop 224×224\nImageNet normalise',
+        'BI/BreakHis:\nResize 256×256\nCentre-crop 224×224\nLung:\nResize 224×224\nImageNet normalise',
         'Stratified split\n35% train / 35% val\n30% test\nVal: hyperpar. tuning',
         'K = RBF(X,X) + XXᵀ\nβ = (K/C + c₁I)⁻¹ Y\n(one matrix solve)',
         'score = K_test β\nBenign / Malignant\nAcc · F1 · AUC · MCC'

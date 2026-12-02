@@ -1,50 +1,80 @@
 \relax 
-\@writefile{toc}{\contentsline {section}{\numberline {I}Additional figures}{1}{}\protected@file@percent }
-\newlabel{sec:suppfig}{{I}{1}{}{section.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {I-A}}ROC and precision--recall curves, score distribution}{1}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {I-B}}Confusion matrices}{1}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {I-C}}Radar chart of all metrics}{1}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {I-D}}Lung: reported versus our accuracy}{1}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {I-E}}Feature space and error analysis}{1}{}\protected@file@percent }
-\newlabel{sec:error}{{\mbox  {I-E}}{1}{}{subsection.1.5}{}}
-\@writefile{toc}{\contentsline {section}{Appendix\nobreakspace  A: Full ten-metric results (robust protocol)}{1}{}\protected@file@percent }
-\newlabel{app:allmet}{{A}{1}{}{section.Appendix.A}{}}
-\@writefile{toc}{\contentsline {section}{Appendix\nobreakspace  B: Pairwise comparisons with every baseline}{1}{}\protected@file@percent }
-\newlabel{app:holm}{{B}{1}{}{section.Appendix.B}{}}
-\@writefile{toc}{\contentsline {section}{Appendix\nobreakspace  C: Selected hyperparameters}{1}{}\protected@file@percent }
-\newlabel{app:hp}{{C}{1}{}{section.Appendix.C}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {S1}{\ignorespaces Mean ROC curves over the 10 folds (shaded: $\pm $1 std) for frozen features, robust protocol.}}{2}{}\protected@file@percent }
-\newlabel{fig:f5}{{S1}{2}{}{figure.1}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {S2}{\ignorespaces Mean precision--recall curves over the 10 folds (shaded: $\pm $1 std) for frozen features, robust protocol.}}{2}{}\protected@file@percent }
-\newlabel{fig:f6}{{S2}{2}{}{figure.2}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {S1}{\ignorespaces All metrics, frozen features, ResNet-50, robust 5$\times $2 CV (10 folds); mean$\pm $std. Percent metrics in \%.}}{2}{}\protected@file@percent }
-\newlabel{tab:all_frozen_robust_resnet50}{{S1}{2}{}{table.1}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {S3}{\ignorespaces RFRKM-final decision score on the 36 test images (paper-style, seed 0, frozen features); scores are not calibrated probabilities.}}{2}{}\protected@file@percent }
-\newlabel{fig:f16}{{S3}{2}{}{figure.3}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {S4}{\ignorespaces Confusion matrices summed over the 10 folds (frozen features, robust protocol): RFRKM-final (top) and the baseline with the highest mean accuracy on that backbone (bottom).}}{3}{}\protected@file@percent }
-\newlabel{fig:f7}{{S4}{3}{}{figure.4}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {S5}{\ignorespaces Ten metrics (percent metrics divided by 100) of the five models with the highest mean accuracy per backbone, frozen features, robust protocol. The radial axis starts at 0.5.}}{3}{}\protected@file@percent }
-\newlabel{fig:f9}{{S5}{3}{}{figure.5}{}}
+\providecommand\zref@newlabel[2]{}
+\@writefile{toc}{\contentsline {section}{\numberline {1.}Additional figures}{1}{}\protected@file@percent }
+\newlabel{sec:suppfig}{{1.}{1}{}{section.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.1.}Method overview}{1}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.2.}Preprocessing}{1}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.3.}ROC and precision--recall curves, score distribution}{1}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.4.}Confusion matrices}{1}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.5.}Radar chart of all metrics}{1}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.6.}Lung: reported versus our accuracy}{1}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.7.}Feature space and error analysis}{1}{}\protected@file@percent }
+\newlabel{sec:error}{{1.7.}{1}{}{subsection.1.7}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {A}Full ten-metric results (robust protocol)}{1}{}\protected@file@percent }
+\newlabel{app:allmet}{{A}{1}{}{section.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {B}Pairwise comparisons with every baseline}{1}{}\protected@file@percent }
+\newlabel{app:holm}{{B}{1}{}{section.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {C}Selected hyperparameters}{1}{}\protected@file@percent }
+\newlabel{app:hp}{{C}{1}{}{section.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {S1}{\ignorespaces Architecture comparison: (a) frozen ImageNet backbone with RFRKM closed-form head ($\beta $ fitted in one matrix solve, backbone weights fixed); (b) fine-tuned backbone with linear classification head (gradient descent, backbone weights updated).}}{2}{}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:r2}{{S1}{2}{}{figure.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {S2}{\ignorespaces End-to-end RFRKM framework overview: five stages from input images to prediction and evaluation. Preprocessing box shows the BI transform (Resize $256\times 256$, centre-crop $224\times 224$, ImageNet normalise); the Lung dataset uses Resize $(224\times 224)$ with no centre-crop (see Fig.~\ref {fig:r9}).}}{2}{}\protected@file@percent }
+\newlabel{fig:r8}{{S2}{2}{}{figure.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {S3}{\ignorespaces RFRKM architecture with frozen backbone: input image ($224\times 224$) passes through the frozen pre-trained backbone (Conv/ReLU blocks → global average pool) to give features $x\in \mathbb  {R}^d$; the kernel matrix $K=\mathrm  {RBF}(X,X)+XX^\top $ is built and $\beta =(K/C+c_1 I)^{-1}Y$ is solved in one matrix operation; test scores $s=K_{\text  {test}}\beta $ determine the class.}}{2}{}\protected@file@percent }
+\newlabel{fig:r10}{{S3}{2}{}{figure.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {S4}{\ignorespaces RFRKM training and evaluation framework showing the three data lanes. Train lane: feature extraction → kernel build → closed-form solve → $\beta $. Val lane: score on validation features → hyperparameter selection (C, $c_1$, $\sigma $); best config triggers re-fit on training data. Test lane: score on test features → final evaluation (Acc, F1, AUC, MCC); test set is accessed once, final reporting only.}}{3}{}\protected@file@percent }
+\newlabel{fig:r11}{{S4}{3}{}{figure.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {S5}{\ignorespaces Training and validation loss during fine-tuning of (a) ResNet-50 (10 epochs, paper protocol, seed 0) and (b) DenseNet-121 (21 epochs, paper protocol, seed 0). RFRKM uses a closed-form solution; no loss curve applies to it.}}{3}{}\protected@file@percent }
+\newlabel{fig:r7}{{S5}{3}{}{figure.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {S1}{\ignorespaces All metrics, frozen features, ResNet-50, robust 5$\times $2 CV (10 folds); mean$\pm $std. Percent metrics in \%.}}{3}{}\protected@file@percent }
+\newlabel{tab:all_frozen_robust_resnet50}{{S1}{3}{}{table.1}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {S2}{\ignorespaces All metrics, frozen features, EfficientNet-B0, robust 5$\times $2 CV (10 folds); mean$\pm $std. Percent metrics in \%.}}{3}{}\protected@file@percent }
 \newlabel{tab:all_frozen_robust_efficientnet_b0}{{S2}{3}{}{table.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {S6}{\ignorespaces Backbone comparison for RFRKM-final on the BI dataset (paper protocol, 5 seeds, frozen features): accuracy, F1, MCC, and specificity across ResNet-50, DenseNet-121, and EfficientNet-B0. Error bars show $\pm $1 std across the five seeds. DenseNet-121 achieves the highest mean on all four metrics.}}{4}{}\protected@file@percent }
+\newlabel{fig:r16}{{S6}{4}{}{figure.6}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {S3}{\ignorespaces All metrics, frozen features, DenseNet-121, robust 5$\times $2 CV (10 folds); mean$\pm $std. Percent metrics in \%.}}{4}{}\protected@file@percent }
 \newlabel{tab:all_frozen_robust_densenet121}{{S3}{4}{}{table.3}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {S4}{\ignorespaces All metrics, fine-tuned features, ResNet-50, robust 5$\times $2 CV (10 folds); mean$\pm $std. Percent metrics in \%.}}{4}{}\protected@file@percent }
 \newlabel{tab:all_ft_robust_resnet50}{{S4}{4}{}{table.4}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {S5}{\ignorespaces All metrics, fine-tuned features, DenseNet-121, robust 5$\times $2 CV (10 folds); mean$\pm $std. Percent metrics in \%.}}{4}{}\protected@file@percent }
 \newlabel{tab:all_ft_robust_densenet121}{{S5}{4}{}{table.5}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {S6}{\ignorespaces RFRKM-final against every baseline, robust protocol (10 folds). $\Delta $ = mean accuracy difference (points); W/T/L = folds won/tied/lost; $p$ = Wilcoxon, $p_H$ = Holm-corrected over the seven comparisons; CI = 95\% paired bootstrap interval over folds. Folds overlap in training data; p-values are indicative.}}{4}{}\protected@file@percent }
-\newlabel{tab:holmall}{{S6}{4}{}{table.6}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {S6}{\ignorespaces Lung accuracy: the Distill-FusionNet networks (squares; fully trained/distilled, their split) next to our frozen-feature RFRKM-final (circles; our split). Not like-for-like; the x axis does not start at 0.}}{5}{}\protected@file@percent }
-\newlabel{fig:fl2}{{S6}{5}{}{figure.6}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {S7}{\ignorespaces Selected hyperparameters over the 10 robust folds: median (min--max) of $\log _{10}(Cc_1)$ and $\log _2\sigma $.}}{5}{}\protected@file@percent }
-\newlabel{tab:hpsel}{{S7}{5}{}{table.7}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {S7}{\ignorespaces t-SNE of standardized BI features (frozen and fine-tuned); colour = class, marker = train/test.}}{6}{}\protected@file@percent }
-\newlabel{fig:f15}{{S7}{6}{}{figure.7}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {S8}{\ignorespaces BI test images most often misclassified by RFRKM-final (frozen DenseNet-121, paper-style, five seeds).}}{6}{}\protected@file@percent }
-\newlabel{fig:f18}{{S8}{6}{}{figure.8}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {S9}{\ignorespaces BI sample training images (first four per class).}}{6}{}\protected@file@percent }
-\newlabel{fig:f3}{{S9}{6}{}{figure.9}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {S10}{\ignorespaces BI class distribution.}}{6}{}\protected@file@percent }
-\newlabel{fig:f4}{{S10}{6}{}{figure.10}{}}
-\gdef \@abspage@last{6}
+\@writefile{lof}{\contentsline {figure}{\numberline {S7}{\ignorespaces Lung preprocessing: five cancerous (top two rows) and five non-cancerous (bottom two rows) images before (original) and after transformation applied during feature extraction: resize to $224\times 224$, then ImageNet normalisation (no centre-crop). Selected by fixed seed 42, deterministic index; not cherry-picked.}}{5}{}\protected@file@percent }
+\newlabel{fig:r9}{{S7}{5}{}{figure.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {S8}{\ignorespaces Mean ROC curves over the 10 folds (shaded: $\pm $1 std) for frozen features, robust protocol.}}{5}{}\protected@file@percent }
+\newlabel{fig:f5}{{S8}{5}{}{figure.8}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {S9}{\ignorespaces Mean precision--recall curves over the 10 folds (shaded: $\pm $1 std) for frozen features, robust protocol.}}{6}{}\protected@file@percent }
+\newlabel{fig:f6}{{S9}{6}{}{figure.9}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {S6}{\ignorespaces RFRKM-final against every baseline, robust protocol (10 folds). $\Delta $ = mean accuracy difference (points); W/T/L = folds won/tied/lost; $p$ = Wilcoxon, $p_H$ = Holm-corrected over the seven comparisons; CI = 95\% paired bootstrap interval over folds. Folds overlap in training data; p-values are indicative.}}{6}{}\protected@file@percent }
+\newlabel{tab:holmall}{{S6}{6}{}{table.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {S10}{\ignorespaces RFRKM-final decision score on the 36 test images (paper-style, seed 0, frozen features); scores are not calibrated probabilities.}}{7}{}\protected@file@percent }
+\newlabel{fig:f16}{{S10}{7}{}{figure.10}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {S7}{\ignorespaces Selected hyperparameters over the 10 robust folds: median (min--max) of $\log _{10}(Cc_1)$ and $\log _2\sigma $.}}{7}{}\protected@file@percent }
+\newlabel{tab:hpsel}{{S7}{7}{}{table.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {S11}{\ignorespaces Confusion matrices summed over the 10 folds (frozen features, robust protocol): RFRKM-final (top) and the baseline with the highest mean accuracy on that backbone (bottom).}}{8}{}\protected@file@percent }
+\newlabel{fig:f7}{{S11}{8}{}{figure.11}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {S12}{\ignorespaces Confusion matrices for RFRKM-final on the lung dataset (DenseNet-121 features, three seeds: 42, 70, 165). Counts and class-level sensitivity/specificity are shown per seed. Positive class = cancerous.}}{8}{}\protected@file@percent }
+\newlabel{fig:r12s}{{S12}{8}{}{figure.12}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {S13}{\ignorespaces Ten metrics (percent metrics divided by 100) of the five models with the highest mean accuracy per backbone, frozen features, robust protocol. The radial axis starts at 0.5.}}{9}{}\protected@file@percent }
+\newlabel{fig:f9}{{S13}{9}{}{figure.13}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {S14}{\ignorespaces Lung accuracy: the Distill-FusionNet networks (squares; fully trained/distilled, their split) next to our frozen-feature RFRKM-final (circles; our split). Not like-for-like; the x axis does not start at 0.}}{9}{}\protected@file@percent }
+\newlabel{fig:fl2}{{S14}{9}{}{figure.14}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {S15}{\ignorespaces RFRKM inference mock-up for two Lung test images (DenseNet-121 frozen features, RFRKM-scaled, seed~42). Confidence $=\sigma (|\text  {score}|)=1/(1+\exp (-|\text  {score}|))$, where score is the RFRKM-scaled decision function; this confidence is uncalibrated and not a probability. Images are from the held-out test split; not a deployed system.}}{9}{}\protected@file@percent }
+\newlabel{fig:r15}{{S15}{9}{}{figure.15}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {S16}{\ignorespaces t-SNE of standardized BI features (frozen and fine-tuned); colour = class, marker = train/test.}}{10}{}\protected@file@percent }
+\newlabel{fig:f15}{{S16}{10}{}{figure.16}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {S17}{\ignorespaces t-SNE of DenseNet-121 features (Lung dataset, 500-image stratified subsample from all splits, perplexity 30, seed 42; modality inferred from filename: LC25000 = histopathology, otherwise CT-like). (a)~Coloured by class label (cancerous/non-cancerous). (b)~Coloured by image type (histopathology vs CT-like, filename heuristic). Unsupervised; descriptive only.}}{10}{}\protected@file@percent }
+\newlabel{fig:r13}{{S17}{10}{}{figure.17}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {S18}{\ignorespaces BI test images most often misclassified by RFRKM-final (frozen DenseNet-121, paper-style, five seeds).}}{10}{}\protected@file@percent }
+\newlabel{fig:f18}{{S18}{10}{}{figure.18}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {S19}{\ignorespaces Sample images. Top two rows: BreakHis benign (B) and malignant (M) at four magnifications (40$\times $, 100$\times $, 200$\times $, 400$\times $). Bottom row: Bioimaging2015 (BI) benign and malignant. Selected by fixed seed 42, deterministic index; not cherry-picked. BreakHis images shown as colour stand-ins if the dataset path was unavailable at build time.}}{11}{}\protected@file@percent }
+\newlabel{fig:r5}{{S19}{11}{}{figure.19}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {S20}{\ignorespaces Twelve BI test images with RFRKM and SVM-RBF predictions (DenseNet-121 features, best hyperparameters from paper-style tuning logs). Tick = correct, cross = wrong. Stratified selection: 6 benign and 6 malignant, interleaved, deterministic (seed 42); not cherry-picked.}}{12}{}\protected@file@percent }
+\newlabel{fig:r6}{{S20}{12}{}{figure.20}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {S21}{\ignorespaces Input-gradient saliency of the RFRKM class score on the frozen DenseNet-121 backbone (gradient magnitude averaged over colour channels, overlaid on the original image). Rows: (a) lung non-cancerous CT-like, (b) lung non-cancerous histopathology (LC25000), (c) lung cancerous CT-like, (d) lung cancerous histopathology (LC25000). This is an explanation aid only; it uses vanilla input gradients w.r.t.\ the RFRKM class score and is \emph  {not} Grad-CAM++ and \emph  {not} evidence of clinical localisation.}}{13}{}\protected@file@percent }
+\newlabel{fig:r14}{{S21}{13}{}{figure.21}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {S22}{\ignorespaces BI sample training images (first four per class).}}{14}{}\protected@file@percent }
+\newlabel{fig:f3}{{S22}{14}{}{figure.22}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {S23}{\ignorespaces BI class distribution.}}{14}{}\protected@file@percent }
+\newlabel{fig:f4}{{S23}{14}{}{figure.23}{}}
+\gdef \@abspage@last{14}
