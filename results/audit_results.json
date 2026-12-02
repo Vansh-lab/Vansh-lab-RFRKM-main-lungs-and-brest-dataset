@@ -314,7 +314,7 @@
  },
  "main.pdf has 17-20 pages (page target of the brief); the supplement holds the moved figures/tables": {
   "ok": true,
-  "detail": "main 19 pages, supplement 9 pages"
+  "detail": "main 19 pages, supplement 14 pages"
  },
  "no pending markers remain in the paper; lung section consistent with whether it was run": {
   "ok": true,
@@ -325,6 +325,10 @@
   "detail": "[]"
  },
  "no placeholder/TODO/TBD/VERIFY/lorem tokens in main.tex or supplement.tex": {
+  "ok": true,
+  "detail": "found: []"
+ },
+ "no author block markers / placeholders remain in main.tex or supplement.tex": {
   "ok": true,
   "detail": "found: []"
  },

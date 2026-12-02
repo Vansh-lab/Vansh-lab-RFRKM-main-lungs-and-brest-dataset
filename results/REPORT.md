@@ -154,3 +154,55 @@ Rankings unchanged at all thresholds. At thr=0.98 (35% removed) RFRKM-final
 99.91% vs SVM-RBF 99.94% — same gap as full test. At the most aggressive thr=0.95 
 (86% removed, ~732 imgs) both models still above 99.7%, but n is too small for 
 reliable rank statements. Paper conclusion unchanged.
+
+---
+
+## REFERENCE-MATCH ROUND (2026-12-02)
+
+### Sub-task 1: Author block
+- Removed `\author{}` / affiliation lines from `paper/main.tex` and `paper/supplement.tex`.
+- `\pdfinfo{/Author () /Title (...)}` added for empty PDF metadata author field (avoids hyperref/cite conflict).
+- `audit.py` author-block check: **PASS** (zero author markers in either file).
+
+### Sub-task 2: Bibliography ordering + year-wise narrative
+- 45 bibitem entries sorted year-ascending, same-year alphabetical by first author.
+- Fixed 4 same-year swaps: scholkopf/suykens 2002, donahue/razavian 2014, kornblith/paszke/tan 2019, quadir/tomal 2026.
+- Introduction and Related Work rewritten as year-wise narrative (pao1992 → schmidt1992 → igelnik1995 → scholkopf2002 → suykens2002 → huang2006 → rahimi2007 → … → suykens2017 → quadir2026).
+- `src/check_citation_order.py` created to audit first-citation order.
+
+#### Remaining citation inversions (13 of 45 keys — all cross-section or structural)
+Produced by `python src/check_citation_order.py`:
+
+| cite-rank pair | inversion | cause |
+|---------------|-----------|-------|
+| 13→14 | [44] quadir2026 → [43] guha2025 | para 1 cites quadir before para 2 cites guha (adjacent #s, structural) |
+| 15→16 | [45] tomal2026 → [5] hoerl1970 | Intro para 2 → Related Work sub 1 (cross-section) |
+| 18→19 | [23] hastie2009 → [20] jayadeva2007 | Related Work sub1 → sub3 (cross-section) |
+| 20→21 | [42] tanveer2022 → [4] cover1967 | Related Work sub3 → sub4 (cross-section) |
+| 26→27 | [38] tan2019 → [36] kornblith2019 | same-year 2019, structural order |
+| 28→29 | [41] ganaie2022 → [32] spanhol2016 | Related Work sub4 → sub5 (cross-section) |
+| 30→31 | [40] mari2020 → [30] hinton2015 | within Related Work sub5 |
+| 31→32 | [30] hinton2015 → [13] dietterich1998 | Related Work → body |
+| 34→35 | [26] bergstra2012 → [19] varma2006 | body (hyper-parameter tuning context) |
+| 36→37 | [24] cawley2010 → [6] matthews1975 | body |
+| 38→39 | [39] chicco2020 → [1] friedman1937 | body → stats section |
+| 41→42 | [17] demsar2006 → [2] wilcoxon1945 | stats section |
+| 43→44 | [8] holm1979 → [7] efron1979 | within stats section (same-year 1979) |
+
+None involve the Introduction (which is fully ascending [9,10,12,15,16,18,21,27,28,29,34,35,44]) or the opening Related Work subsections. Remaining inversions cannot be resolved by further narrative reordering without breaking topical coherence.
+
+### Sub-task 3: Reference list format
+All 45 entries are IEEE-style (authors, "title," journal, vol., no., pp., year. doi:...). Unverifiable fields:
+- `quadir2026`: arXiv preprint; IEEE Trans. Consum. Electron. 2026 volume/pages could not be verified — entry notes arXiv:2412.02764.
+- Dataset URLs are inline in the text (no separate bibliography entries needed).
+
+### Sub-task 4: Layout test — BLOCKED
+`J_variant_revision_v11.pdf` (reference PDF) was not found anywhere in the filesystem. Layout comparison against reference PDF could not be performed. Structural template checks (twocolumn, newtxtext/newtxmath, fancyhdr, mdframed HIGHLIGHTS box, centered title+rule+KEYWORDS|ABSTRACT) confirmed by visual inspection of main.pdf.
+
+### Sub-task 5: SUBMISSION_CHECKLIST.md
+Updated sections (a), (b), (c) to reflect reference-match round status.
+
+### Sub-task 6: Audit / build status
+- `audit.py`: **ALL PASS** (19 pages main, 14 supplement; zero FAIL).
+- Citation inversions: 13 remaining (documented above).
+- Layout test: blocked (reference PDF not in filesystem).

@@ -39,13 +39,13 @@
 \newcommand{\rfrkmrow}{\rowcolor{rfrkm@bg}}
 %% Paper title for supplement extraction (not typeset here)
 \title{Random Feature-Driven Restricted Kernel Machines on Deep Image Features: A Controlled Evaluation for Medical Image Classification}
+\pdfinfo{/Author () /Title (Random Feature-Driven Restricted Kernel Machines on Deep Image Features: A Controlled Evaluation for Medical Image Classification)}
 \begin{document}
 
 \thispagestyle{plain}
 \twocolumn[{%%
 \centering
 {\Large\bfseries Random Feature-Driven Restricted Kernel Machines on Deep Image Features: A Controlled Evaluation for Medical Image Classification}\\[6pt]
-{\normalsize [AUTHOR NAMES TO BE FILLED --- replace before submission]}
 \vspace{8pt}
 
 \noindent\rule{\textwidth}{0.4pt}
@@ -91,7 +91,7 @@ Random feature-driven restricted kernel machines (RFRKM) were proposed for hyper
 }]
 
 \section{Introduction}
-Computer-aided diagnosis from histopathology and radiology images is dominated by convolutional networks that are either trained end to end or used as feature extractors \cite{litjens2017,yosinski2014,razavian2014}. Once a network has produced a feature vector for every image, the final classifier can be any learner. Kernel methods are a natural choice in the small-sample regime that is typical for medical data, because their solution is available in closed form and they have few hyperparameters \cite{scholkopf2002,suykens2002}. Restricted kernel machines (RKM) \cite{suykens2017} derive kernel models from a duality that resembles a restricted Boltzmann machine, and Quadir \emph{et al.}\ combined this view with random features for hyperspectral image classification \cite{quadir2026}. Random-feature and random-weight networks have a long history \cite{schmidt1992,pao1992,igelnik1995,huang2006,rahimi2007}. Whether such a head is competitive on deep features of medical images has, to our knowledge, not been tested under a protocol that gives every competitor the same data and tuning effort.
+Functional-link machines \cite{pao1992,schmidt1992,igelnik1995} established that randomly drawn hidden-layer weights combined with a closed-form output solver can be effective; kernel methods \cite{scholkopf2002,suykens2002} provide a theoretical foundation for closed-form classifiers in the small-sample regime that is typical for medical data. Extreme learning machines \cite{huang2006} and random Fourier features \cite{rahimi2007} extended these ideas. Meanwhile, computer-aided diagnosis from histopathology and radiology images is dominated by convolutional networks that are either trained end to end or used as feature extractors \cite{donahue2014,razavian2014,yosinski2014,litjens2017}. Restricted kernel machines (RKM) \cite{suykens2017} derive kernel models from a duality that resembles a restricted Boltzmann machine, and Quadir \emph{et al.}\ combined this view with random features for hyperspectral image classification \cite{quadir2026}. Whether such a head is competitive on deep CNN features of medical images has, to our knowledge, not been tested under a protocol that gives every competitor the same data and tuning effort.
 
 Comparisons in the medical-image literature can be hard to interpret when baselines are tuned differently from the proposed model or when only a single split of a small test set is reported. Two recent examples that motivate our choice of data are ResQ, a hybrid classical--quantum network for breast cancer images \cite{guha2025}, and Distill-FusionNet, a distilled lightweight network for lung cancer \cite{tomal2026}. Both are trained networks evaluated on their own splits. A closed-form kernel head on (frozen or fine-tuned) features is a cheap alternative, and it is useful to know when it is enough.
 
@@ -108,16 +108,16 @@ The rest of the paper is organised as follows. Section~\ref{sec:related} reviews
 
 \section{Related Work}\label{sec:related}
 \subsection{Restricted kernel machines and kernel ridge regression}
-Least-squares support vector machines replace the inequality constraints of the SVM \cite{cortes1995} by equalities and obtain the solution of a linear system \cite{suykens2002}. Restricted kernel machines \cite{suykens2017} formulate kernel models with visible and hidden units and a conjugate feature duality, which gives a unified view of kernel PCA, least-squares SVMs and deep architectures. For a binary problem with one-hot targets, the closed form used by the RFRKM code that we evaluate (Section~\ref{sec:method}) coincides with kernel ridge regression with the sum of an RBF and a linear kernel \cite{hoerl1970,scholkopf2002,hastie2009}.
+Ridge regression \cite{hoerl1970} and support vector machines \cite{cortes1995} established a family of regularized classifiers; least-squares SVMs replace the inequality constraints of the SVM by equalities and obtain the solution of a linear system \cite{scholkopf2002,suykens2002,hastie2009}. Restricted kernel machines \cite{suykens2017} formulate kernel models with visible and hidden units and a conjugate feature duality, which gives a unified view of kernel PCA, least-squares SVMs and deep architectures. For a binary problem with one-hot targets, the closed form used by the RFRKM code that we evaluate (Section~\ref{sec:method}) coincides with kernel ridge regression with the sum of an RBF and a linear kernel \cite{hoerl1970,scholkopf2002,hastie2009}.
 
 \subsection{Random features, RVFL and extreme learning machines}
-Random vector functional-link (RVFL) networks \cite{pao1992,igelnik1995} and extreme learning machines \cite{huang2006} draw the hidden-layer weights at random and solve a ridge regression for the output weights; earlier work already studied feed-forward networks with random weights \cite{schmidt1992}. Random Fourier features approximate shift-invariant kernels \cite{rahimi2007}. The RFRKM of Quadir \emph{et al.}\ \cite{quadir2026} is presented as a random-feature driven restricted kernel machine; we use their public demonstration code (\texttt{RVFL\_RKM.py}) and note that this code builds explicit kernel matrices.
+Feed-forward networks with random weights \cite{pao1992,schmidt1992,igelnik1995} and extreme learning machines \cite{huang2006} draw the hidden-layer weights at random and solve a ridge regression for the output weights. Random Fourier features approximate shift-invariant kernels \cite{rahimi2007}. The RFRKM of Quadir \emph{et al.}\ \cite{quadir2026} is presented as a random-feature driven restricted kernel machine; we use their public demonstration code (\texttt{RVFL\_RKM.py}) and note that this code builds explicit kernel matrices.
 
 \subsection{Twin support vector machines}
 The twin SVM family \cite{jayadeva2007} solves two smaller problems instead of one, and a large body of variants has been reviewed \cite{tanveer2022}. These models are close in spirit to the kernel heads studied here (closed-form or small quadratic problems on fixed features), but they were not part of our comparison.
 
 \subsection{Kernel methods on deep features}
-Features of networks pre-trained on ImageNet \cite{deng2009} transfer to many tasks even without fine-tuning \cite{razavian2014,donahue2014,yosinski2014}, although better ImageNet accuracy does not always mean better transfer \cite{kornblith2019}. Classical classifiers on top of such features, such as SVMs, logistic regression, random forests \cite{breiman2001} and nearest neighbours \cite{cover1967}, are standard baselines, and ensembles of deep models are reviewed in \cite{ganaie2022}. Backbones in this study are ResNet \cite{he2016}, DenseNet \cite{huang2017} and EfficientNet \cite{tan2019}.
+Classical classifiers---nearest neighbours \cite{cover1967}, random forests \cite{breiman2001}, SVMs, logistic regression---are standard baselines for feature-based learning. Features of networks pre-trained on ImageNet \cite{deng2009} transfer to many tasks even without fine-tuning \cite{donahue2014,razavian2014,yosinski2014}. Backbones in this study are ResNet \cite{he2016}, DenseNet \cite{huang2017} and EfficientNet \cite{tan2019}; better ImageNet accuracy does not always mean better transfer \cite{kornblith2019}. Ensembles of deep models are reviewed in \cite{ganaie2022}.
 
 \subsection{Breast and lung computer-aided diagnosis}
 BreakHis \cite{spanhol2016} is a widely used breast histopathology benchmark. ResQ \cite{guha2025} combines a ResNet feature extractor with a one-qubit variational quantum circuit classifier, and evaluates ResNet-18/34/50/101/152 and their ResQ counterparts on BreakHis at four magnifications and on Bioimaging2015; hybrid networks of this kind build on transfer learning with quantum layers \cite{mari2020}. For lung cancer, Distill-FusionNet \cite{tomal2026} distils an EfficientNet-B0 teacher into a lightweight student \cite{hinton2015}, and it was evaluated on a combination of CT and histopathology datasets. We use these two papers only to define the datasets and to report their own numbers under separate labels; their numbers come from their own protocols and are never mixed with ours. Figure~\ref{fig:fc1} summarises the three pipelines side by side.
@@ -696,7 +696,7 @@ our\_run & RFRKM-final, frozen DenseNet-121 & 99.91 \\
 \end{tabular}
 \end{table}
 
-%% ---- SAME-PROTOCOL COMPARISON (placeholder; filled by finalize_after_kaggle.py) ----
+%% ---- SAME-PROTOCOL COMPARISON (filled by finalize_after_kaggle.py) ----
 %% After running kaggle_package/run_all_kaggle.py --full on Kaggle GPU and ingesting with
 %% kaggle_package/ingest_baselines.py, run: python finalize_after_kaggle.py
 %% That script replaces this whole block (opening to closing marker) with the generated
@@ -895,8 +895,8 @@ All code, per-run result files, saved test scores, figures and the scripts that 
 \bibitem{igelnik1995} B.~Igelnik and Y.-H. Pao, ``Stochastic choice of basis functions in adaptive function approximation and the functional-link net,'' \emph{IEEE Trans. Neural Netw.}, vol.~6, no.~6, pp. 1320--1329, 1995.
 \bibitem{dietterich1998} T.~G. Dietterich, ``Approximate statistical tests for comparing supervised classification learning algorithms,'' \emph{Neural Comput.}, vol.~10, no.~7, pp. 1895--1923, 1998.
 \bibitem{breiman2001} L.~Breiman, ``Random forests,'' \emph{Mach. Learn.}, vol.~45, no.~1, pp. 5--32, 2001.
-\bibitem{suykens2002} J.~A.~K. Suykens, T.~Van Gestel, J.~De Brabanter, B.~De Moor, and J.~Vandewalle, \emph{Least Squares Support Vector Machines}. Singapore: World Scientific, 2002.
 \bibitem{scholkopf2002} B.~Sch{\"o}lkopf and A.~J. Smola, \emph{Learning with Kernels}. Cambridge, MA, USA: MIT Press, 2002.
+\bibitem{suykens2002} J.~A.~K. Suykens, T.~Van Gestel, J.~De Brabanter, B.~De Moor, and J.~Vandewalle, \emph{Least Squares Support Vector Machines}. Singapore: World Scientific, 2002.
 \bibitem{demsar2006} J.~Dem{\v{s}}ar, ``Statistical comparisons of classifiers over multiple data sets,'' \emph{J. Mach. Learn. Res.}, vol.~7, pp. 1--30, 2006.
 \bibitem{huang2006} G.-B. Huang, Q.-Y. Zhu, and C.-K. Siew, ``Extreme learning machine: Theory and applications,'' \emph{Neurocomputing}, vol.~70, no. 1--3, pp. 489--501, 2006.
 \bibitem{varma2006} S.~Varma and R.~Simon, ``Bias in error estimation when using cross-validation for model selection,'' \emph{BMC Bioinformatics}, vol.~7, art. 91, 2006.
@@ -907,8 +907,8 @@ All code, per-run result files, saved test scores, figures and the scripts that 
 \bibitem{cawley2010} G.~C. Cawley and N.~L.~C. Talbot, ``On over-fitting in model selection and subsequent selection bias in performance evaluation,'' \emph{J. Mach. Learn. Res.}, vol.~11, pp. 2079--2107, 2010.
 \bibitem{pedregosa2011} F.~Pedregosa \emph{et al.}, ``Scikit-learn: Machine learning in Python,'' \emph{J. Mach. Learn. Res.}, vol.~12, pp. 2825--2830, 2011.
 \bibitem{bergstra2012} J.~Bergstra and Y.~Bengio, ``Random search for hyper-parameter optimization,'' \emph{J. Mach. Learn. Res.}, vol.~13, pp. 281--305, 2012.
-\bibitem{razavian2014} A.~S. Razavian, H.~Azizpour, J.~Sullivan, and S.~Carlsson, ``CNN features off-the-shelf: An astounding baseline for recognition,'' in \emph{Proc. IEEE CVPR Workshops}, 2014.
 \bibitem{donahue2014} J.~Donahue \emph{et al.}, ``DeCAF: A deep convolutional activation feature for generic visual recognition,'' in \emph{Proc. Int. Conf. Machine Learning (ICML)}, 2014.
+\bibitem{razavian2014} A.~S. Razavian, H.~Azizpour, J.~Sullivan, and S.~Carlsson, ``CNN features off-the-shelf: An astounding baseline for recognition,'' in \emph{Proc. IEEE CVPR Workshops}, 2014.
 \bibitem{yosinski2014} J.~Yosinski, J.~Clune, Y.~Bengio, and H.~Lipson, ``How transferable are features in deep neural networks?'' in \emph{Advances in Neural Information Processing Systems 27}, 2014.
 \bibitem{hinton2015} G.~Hinton, O.~Vinyals, and J.~Dean, ``Distilling the knowledge in a neural network,'' arXiv:1503.02531, 2015.
 \bibitem{he2016} K.~He, X.~Zhang, S.~Ren, and J.~Sun, ``Deep residual learning for image recognition,'' in \emph{Proc. IEEE CVPR}, 2016, pp. 770--778.
@@ -916,16 +916,16 @@ All code, per-run result files, saved test scores, figures and the scripts that 
 \bibitem{huang2017} G.~Huang, Z.~Liu, L.~van der Maaten, and K.~Q. Weinberger, ``Densely connected convolutional networks,'' in \emph{Proc. IEEE CVPR}, 2017.
 \bibitem{litjens2017} G.~Litjens \emph{et al.}, ``A survey on deep learning in medical image analysis,'' \emph{Med. Image Anal.}, vol.~42, pp. 60--88, 2017.
 \bibitem{suykens2017} J.~A.~K. Suykens, ``Deep restricted kernel machines using conjugate feature duality,'' \emph{Neural Comput.}, vol.~29, no.~8, 2017.
-\bibitem{tan2019} M.~Tan and Q.~V. Le, ``EfficientNet: Rethinking model scaling for convolutional neural networks,'' in \emph{Proc. Int. Conf. Machine Learning (ICML)}, 2019.
 \bibitem{kornblith2019} S.~Kornblith, J.~Shlens, and Q.~V. Le, ``Do better ImageNet models transfer better?'' in \emph{Proc. IEEE CVPR}, 2019.
 \bibitem{paszke2019} A.~Paszke \emph{et al.}, ``PyTorch: An imperative style, high-performance deep learning library,'' in \emph{Advances in Neural Information Processing Systems 32}, 2019.
+\bibitem{tan2019} M.~Tan and Q.~V. Le, ``EfficientNet: Rethinking model scaling for convolutional neural networks,'' in \emph{Proc. Int. Conf. Machine Learning (ICML)}, 2019.
 \bibitem{chicco2020} D.~Chicco and G.~Jurman, ``The advantages of the Matthews correlation coefficient (MCC) over F1 score and accuracy in binary classification evaluation,'' \emph{BMC Genomics}, vol.~21, art. 6, 2020.
 \bibitem{mari2020} A.~Mari, T.~R. Bromley, J.~Izaac, M.~Schuld, and N.~Killoran, ``Transfer learning in hybrid classical-quantum neural networks,'' \emph{Quantum}, vol.~4, art. 340, 2020.
 \bibitem{ganaie2022} M.~A. Ganaie, M.~Hu, A.~K. Malik, M.~Tanveer, and P.~N. Suganthan, ``Ensemble deep learning: A review,'' \emph{Eng. Appl. Artif. Intell.}, vol. 115, art. 105151, 2022.
 \bibitem{tanveer2022} M.~Tanveer, T.~Rajani, R.~Rastogi, Y.-H. Shao, and M.~A. Ganaie, ``Comprehensive review on twin support vector machines,'' \emph{Ann. Oper. Res.}, vol.~339, no.~3, pp.~1223--1268, Aug. 2024, doi:10.1007/s10479-022-04575-w.
 \bibitem{guha2025} D.~Guha, S.~Kuiry, S.~Mitra, S.~Bhattacharyya, and N.~Das, ``ResQ: A hybrid classical-quantum model for efficient breast cancer image classification,'' \emph{Appl. Soft Comput.}, vol. 183, art. 113631, 2025.
-\bibitem{tomal2026} M.~T.~M. Tomal, M.~J. Hasan, Z.~J. Peya, N.~A. Joly, and M.~R.~C. Mahdy, ``Distill-FusionNet: Lightweight and interpretable deep learning for cross-domain lung cancer diagnosis,'' \emph{Knowledge-Based Syst.}, vol. 349, art. 116473, 2026.
 \bibitem{quadir2026} A.~Quadir and M.~Tanveer, ``Randomized based restricted kernel machine for hyperspectral image classification,'' arXiv:2503.05837, Mar. 2025. (The public code README credits A.~Quadir, M.~Tanveer, and S.~Mitra and cites \emph{IEEE Trans.\ Consum.\ Electron.}\ 2026, but volume and pages could not be verified; this arXiv record uses the same code.)
+\bibitem{tomal2026} M.~T.~M. Tomal, M.~J. Hasan, Z.~J. Peya, N.~A. Joly, and M.~R.~C. Mahdy, ``Distill-FusionNet: Lightweight and interpretable deep learning for cross-domain lung cancer diagnosis,'' \emph{Knowledge-Based Syst.}, vol. 349, art. 116473, 2026.
 \end{thebibliography}
 
 

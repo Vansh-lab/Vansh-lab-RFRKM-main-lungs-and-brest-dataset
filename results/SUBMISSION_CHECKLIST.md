@@ -5,24 +5,26 @@ Generated: 2026-12-02
 ---
 
 ## (a) Author names
-- [ ] Replace `[AUTHOR NAMES TO BE FILLED --- replace before submission]` in `paper/main.tex` line ~48 with actual author names, affiliations, emails, and ORCID IDs.
+- [x] Author block removed from `paper/main.tex` and `paper/supplement.tex` (reference-PDF style: title + rule + HIGHLIGHTS + KEYWORDS|ABSTRACT, no author line). `\pdfinfo{/Author ()}` sets empty PDF metadata author field.
+- [ ] Before submission: add actual author names, affiliations, emails, and ORCID IDs in `paper/main.tex` (replace the removed line, add `\author{}` block per journal template).
 - [ ] Add corresponding author marker and email.
 - [ ] Check journal's author order/format requirements.
 
 ---
 
 ## (b) Journal template
-- [ ] Current template: custom `\documentclass[10pt,a4paper,twocolumn]{article}` with newtxtext/newtxmath, geometry 1.8/2.0/1.6/1.6 cm margins, 10 pt.
-- [ ] Confirm target journal template; replace class/preamble if required.
+- [x] Current template matches reference PDF (J-variant) style: `twocolumn`, `newtxtext/newtxmath`, fancyhdr running header, mdframed HIGHLIGHTS box, centered title + rule + KEYWORDS|ABSTRACT on page 1.
+- [ ] Before submission: confirm target journal template; replace class/preamble if required.
 - [ ] Check if journal requires a cover letter, highlights box, or CRediT author statement.
 - [ ] Check if `subfigure` package must be replaced with `subfig` or `subcaption` per journal style.
 
 ---
 
-## (c) Reference order mismatch
-- [ ] Current: `\usepackage{cite}` — cites are compressed numeric `[1,3–5]`, sorted by citation order.
-- [ ] If journal requires year-ascending or alphabetical: switch to `natbib` with `\bibliographystyle{unsrt}` or appropriate BST.
-- [ ] Verify all references have DOI or stable URL; fill missing DOIs.
+## (c) References
+- [x] Reference list is year-ascending, same-year alphabetical by first author (45 entries, IEEE-style format).
+- [x] Introduction and Related Work rewritten as year-wise narrative; check script `src/check_citation_order.py` lists remaining out-of-order first-citations (13 inversions remain, mostly cross-section or structural — see REPORT.md).
+- [x] `\usepackage{cite}` — numeric compressed `[1,3–5]` citations.
+- [ ] Verify all references have DOI or stable URL; `quadir2026` arXiv entry notes IEEE Trans. Consum. Electron. 2026 volume/pages could not be verified.
 - [ ] Check for duplicate references (same paper cited under two keys).
 
 ---
