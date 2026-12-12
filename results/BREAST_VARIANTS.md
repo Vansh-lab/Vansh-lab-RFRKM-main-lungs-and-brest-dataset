@@ -46,3 +46,10 @@ Comparators for the headline test: ResQ classical ResNet-50, hybrid ResQ-50 (and
 
 ## Known issue carried over
 Figure R19 panel (d) used a wrong RFRKM formula and stays removed in paper_breast unless recomputed correctly.
+
+## Amendment A1 (before any new run): compute scope of the 7 baseline classifiers
+Measured on the existing BreakHis runs: RandomForest (60 configs) costs about 80% of the CPU time of one run (807 s of 1054 s; the other 8 models together 247 s).
+The CPU-only machine cannot afford it for every variant. Therefore:
+- RFRKM, RFRKM-scaled (-> RFRKM-final) and the 6 baselines KNN, LogReg, Ridge, RVFL, SVM-RBF, SVM-linear run on EVERY variant, same features, same 60-config budget, same validation-only selection.
+- RandomForest runs on V0 (existing runs) and on the headline variant of each dataset (chosen by the validation rule above, which does not involve RandomForest).
+  For all other variants RandomForest is reported as "not run (cost)". This is a cost limit, stated openly in the paper, not a result-based omission.
