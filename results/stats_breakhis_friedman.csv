@@ -1,5 +1,0 @@
-protocol,backbone,n_blocks,k_models,note,friedman_chi2,friedman_p
-image,resnet50,12,8,"blocks = magnification x split; magnifications share patients, so blocks are not independent",63.17694641051565,3.492673600920801e-11
-patient,densenet121,20,8,"blocks = magnification x split; magnifications share patients, so blocks are not independent",54.67372881355937,1.7301290736711162e-09
-patient,efficientnet_b0,20,8,"blocks = magnification x split; magnifications share patients, so blocks are not independent",51.47435897435898,7.410528965265384e-09
-patient,resnet50,20,8,"blocks = magnification x split; magnifications share patients, so blocks are not independent",55.37363966142683,1.2571768499785787e-09

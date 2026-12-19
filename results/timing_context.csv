@@ -1,7 +1,0 @@
-dataset,backbone,split,n,dim,seconds,device,seconds_per_image
-BI,resnet50,train,249,2048,114.28,cpu,0.4589558232931727
-BI,resnet50,test,36,2048,10.11,cpu,0.2808333333333333
-BI,efficientnet_b0,train,249,1280,85.05,cpu,0.34156626506024096
-BI,efficientnet_b0,test,36,1280,8.27,cpu,0.22972222222222222
-BI,densenet121,train,249,1024,122.0,cpu,0.4899598393574297
-BI,densenet121,test,36,1024,17.87,cpu,0.49638888888888894

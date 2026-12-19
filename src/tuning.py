@@ -2,7 +2,7 @@
 
 tune(): every config of a model is scored on validation data only:
   protocol 'cv'  : stratified K-fold on the TRAIN set (BI has no validation split); standardizer fit on each fold's train part
-  protocol 'val' : a given validation set (BreakHis / Lung); standardizer fit on train
+  protocol 'val' : a given validation set (BI / BreakHis); standardizer fit on train
 Selection: highest mean validation accuracy; ties broken by higher mean ROC-AUC, then by earlier config index.
 final_eval(): refit best config on the full train set (standardizer on train only), evaluate on test ONCE.
 """

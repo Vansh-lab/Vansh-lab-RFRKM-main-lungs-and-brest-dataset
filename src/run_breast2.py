@@ -1,4 +1,4 @@
-"""run_breast2.py - RFRKM + baseline classifiers on the breast variants (CPU). See results/BREAST_VARIANTS.md.
+"""run_breast2.py - RFRKM + final-paper baseline classifiers on BI and BreakHis (CPU). See deliverables/final_paper.pdf.
 
 Feature sets (variant ids):
   V0-R50 / V0-E0 / V0-D121 : frozen ImageNet features (existing runs are reused by the stats script, not recomputed here)  [not run here]

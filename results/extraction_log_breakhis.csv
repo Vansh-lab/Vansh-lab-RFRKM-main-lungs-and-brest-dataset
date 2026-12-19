@@ -1,4 +1,0 @@
-backbone,n,dim,seconds,seconds_per_image,device
-resnet50,7909,2048,1139.2,0.14403660605779445,cpu
-efficientnet_b0,7909,1280,505.9,0.06396739361394385,cpu
-densenet121,7909,1024,875.6,0.11071470848210829,cpu

@@ -1,2 +1,0 @@
-accuracy,balanced_acc,precision,recall,sensitivity,specificity,f1,gmean,mcc,roc_auc,pr_auc,tp,tn,fp,fn,train_time,infer_time,model,backbone,seed,protocol,best_params,cv_val_acc,tune_seconds,n_configs
-75.0,75.0,71.42857142857143,83.33333333333334,83.33333333333334,66.66666666666666,76.92307692307692,74.53559924999298,0.50709255283711,0.8734567901234568,0.8765329990404954,15,12,6,3,0.017305374145507812,0.01565384864807129,RFRKM,resnet50,0,dryrun_given_split,"{""sig"": 1.0, ""c1"": 0.1, ""C"": 10000.0}",0.8111020408163265,14.0,60
