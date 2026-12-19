@@ -1,12 +1,13 @@
 # Final Breast Paper, Lung Study Preserved
 
-The authoritative version of this project is the editable paper in [`deliverables/final_paper.docx`](deliverables/final_paper.docx). Its tables and reported values are final. The PDF and figure gallery below are exported from that document.
+The authoritative version of this project is the editable paper in [`deliverables/final_paper.docx`](deliverables/final_paper.docx). Its tables and reported values are final. The figure gallery is synced from that document.
 
 ## Final paper
 
-- [Read or download the final paper PDF](deliverables/final_paper.pdf)
 - [Download the editable Word paper](deliverables/final_paper.docx)
 - [Browse the 18 final figures](figures/final/README.md)
+
+The PDF export could not be refreshed in this workspace because LibreOffice is unavailable and Word automation is blocked. Use the DOCX as the current paper; `deliverables/final_paper.pdf` is an older export.
 
 ## Final figures
 
@@ -46,24 +47,19 @@ The authoritative version of this project is the editable paper in [`deliverable
 
 ![Figure 18](figures/final/figure-18.png)
 
-## Synchronize the final paper figures
+## Rebuild and synchronize the final paper
 
-When the source Word paper is updated, replace `deliverables/final_paper.docx`, then run:
+The editable Word paper is the source of truth. On Windows run:
 
-```bash
-python sync_final_paper.py
+```powershell
+.\run_all.ps1
 ```
 
-On Windows, `.\run_all.ps1` runs the same sync. On Git Bash or Linux/macOS, use `./run_all.sh`.
+On Git Bash or Linux/macOS, use `./run_all.sh`.
 
-This exports the images embedded in the final document to `figures/final/` and updates their caption index. To create the PDF as well, install LibreOffice and run:
+The build adds ranks to result tables, highlights the RFRKM family, rebuilds figures 11–16 and 18 from the paper tables, then exports the updated figure gallery. Table 1 describes search spaces and has no performance rank. Figure 17 is a data embedding, so its existing image is retained because its coordinates cannot be reconstructed from summary tables. PDF export is optional and requires an available Word or LibreOffice renderer.
 
-```bash
-python sync_final_paper.py --pdf
-```
-
-The repository's `run_all.sh` and Windows `run_all.ps1` sync the final breast DOCX, PDF and figures.
-
+To only export the figures already embedded in the document, run `python sync_final_paper.py`.
 ## Lung study
 
 The existing Lung dataset, code, result tables and figures remain in the repository. Run `run_lung_all.sh` to execute the Lung experiments and `run_lung_post.sh` to regenerate the Lung tables and `figures/FL1`–`FL3`. The earlier combined paper build and its report are preserved for this study; the breast paper above is the current final breast version.

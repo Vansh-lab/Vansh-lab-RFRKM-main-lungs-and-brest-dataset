@@ -64,39 +64,39 @@ Fig. 10. ResQ-50 and the RFRKM head side by side. ResQ-50 trains the whole netwo
 
 ## Figure 11
 
-![Fig. 11. Mean test accuracy per magnification on BreakHis (5 patient-wise splits), RFRKM-final and the standard classifiers, for fused convolutional features and Phikon-v2 features.](figure-11.png)
+![Fig. 11. Test accuracy by magnification for the methods listed in Tables 5 and 8. Each panel uses only the values reported in its source table; higher is better.](figure-11.png)
 
-Fig. 11. Mean test accuracy per magnification on BreakHis (5 patient-wise splits), RFRKM-final and the standard classifiers, for fused convolutional features and Phikon-v2 features.
+Fig. 11. Test accuracy by magnification for the methods listed in Tables 5 and 8. Each panel uses only the values reported in its source table; higher is better.
 
 ## Figure 12
 
-![Fig. 12. Mean test accuracy (%) of every model in the five settings. ResQ-50 and ResNet-50 do not use our features, so they appear only in the fused-convolutional columns.](figure-12.png)
+![Fig. 12. Mean test accuracy for ranked rows reported in Tables 3, 4, 6 and 7. Panels show the four reported dataset-feature settings; blank or unranked variants are not inferred.](figure-12.png)
 
-Fig. 12. Mean test accuracy (%) of every model in the five settings. ResQ-50 and ResNet-50 do not use our features, so they appear only in the fused-convolutional columns.
+Fig. 12. Mean test accuracy for ranked rows reported in Tables 3, 4, 6 and 7. Panels show the four reported dataset-feature settings; blank or unranked variants are not inferred.
 
 ## Figure 13
 
-![Fig. 13. Paired accuracy difference RFRKM-final minus each model (points, 95% bootstrap interval) in the five settings. Values to the right of zero mean RFRKM-final is more accurate (red); to the left the other model is (blue). Arrows mark intervals outside the axis range.](figure-13.png)
+![Fig. 13. Paired accuracy difference, RFRKM-final minus each comparator, with the 95% intervals reported in Tables 3, 4, 6 and 7. Positive values favor RFRKM-final; intervals crossing zero are inconclusive.](figure-13.png)
 
-Fig. 13. Paired accuracy difference RFRKM-final minus each model (points, 95% bootstrap interval) in the five settings. Values to the right of zero mean RFRKM-final is more accurate (red); to the left the other model is (blue). Arrows mark intervals outside the axis range.
+Fig. 13. Paired accuracy difference, RFRKM-final minus each comparator, with the 95% intervals reported in Tables 3, 4, 6 and 7. Positive values favor RFRKM-final; intervals crossing zero are inconclusive.
 
 ## Figure 14
 
-![Fig. 14. ROC curves in three settings, pooled over all runs. Pooled AUC differs from the mean of per-run AUC in the tables.](figure-14.png)
+![Fig. 14. Mean ROC-AUC values for ranked rows reported in Tables 3, 4, 6 and 7. These are table-reported per-run means, not pooled ROC curves.](figure-14.png)
 
-Fig. 14. ROC curves in three settings, pooled over all runs. Pooled AUC differs from the mean of per-run AUC in the tables.
+Fig. 14. Mean ROC-AUC values for ranked rows reported in Tables 3, 4, 6 and 7. These are table-reported per-run means, not pooled ROC curves.
 
 ## Figure 15
 
-![Fig. 15. Confusion matrices, pooled over runs: RFRKM-final on fused convolutional features, ResQ-50 (our re-run), and RFRKM-final on Phikon-v2 features, per magnification and pooled.](figure-15.png)
+![Fig. 15. Sensitivity and specificity reported for ranked rows in Tables 3, 4, 6 and 7. Cell values are percentages; rows follow each source table.](figure-15.png)
 
-Fig. 15. Confusion matrices, pooled over runs: RFRKM-final on fused convolutional features, ResQ-50 (our re-run), and RFRKM-final on Phikon-v2 features, per magnification and pooled.
+Fig. 15. Sensitivity and specificity reported for ranked rows in Tables 3, 4, 6 and 7. Cell values are percentages; rows follow each source table.
 
 ## Figure 16
 
-![Fig. 16. Validation accuracy against test accuracy of RFRKM-final for the ten feature variants. Points below the diagonal are optimistic on validation data; the variant is chosen by validation accuracy only.](figure-16.png)
+![Fig. 16. Validation accuracy against test accuracy for each feature variant in Table 11. Numeric labels follow table row order; the dashed line marks equal validation and test accuracy.](figure-16.png)
 
-Fig. 16. Validation accuracy against test accuracy of RFRKM-final for the ten feature variants. Points below the diagonal are optimistic on validation data; the variant is chosen by validation accuracy only.
+Fig. 16. Validation accuracy against test accuracy for each feature variant in Table 11. Numeric labels follow table row order; the dashed line marks equal validation and test accuracy.
 
 ## Figure 17
 
@@ -106,6 +106,6 @@ Fig. 17. t-SNE of Phikon-v2 features (after PCA to 50 dimensions): BreakHis by c
 
 ## Figure 18
 
-![Fig. 18. (a) BI test accuracy against median fit time. (b) Validation accuracy of RFRKM and RFRKM-scaled on BreakHis (Phikon-v2 features) against λ=C c1; line is the mean and band the interquartile range over all tried configurations and runs.](figure-18.png)
+![Fig. 18. (a) Fit time against inference time for models in Table 14 (log scales). (b) Accuracy rank of the RFRKM family across the three backbones in Table 12; lower rank is better.λ=C c1](figure-18.png)
 
-Fig. 18. (a) BI test accuracy against median fit time. (b) Validation accuracy of RFRKM and RFRKM-scaled on BreakHis (Phikon-v2 features) against λ=C c1; line is the mean and band the interquartile range over all tried configurations and runs.
+Fig. 18. (a) Fit time against inference time for models in Table 14 (log scales). (b) Accuracy rank of the RFRKM family across the three backbones in Table 12; lower rank is better.λ=C c1
