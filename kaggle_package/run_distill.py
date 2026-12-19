@@ -1,3 +1,6 @@
+# WARNING (added 2026-12-20): the "CNN3" below is NOT the CNN3 of the Distill-FusionNet repo. The repo's KD notebook (03) distils into
+# CustomCNN (3->2->4->6 channels, 10,967 parameters), the paper text quotes 105,344 parameters (CNN4 of notebook 02). Use
+# run_distill_faithful.py, which copies both architectures and the training recipe from the public notebooks.
 """run_distill.py — Distill-FusionNet (teacher EfficientNet-B0 + CNN3 student KD) on our Lung splits.
 
 Based on Distill-FusionNet paper: teacher EfficientNet-B0 fine-tuned on train; student CNN3
