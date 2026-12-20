@@ -1,0 +1,55 @@
+import re
+L = open('body_orig.py', encoding='utf8').read().split('\n')
+MAP = {6:12,7:13,8:14,9:15,10:17,11:18,12:19,13:20,14:21,15:23,16:24}
+def ren(s): return re.sub(r'Fig\. (\d+)', lambda m: 'Fig. %d' % MAP.get(int(m.group(1)), int(m.group(1))), s)
+L = [ren(s) for s in L]
+def setl(n, s): L[n-1] = s
+def rep(n, a, b):
+    assert a in L[n-1], (n, a); L[n-1] = L[n-1].replace(a, b)
+# file swaps
+rep(21, 'full_fig(1,', "full_fig('g13',")
+rep(47, 'full_fig(2,', "full_fig('g06',")
+rep(54, 'full_fig(5, 5.4,', "full_fig('g14', 5.6,")
+rep(70, 'full_fig(4, 3.3,', "full_fig('g02', 5.0,")
+rep(358, 'full_fig(17, 5.9,', "full_fig('g11', 5.6,")
+# captions / text
+setl(54, "full_fig('g14', 5.6, \"**Fig. 3.** Training effort of the two compared approaches. Distill-FusionNet fine-tunes a teacher (up to 50 epochs) and distils a student (up to 100 epochs) on a GPU; RFRKM extracts frozen features once, tunes *λ* and *σ* on validation data and fits one linear system.\")")
+setl(56, 'P.body_p("Fig. 3 contrasts the two ways of obtaining a classifier that are compared in Section 5. The left column is gradient training: a teacher network is fine-tuned for up to 50 epochs and a student is distilled for up to 100 epochs, on a GPU. The right column is RFRKM: frozen features are extracted once, the parameters *λ* and *σ* are tuned on validation data, and one linear solve gives the classifier. Closed form means a fixed amount of work per configuration, but not a cheap one: the cubic cost in *N* is visible in Section 4.5.", first=False)')
+setl(70, "full_fig('g02', 5.0, \"**Fig. 4.** Composition of the pooled data: four public sources, 17,461 images (11,584 cancerous, 5,877 non-cancerous); 16,458 files are unique, and 1,882 images lie in 879 exact-duplicate groups. The benign and normal classes of the CT sets are merged into the non-cancerous class.\")")
+setl(23, 'P.body_p("Reading Fig. 1 from the left: all stages up to the feature vector are shared by every head, which is what makes the head comparison fair. The last item of panel 5, the comparison with Distill-FusionNet, is the only place where numbers from another paper enter; they are not computed by us.", first=False)')
+setl(358, "full_fig('g11', 5.6, \"**Fig. 24.** RFRKM on frozen features (top) and Distill-FusionNet (bottom) as two pipelines on the same four data sets: the first fits one linear system on fixed features, the second trains a small network end to end.\")")
+setl(360, 'P.body_p("Fig. 24 makes the contrast of Table 11 concrete. The upper pipeline spends nothing on backbone training and fits a kernel head in a few seconds, but must carry the backbone and the training vectors at inference; the lower pipeline spends its effort in training (teacher, then student with a two-part loss) and ends with a tiny network that is easy to deploy.", first=False)')
+ins = {}
+def add(after, code): ins.setdefault(after, []).append(code)
+add(76, '''P.body_p("Fig. 6 shows the preprocessing and duplicate check as a flow, and Fig. 7 the split that follows it.", first=False)
+full_fig('g03', 5.6, "**Fig. 6.** Preprocessing and duplicate check: images are resized and normalised, exact duplicates are found by hashing (879 groups), near copies are counted, and the three parts are drawn. Duplicates are reported, and a clean subset is evaluated separately (Section 4.4).")
+P.mode(2)
+full_fig('g04', 5.2, "**Fig. 7.** Stratified 35/35/30 split (6,111 / 6,111 / 5,239 images), repeated for seeds 42, 70 and 165; 60 random configurations per head are tuned on the validation part, and the test part is used once.")
+P.mode(2)''')
+add(80, '''P.body_p("Fig. 8 shows the three extractors and their feature sizes; all of them feed the same eight heads.", first=False)
+full_fig('g05', 5.0, "**Fig. 8.** Frozen feature extractors: three ImageNet networks give 2,048-, 1,280- and 1,024-dimensional vectors; no backbone weight is changed.")
+P.mode(2)''')
+add(85, '''P.body_p("Fig. 9 lists the eight heads that are compared on identical features.", first=False)
+full_fig('g08', 4.6, "**Fig. 9.** The eight heads compared on identical features; each has 60 random configurations tuned on validation data, and the test part is used once.")
+P.mode(2)''')
+add(91, '''P.body_p("Fig. 10 shows how RFRKM-final chooses between the original and the scaled variant on validation data only.", first=False)
+full_fig('g07', 4.6, "**Fig. 10.** Selection rule of RFRKM-final: the variant with the higher validation accuracy is used; on a tie the validation AUC decides if it differs by more than 0.5 points, otherwise the original RFRKM is kept. The test part is used once.")
+P.mode(2)''')
+add(129, '''P.body_p("Fig. 11 summarises the statistical analysis: paired Wilcoxon tests with Holm correction, and the Friedman test with the Nemenyi critical difference.", first=False)
+full_fig('g09', 5.4, "**Fig. 11.** Statistical analysis of the head comparison (Wilcoxon with Holm correction; Friedman test with Nemenyi critical difference CD = 3.50).")
+P.mode(2)''')
+add(237, '''P.body_p("Fig. 16 summarises the leakage check that is analysed in this section.", first=False)
+full_fig('g10', 5.4, "**Fig. 16.** Leakage check: 8% of the test images have an exact copy and 13.5–14.2% a near copy in the training and validation parts; on the clean subset of 4,512 test images the accuracy of RFRKM-final changes by at most 0.02 points.")
+P.mode(2)''')
+add(307, '''P.mode(2)
+P.body_p("Fig. 22 shows Distill-FusionNet as released: a fine-tuned EfficientNet-B0 teacher, soft targets at temperature 2, and a student trained with the sum of a distillation term and a cross-entropy term (*α* = 0.5). The released notebook trains a student of 10,967 parameters, whereas the paper text quotes 105,344; Section 5.2 therefore treats both sizes.", first=False)
+full_fig('g12', 5.4, "**Fig. 22.** Distill-FusionNet as released: teacher, soft targets (T = 2), student and the two-part loss with *α* = 0.5. The released notebook trains a student of 10,967 parameters (CNN3); the paper text states 105,344 parameters (CNN4).")
+P.mode(1)''')
+add(368, '''P.mode(2)
+full_fig('g01', 5.4, "**Fig. 25.** Graphical summary: problem, method and main findings.")
+P.mode(2)''')
+out = []
+for i, s in enumerate(L, 1):
+    out.append(s)
+    for c in ins.get(i, []): out.append(c)
+open('body.py', 'w', encoding='utf8').write('\n'.join(out))
