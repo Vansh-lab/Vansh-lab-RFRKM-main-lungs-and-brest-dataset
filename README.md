@@ -7,7 +7,7 @@ The authoritative version of this project is the editable paper in [`deliverable
 - [Download the editable Word paper](deliverables/final_paper.docx)
 - [Browse the 18 final figures](figures/final/README.md)
 
-The PDF export could not be refreshed in this workspace because LibreOffice is unavailable and Word automation is blocked. Use the DOCX as the current paper; `deliverables/final_paper.pdf` is an older export.
+`deliverables/final_paper.pdf` is exported from the final DOCX (`python sync_final_paper.py --pdf`); the DOCX remains the source of truth.
 
 ## Final figures
 
@@ -57,7 +57,7 @@ The editable Word paper is the source of truth. On Windows run:
 
 On Git Bash or Linux/macOS, use `./run_all.sh`.
 
-The build adds ranks to result tables, highlights the RFRKM family, rebuilds figures 11–16 and 18 from the paper tables, then exports the updated figure gallery. Table 1 describes search spaces and has no performance rank. Figure 17 is a data embedding, so its existing image is retained because its coordinates cannot be reconstructed from summary tables. PDF export is optional and requires an available Word or LibreOffice renderer.
+The build copies the exact figures embedded in the final DOCX into the figure gallery and updates the caption index. It does not edit table contents, add ranks, reorder results or rerun experiments. PDF export requires an available Word or LibreOffice renderer.
 
 To only export the figures already embedded in the document, run `python sync_final_paper.py`.
 ## Lung study
