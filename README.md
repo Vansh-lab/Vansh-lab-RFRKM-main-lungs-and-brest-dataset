@@ -62,6 +62,8 @@ The build copies the exact figures embedded in the final DOCX into the figure ga
 To only export the figures already embedded in the document, run `python sync_final_paper.py`.
 ## Lung study
 
-The existing Lung dataset, code, result tables and figures remain in the repository. Run `run_lung_all.sh` to execute the Lung experiments and `run_lung_post.sh` to regenerate the Lung tables and `figures/FL1`–`FL3`. The earlier combined paper build and its report are preserved for this study; the breast paper above is the current final breast version.
+- [Final Lung paper](deliverables/lung_final_paper.docx).
+- ./run_lung_all.sh and ./run_lung_post.sh regenerate analysis outputs from saved predictions; they do not train models.
+- The direct runner python src/run_lung.py has no SVM model and ignores an old explicit SVM name. Direct experiments can produce new metrics; use saved outputs for the exact published values.
 
-The breast model implementations in `src/` match the model families named in the final paper. The Lung workflow remains available through its separate scripts.
+The breast paper and code remain separate.
