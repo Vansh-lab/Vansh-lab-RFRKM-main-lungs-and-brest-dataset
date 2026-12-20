@@ -13,6 +13,6 @@ Placeholders left for the supervisor: competing interest, acknowledgments/fundin
 
 Six-head version (current): the kernel-SVM heads are retired, as in `src/baselines.py`. The paper compares RFRKM-final with KNN, RVFL, LogReg, Ridge and RandomForest. All tables are ranked and RFRKM-final is highlighted. `data6/` holds the six-head result tables (Friedman, CD, Wilcoxon/Holm recomputed by `build/prep6.py`; the seed-42 bootstrap file is the earlier one with the retired heads removed). `data/` is the older eight-head data and is no longer used by the paper. The paper states in its threats-to-validity paragraph that kernel-SVM heads were run in preliminary experiments and are not part of the reported comparison.
 
-Figures: `build/figs6.py` (run from this folder) regenerates f08, f09, f10, f11, f13, f14. Diagrams g01, g05, g08, g09, g13 still show the old eight-head text until they are redrawn; prompts are in `Gemini prompts lung 6 heads redo.md`.
+Figures: `build/figs6.py` (run from this folder) regenerates f08, f09, f10, f11, f13, f14. Diagrams g01, g05, g08, g09, g13 were redrawn for six heads (prompts: `Gemini prompts lung 6 heads redo.md`).
 
 Rebuild: `cd build && python3 mkeqs.py && OUT=paper.docx WOV='<widths json in try.sh>' python3 build.py`.
