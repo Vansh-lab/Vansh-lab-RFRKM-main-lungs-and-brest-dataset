@@ -1,0 +1,1 @@
+WOV="$1" IMGEQ=1 OUT=paper_img.docx python3 build.py >/dev/null && soffice --headless --convert-to pdf paper_img.docx >/dev/null 2>&1; pdfinfo paper_img.pdf | grep Pages; python3 ovl.py paper_img.pdf | tail -1

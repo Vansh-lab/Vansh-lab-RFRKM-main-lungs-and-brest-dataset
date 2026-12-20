@@ -1,0 +1,261 @@
+{
+"sung": [
+"H. Sung et al.",
+"Global cancer statistics 2020: GLOBOCAN estimates of incidence and mortality worldwide for 36 cancers in 185 countries",
+"CA Cancer J. Clin., vol. 71, no. 3, pp. 209–249",
+2021,
+"https://doi.org/10.3322/caac.21660"
+],
+"lecun": [
+"Y. LeCun, Y. Bengio, and G. Hinton",
+"Deep learning",
+"Nature, vol. 521, pp. 436–444",
+2015,
+"https://doi.org/10.1038/nature14539"
+],
+"litjens": [
+"G. Litjens et al.",
+"A survey on deep learning in medical image analysis",
+"Med. Image Anal., vol. 42, pp. 60–88",
+2017,
+"https://doi.org/10.1016/j.media.2017.07.005"
+],
+"russ": [
+"O. Russakovsky et al.",
+"ImageNet large scale visual recognition challenge",
+"Int. J. Comput. Vis., vol. 115, pp. 211–252",
+2015,
+"https://doi.org/10.1007/s11263-015-0816-y"
+],
+"korn": [
+"S. Kornblith, J. Shlens, and Q. V. Le",
+"Do better ImageNet models transfer better?",
+"in Proc. IEEE CVPR",
+2019,
+"https://doi.org/10.1109/CVPR.2019.00277"
+],
+"raghu": [
+"M. Raghu, C. Zhang, J. Kleinberg, and S. Bengio",
+"Transfusion: Understanding transfer learning for medical imaging",
+"in Advances in Neural Information Processing Systems 32",
+2019,
+"https://arxiv.org/abs/1902.07208"
+],
+"he": [
+"K. He, X. Zhang, S. Ren, and J. Sun",
+"Deep residual learning for image recognition",
+"in Proc. IEEE CVPR, pp. 770–778",
+2016,
+"https://doi.org/10.1109/CVPR.2016.90"
+],
+"huang": [
+"G. Huang, Z. Liu, L. van der Maaten, and K. Q. Weinberger",
+"Densely connected convolutional networks",
+"in Proc. IEEE CVPR",
+2017,
+"https://doi.org/10.1109/CVPR.2017.243"
+],
+"tan": [
+"M. Tan and Q. V. Le",
+"EfficientNet: Rethinking model scaling for convolutional neural networks",
+"in Proc. ICML",
+2019,
+"https://arxiv.org/abs/1905.11946"
+],
+"vaswani": [
+"A. Vaswani et al.",
+"Attention is all you need",
+"in Advances in Neural Information Processing Systems 30",
+2017,
+"https://arxiv.org/abs/1706.03762"
+],
+"dosov": [
+"A. Dosovitskiy et al.",
+"An image is worth 16x16 words: Transformers for image recognition at scale",
+"in Proc. ICLR",
+2021,
+"https://arxiv.org/abs/2010.11929"
+],
+"convnext": [
+"Z. Liu, H. Mao, C.-Y. Wu, C. Feichtenhofer, T. Darrell, and S. Xie",
+"A ConvNet for the 2020s",
+"in Proc. IEEE/CVF CVPR",
+2022,
+"https://doi.org/10.1109/CVPR52688.2022.01167"
+],
+"saito": [
+"T. Saito and M. Rehmsmeier",
+"The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets",
+"PLoS ONE, vol. 10, no. 3, e0118432",
+2015,
+"https://doi.org/10.1371/journal.pone.0118432"
+],
+"chicco": [
+"D. Chicco and G. Jurman",
+"The advantages of the Matthews correlation coefficient (MCC) over F1 score and accuracy in binary classification evaluation",
+"BMC Genomics, vol. 21, art. 6",
+2020,
+"https://doi.org/10.1186/s12864-019-6413-7"
+],
+"ganaie": [
+"M. A. Ganaie, M. Hu, A. K. Malik, M. Tanveer, and P. N. Suganthan",
+"Ensemble deep learning: A review",
+"Eng. Appl. Artif. Intell., vol. 115, art. 105151",
+2022,
+"https://doi.org/10.1016/j.engappai.2022.105151"
+],
+"bussola": [
+"N. Bussola, A. Marcolini, V. Maggio, G. Jurman, and C. Furlanello",
+"AI slipping on tiles: Data leakage in digital pathology",
+"arXiv:1909.06539",
+2019,
+"https://arxiv.org/abs/1909.06539"
+],
+"suykens": [
+"J. A. K. Suykens",
+"Deep restricted kernel machines using conjugate feature duality",
+"Neural Comput., vol. 29, no. 8, pp. 2123–2163",
+2017,
+"https://doi.org/10.1162/neco_a_00984"
+],
+"rudi": [
+"A. Rudi and L. Rosasco",
+"Generalization properties of learning with random features",
+"in Advances in Neural Information Processing Systems 30",
+2017,
+"https://arxiv.org/abs/1602.04474"
+],
+"quadir": [
+"A. Quadir and M. Tanveer",
+"Randomized based restricted kernel machine for hyperspectral image classification",
+"arXiv:2503.05837",
+2025,
+"https://arxiv.org/abs/2503.05837"
+],
+"unichen": [
+"R. J. Chen et al.",
+"Towards a general-purpose foundation model for computational pathology",
+"Nat. Med., vol. 30, pp. 850–862",
+2024,
+"https://doi.org/10.1038/s41591-024-02857-3"
+],
+"virchow": [
+"E. Vorontsov et al.",
+"A foundation model for clinical-grade computational pathology and rare cancers detection",
+"Nat. Med., vol. 30, pp. 2924–2935",
+2024,
+"https://doi.org/10.1038/s41591-024-03141-0"
+],
+"srinidhi": [
+"C. L. Srinidhi, O. Ciga, and A. L. Martel",
+"Deep neural network models for computational histopathology: A survey",
+"Med. Image Anal., vol. 67, art. 101813",
+2021,
+"https://doi.org/10.1016/j.media.2020.101813"
+],
+"swin": [
+"Z. Liu et al.",
+"Swin Transformer: Hierarchical vision transformer using shifted windows",
+"in Proc. IEEE/CVF ICCV",
+2021,
+"https://doi.org/10.1109/ICCV48922.2021.00986"
+],
+"campa19": [
+"G. Campanella et al.",
+"Clinical-grade computational pathology using weakly supervised deep learning on whole slide images",
+"Nat. Med., vol. 25, no. 8, pp. 1301–1309",
+2019,
+"https://doi.org/10.1038/s41591-019-0508-1"
+],
+"lu21": [
+"M. Y. Lu et al.",
+"Data-efficient and weakly supervised computational pathology on whole-slide images",
+"Nat. Biomed. Eng., vol. 5, pp. 555–570",
+2021,
+"https://doi.org/10.1038/s41551-020-00682-w"
+],
+"thunder": [
+"P. Marza et al.",
+"THUNDER: Tile-level histopathology image understanding benchmark",
+"arXiv:2507.07860",
+2025,
+"https://arxiv.org/abs/2507.07860"
+],
+"campa25": [
+"G. Campanella et al.",
+"A clinical benchmark of public self-supervised pathology foundation models",
+"Nat. Commun., vol. 16, art. 3640",
+2025,
+"https://doi.org/10.1038/s41467-025-58796-1"
+],
+"atlas": [
+"M. Alber et al.",
+"Atlas: A novel pathology foundation model by Mayo Clinic, Charité, and Aignostics",
+"arXiv:2501.05409",
+2025,
+"https://arxiv.org/abs/2501.05409"
+],
+"malik": [
+"A. K. Malik, R. Gao, M. A. Ganaie, M. Tanveer, and P. N. Suganthan",
+"Random vector functional link network: Recent developments, applications, and future directions",
+"Appl. Soft Comput., vol. 143, art. 110377",
+2023,
+"https://doi.org/10.1016/j.asoc.2023.110377"
+],
+"ocrkm": [
+"A. Quadir, M. Sajid, and M. Tanveer",
+"One class restricted kernel machines",
+"arXiv:2502.10443",
+2025,
+"https://arxiv.org/abs/2502.10443"
+],
+"cirkm": [
+"R. Mishra, M. Akhtar, and M. Tanveer",
+"CI-RKM: A class-informed approach to robust restricted kernel machines",
+"arXiv:2504.11476",
+2025,
+"https://arxiv.org/abs/2504.11476"
+],
+"tmvrkm": [
+"A. Quadir, M. Sajid, M. Akhtar, and M. Tanveer",
+"Twin restricted kernel machines for multiview classification",
+"arXiv:2512.15757",
+2025,
+"https://arxiv.org/abs/2512.15757"
+],
+"shi": [
+"Q. Shi, R. Katuwal, P. N. Suganthan, and M. Tanveer",
+"Random vector functional link neural network based ensemble deep learning",
+"Pattern Recognit., vol. 117, art. 107978",
+2021,
+"https://doi.org/10.1016/j.patcog.2021.107978"
+],
+"tanrev": [
+"M. Tanveer, T. Rajani, R. Rastogi, Y.-H. Shao, and M. A. Ganaie",
+"Comprehensive review on twin support vector machines",
+"Ann. Oper. Res., vol. 339, no. 3, pp. 1223–1268",
+2024,
+"https://doi.org/10.1007/s10479-022-04575-w"
+],
+"torch": [
+"A. Paszke et al.",
+"PyTorch: An imperative style, high-performance deep learning library",
+"in Advances in Neural Information Processing Systems 32",
+2019,
+"https://arxiv.org/abs/1912.01703"
+],
+"benavoli": [
+"A. Benavoli, G. Corani, J. Demšar, and M. Zaffalon",
+"Should we really use post-hoc tests based on mean-ranks?",
+"J. Mach. Learn. Res., vol. 17, no. 5, pp. 1–10",
+2016,
+"https://jmlr.org/papers/v17/benavoli16a.html"
+],
+"adam": [
+"D. P. Kingma and J. Ba",
+"Adam: A method for stochastic optimization",
+"in Proc. Int. Conf. Learning Representations (ICLR)",
+2015,
+"https://arxiv.org/abs/1412.6980"
+]
+}

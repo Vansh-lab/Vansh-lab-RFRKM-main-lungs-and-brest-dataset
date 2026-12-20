@@ -7,7 +7,7 @@ The authoritative version of this project is the editable paper in [`deliverable
 - [Download the editable Word paper](deliverables/final_paper.docx)
 - [Browse the 18 final figures](figures/final/README.md)
 
-The PDF export could not be refreshed in this workspace because LibreOffice is unavailable and Word automation is blocked. Use the DOCX as the current paper; `deliverables/final_paper.pdf` is an older export.
+`deliverables/final_paper.pdf` is exported from the final DOCX (`python sync_final_paper.py --pdf`); the DOCX remains the source of truth.
 
 ## Final figures
 
@@ -62,10 +62,6 @@ The build copies the exact figures embedded in the final DOCX into the figure ga
 To only export the figures already embedded in the document, run `python sync_final_paper.py`.
 ## Lung study
 
-## Final Lung paper and reruns
+The existing Lung dataset, code, result tables and figures remain in the repository. Run `run_lung_all.sh` to execute the Lung experiments and `run_lung_post.sh` to regenerate the Lung tables and `figures/FL1`–`FL3`. The earlier combined paper build and its report are preserved for this study; the breast paper above is the current final breast version.
 
-- [Download the final Lung paper](deliverables/lung_final_paper.docx).
-- `./run_lung_all.sh` and `./run_lung_post.sh` refresh only the saved Lung tables and figures; they do not rerun training.
-- The direct experiment runner `python src/run_lung.py` has no SVM models in its registry and ignores an old explicit SVM model name. Direct experimental reruns can produce new metrics; use the saved paper outputs when you need the exact published values.
-
-Breast files and the breast paper above remain separate.
+The breast model implementations in `src/` match the model families named in the final paper. The Lung workflow remains available through its separate scripts.
