@@ -15,7 +15,6 @@ EQS = [
 ("dec", r"\hat{y}(x)=\arg\max_{c}f_{c}(x),\qquad s(x)=f_{1}(x)-f_{0}(x)"),
 ("scaled", r"\tilde{x}\leftarrow\frac{\tilde{x}}{\sqrt{d}}\quad\Longrightarrow\quad (XX^{\top})_{ii}=1"),
 ("cplx", r"T_{\mathrm{build}}=O(N^{2}d),\quad T_{\mathrm{solve}}=O(N^{3}),\quad M=8N^{2}\ \text{bytes},\quad T_{\mathrm{test}}=O(Nd)"),
-("svm", r"\begin{aligned}\min_{w,b,\xi}\ &\tfrac12\lVert w\rVert^{2}+C\sum_{i}\xi_{i}\\ \text{s.t.}\ &y_{i}(w^{\top}\varphi(x_{i})+b)\ge1-\xi_{i},\ \xi_{i}\ge0\end{aligned}"),
 ("ridge", r"\hat{w}=\arg\min_{w}\ \lVert Y-Xw\rVert_{2}^{2}+\alpha\lVert w\rVert_{2}^{2}=(X^{\top}X+\alpha I)^{-1}X^{\top}Y"),
 ("logreg", r"\min_{w}\ \frac12\lVert w\rVert^{2}+C\sum_{i}\log\!\big(1+e^{-y_{i}w^{\top}x_{i}}\big)"),
 ("knn", r"\hat{y}(x)=\arg\max_{c}\sum_{i\in\mathcal{N}_{k}(x)}w_{i}\,\mathbb{1}[y_{i}=c]"),

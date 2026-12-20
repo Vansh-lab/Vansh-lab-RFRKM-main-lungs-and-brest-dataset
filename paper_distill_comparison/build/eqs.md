@@ -28,8 +28,6 @@ $$\tilde{x}\leftarrow\frac{\tilde{x}}{\sqrt{d}}\quad\Longrightarrow\quad (XX^{\t
 
 $$T_{\mathrm{build}}=O(N^{2}d),\quad T_{\mathrm{solve}}=O(N^{3}),\quad M=8N^{2}\ \text{bytes},\quad T_{\mathrm{test}}=O(Nd)$$
 
-$$\begin{aligned}\min_{w,b,\xi}\ &\tfrac12\lVert w\rVert^{2}+C\sum_{i}\xi_{i}\\ \text{s.t.}\ &y_{i}(w^{\top}\varphi(x_{i})+b)\ge1-\xi_{i},\ \xi_{i}\ge0\end{aligned}$$
-
 $$\hat{w}=\arg\min_{w}\ \lVert Y-Xw\rVert_{2}^{2}+\alpha\lVert w\rVert_{2}^{2}=(X^{\top}X+\alpha I)^{-1}X^{\top}Y$$
 
 $$\min_{w}\ \frac12\lVert w\rVert^{2}+C\sum_{i}\log\!\big(1+e^{-y_{i}w^{\top}x_{i}}\big)$$

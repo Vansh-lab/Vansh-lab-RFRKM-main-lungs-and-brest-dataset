@@ -10,7 +10,7 @@ SHORT = "RFRKM versus Distill-FusionNet for lung cancer classification"
 
 HIGHLIGHTS = [
     "A closed-form random feature-driven restricted kernel machine (RFRKM) head is tested on frozen ResNet-50, EfficientNet-B0 and DenseNet-121 features for lung cancer on 17,461 CT and histology images.",
-    "RFRKM-final reaches 99.86–99.91% test accuracy (three seeds, 5,239 test images) and is the second best of eight heads on every backbone; SVM-RBF is a little higher, but not significantly so (Holm p = 0.117).",
+    "RFRKM-final reaches 99.86–99.91% test accuracy (three seeds, 5,239 test images) and is the most accurate of six heads on every backbone, significantly better than four of the other five after Holm correction.",
     "Re-trained on our split, the Distill-FusionNet students reach 99.38 ± 0.03% (CNN4) and 97.74 ± 1.38% (CNN3) and its teacher 99.80 ± 0.16%, against 99.86–99.91% for RFRKM-final; the printed 99.58% is on another split.",
     "About 8% of test images have a byte-identical copy in the training or validation part (14% near-identical); on the duplicate-free subset the accuracy of RFRKM-final changes by at most 0.02 points. Code is public on GitHub.",
 ]
@@ -20,8 +20,8 @@ KEYWORDS = ["Restricted kernel machine", "Random features", "Lung cancer", "CT a
 ABSTRACT = ("Random feature-driven restricted kernel machines (RFRKM) were proposed by Quadir and Tanveer for hyperspectral images. We use their public code as a closed-form classification head "
 "on frozen ImageNet features for binary lung cancer classification, and compare it with Distill-FusionNet, a distilled 105,344-parameter CNN reported by Tomal et al. for the same four public data sets "
 "(IQ-OTHNCCD, LC25000, the Maleki CT set and the Kaggle chest CT set, 17,461 images in all). On a stratified 35/35/30% split with seeds 42, 70 and 165, RFRKM-final reaches 99.91 ± 0.03% test accuracy on DenseNet-121 features, "
-"99.88 ± 0.08% on EfficientNet-B0 and 99.86 ± 0.06% on ResNet-50, with ROC-AUC of 1.000 and an MCC of 0.997–0.998. It ranks second of eight heads on every backbone behind the SVM with RBF kernel; "
-"the difference to the SVM is not significant after Holm correction, while RFRKM-final is significantly better than five other heads. "
+"99.88 ± 0.08% on EfficientNet-B0 and 99.86 ± 0.06% on ResNet-50, with ROC-AUC of 1.000 and an MCC of 0.997–0.998. It ranks first of six heads on every backbone; "
+"after Holm correction it is significantly better than four of the five other heads, and KNN cannot be separated from it. "
 "The Distill-FusionNet paper prints 99.58% for its student on its own 70/15/15 split; re-trained with its released recipe on our split and test images (with half of its training data), its students reach 99.38 ± 0.03% (CNN4) and 97.74 ± 1.38% (CNN3) and its teacher 99.80 ± 0.16%, below RFRKM-final in nearly all blocks, and we state the differences in protocol throughout. "
 "The student is far smaller (0.105 million parameters against a 4–24 million parameter frozen backbone), whereas RFRKM needs no gradient training and is fitted in about 26 s on a CPU. "
 "About 8% of our test images have an exact and 14% a near-exact copy in the training or validation part, because the public sets contain duplicates and carry no patient identifiers; accuracies on the duplicate-free subset are the same within 0.03 points. Code: " + GH)
