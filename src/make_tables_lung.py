@@ -24,7 +24,7 @@ def save(name, df, title, takeaway, notes=""):
     open(f"{OUT}/{name}.tex", "w", encoding="utf-8").write("\n".join(tex) + "\n")
     return df
 BBN = {"resnet50": "ResNet-50", "efficientnet_b0": "EfficientNet-B0", "densenet121": "DenseNet-121"}
-BASE = ["SVM-RBF", "SVM-linear", "LogReg", "RandomForest", "KNN", "Ridge", "RVFL"]
+BASE = ["LogReg", "RandomForest", "KNN", "Ridge", "RVFL"]
 MODELS = ["RFRKM", "RFRKM-scaled", "RFRKM-final"] + BASE
 R = lambda f: pd.read_csv(f"{ROOT}/results/{f}")
 f2 = lambda m, s: f"{m:.2f} ± {s:.2f}"
@@ -82,9 +82,9 @@ def main():
     # stats
     cd = R("stats_lung_cd.csv"); ph = R("stats_lung_posthoc.csv"); fr = R("stats_lung_friedman.csv"); rows = []
     if len(fr):
-        rows.append(dict(quantity="Friedman p (8 models, %d blocks)" % int(fr.n_blocks.iloc[0]), value=f"{fr.friedman_p.iloc[0]:.4f}"))
+        rows.append(dict(quantity=f"Friedman p ({int(fr.k_models.iloc[0])} models, {int(fr.n_blocks.iloc[0])} blocks)", value=f"{fr.friedman_p.iloc[0]:.4f}"))
         rows.append(dict(quantity="Nemenyi CD (alpha 0.05)", value=f"{cd.CD_alpha05.iloc[0]:.2f}"))
-        rf = cd[cd.model == "RFRKM-final"].iloc[0]; rows.append(dict(quantity="RFRKM-final average rank (of 8)", value=f"{rf.avg_rank:.2f}"))
+        rf = cd[cd.model == "RFRKM-final"].iloc[0]; rows.append(dict(quantity=f"RFRKM-final average rank (of {int(fr.k_models.iloc[0])})", value=f"{rf.avg_rank:.2f}"))
         rows.append(dict(quantity="RFRKM-final within CD of best", value="yes" if bool(rf.within_CD_of_best) else "no"))
         sig = ph[ph.significant_after_holm_005 & (ph.mean_diff_acc > 0)]
         rows.append(dict(quantity="baselines RFRKM-final significantly beats (Holm)", value=", ".join(sig.other) if len(sig) else "none"))

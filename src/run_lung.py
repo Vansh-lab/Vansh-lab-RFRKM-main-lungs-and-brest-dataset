@@ -14,6 +14,10 @@ from tuning import tune, final_eval
 from lung_data import build_index, notebook_split
 ap = argparse.ArgumentParser(); ap.add_argument("--backbones", nargs="+", default=["resnet50", "efficientnet_b0", "densenet121"]); ap.add_argument("--seeds", nargs="+", type=int, default=[42, 70, 165])
 ap.add_argument("--models", nargs="+", default=MODELS); ap.add_argument("--jobs", type=int, default=4); a = ap.parse_args()
+removed = [m for m in a.models if "svm" in m.lower()]
+if removed:
+    print("Ignoring retired classifier(s): " + ", ".join(removed), flush=True)
+    a.models = [m for m in a.models if "svm" not in m.lower()]
 df = build_index("listdir"); os.makedirs(f"{ROOT}/results/scores", exist_ok=True)
 for s in a.seeds:
     sr = notebook_split(df, s)
@@ -24,8 +28,8 @@ for s in a.seeds:
         if all((run, m) in done for m in a.models): continue
         Xtr, Xva, Xte = (X[sr[k]] for k in ("train", "val", "test")); ytr, yva, yte = (df.y.values[sr[k]] for k in ("train", "val", "test"))
         info = dict(n_train=len(ytr), n_val=len(yva), n_test=len(yte), pos_train=int(ytr.sum()), pos_test=int(yte.sum()))
-        # memory guard: a kernel on ~6100 samples is ~300 MB per matrix; RFRKM/SVM hold 2-3 transiently, so cap parallelism for large kernel models to avoid OOM.
-        heavy = {"RFRKM", "RFRKM-scaled", "SVM-RBF", "SVM-linear"}
+        # memory guard: a kernel on ~6100 samples is ~300 MB per matrix; cap parallelism for large kernel models to avoid OOM.
+        heavy = {"RFRKM", "RFRKM-scaled"}
         for name in a.models:
             if (run, name) in done: continue
             jobs = min(a.jobs, 2) if (name in heavy and len(ytr) > 3000) else a.jobs

@@ -8,7 +8,6 @@ so every model is evaluated on exactly N_ITER configurations and the sets do not
 import numpy as np
 from scipy.stats import loguniform
 from sklearn.model_selection import ParameterSampler
-from sklearn.svm import SVC
 from sklearn.linear_model import LogisticRegression, RidgeClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.neighbors import KNeighborsClassifier
@@ -61,10 +60,6 @@ SPACES = {
               lambda p, s: RFRKM(**p)),
     "RFRKM-scaled": (dict(C=[10.0 ** e for e in range(-6, 5)], c1=[10.0 ** e for e in range(-6, 3)], sig=[2.0 ** e for e in range(-4, 15)]),
                      lambda p, s: RFRKMScaled(**p)),
-    "SVM-RBF": (dict(C=loguniform(1e-2, 1e4), gamma=loguniform(1e-6, 1e-1)),
-                lambda p, s: SVC(kernel="rbf", **p)),
-    "SVM-linear": (dict(C=loguniform(1e-6, 1e2)),
-                   lambda p, s: SVC(kernel="linear", **p)),
     "LogReg": (dict(C=loguniform(1e-6, 1e2)),
                lambda p, s: LogisticRegression(max_iter=5000, **p)),
     "RandomForest": (dict(n_estimators=[100, 200, 300, 500], max_depth=[None, 5, 10, 20, 40],

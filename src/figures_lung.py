@@ -11,9 +11,9 @@ R = lambda f: pd.read_csv(f"{ROOT}/results/{f}")
 FIG = f"{ROOT}/figures"; os.makedirs(FIG, exist_ok=True)
 plt.rcParams.update({"font.size": 10, "axes.titlesize": 10, "axes.labelsize": 10, "legend.fontsize": 9, "xtick.labelsize": 8.5, "ytick.labelsize": 9, "savefig.dpi": 300, "axes.spines.top": False, "axes.spines.right": False, "font.family": "DejaVu Sans"})
 BBN = {"resnet50": "ResNet-50", "efficientnet_b0": "EfficientNet-B0", "densenet121": "DenseNet-121"}
-BASE = ["SVM-RBF", "SVM-linear", "LogReg", "RandomForest", "KNN", "Ridge", "RVFL"]
+BASE = ["LogReg", "RandomForest", "KNN", "Ridge", "RVFL"]
 M8 = ["RFRKM-final"] + BASE
-COL = {"RFRKM-final": "#D55E00", "SVM-RBF": "#0072B2", "SVM-linear": "#56B4E9", "LogReg": "#009E73", "RandomForest": "#E69F00", "KNN": "#CC79A7", "Ridge": "#000000", "RVFL": "#999999"}
+COL = {"RFRKM-final": "#D55E00", "LogReg": "#009E73", "RandomForest": "#E69F00", "KNN": "#CC79A7", "Ridge": "#000000", "RVFL": "#999999"}
 CAP = {}
 
 
@@ -30,7 +30,7 @@ def fl1(s):
         for xi, e, d in zip(x, err, sd): ax.text(xi, e + d + 0.012 * top, f"{e:.2f}", ha="center", va="bottom", fontsize=7.5)
         ax.set_xticks(x); ax.set_xticklabels(M8, rotation=45, ha="right"); ax.set_title(f"{BBN[b]} (frozen features)"); ax.set_ylim(0, top * 1.18)
     axs[0].set_ylabel("Test error (100 $-$ accuracy, %)")
-    fig.tight_layout(); done("FL1_lung_grouped_bars", fig, "Lung, frozen features, own 35/35/30 split: test error (100 - accuracy, %) of RFRKM-final and the seven baselines; bars = mean over the three seeds, whiskers = std over seeds, bars start at 0. One test image is 0.019 percentage points.")
+    fig.tight_layout(); done("FL1_lung_grouped_bars", fig, "Lung, frozen features, own 35/35/30 split: test error (100 - accuracy, %) of RFRKM-final and the five retained classical heads; bars = mean over three seeds, whiskers = std over seeds, bars start at 0. One test image is 0.019 percentage points.")
 
 
 def fl2(s):
@@ -63,7 +63,7 @@ def fl3():
         ax.text(0.65 if i < k / 2 else k + 0.35, y, f"{row.model} ({row.avg_rank:.2f})", va="center", ha="right" if i < k / 2 else "left", fontsize=8, color=c)
     ax.plot([best, best + CDv], [0.93, 0.93], "k", lw=2.5); ax.text((best + best + CDv) / 2, 0.96, f"CD = {CDv:.2f}", ha="center", fontsize=8)
     ax.set_title("Lung (frozen), average accuracy rank over 9 blocks (3 seeds x 3 backbones, not independent)", fontsize=9)
-    done("FL3_lung_cd_diagram", fig, "Lung, frozen features: average accuracy rank of RFRKM-final and the seven baselines over the 9 (seed x backbone) blocks (rank 1 = best, right). Blocks are not independent (shared images, overlapping training data), so the Nemenyi bar is indicative.")
+    done("FL3_lung_cd_diagram", fig, "Lung, frozen features: average accuracy rank of RFRKM-final and five retained classical heads over the 9 (seed x backbone) blocks (rank 1 = best, right). Blocks are not independent (shared images, overlapping training data), so the Nemenyi bar is indicative.")
 
 
 def upsert_captions():

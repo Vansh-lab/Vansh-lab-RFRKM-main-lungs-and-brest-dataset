@@ -9,10 +9,11 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE);
 import numpy as np, pandas as pd
 from scipy.stats import friedmanchisquare, rankdata
 from tuning import select_final_rfrkm
-BASE = ["SVM-RBF", "SVM-linear", "LogReg", "RandomForest", "KNN", "Ridge", "RVFL"]; MODELS8 = ["RFRKM-final"] + BASE
+BASE = ["LogReg", "RandomForest", "KNN", "Ridge", "RVFL"]; MODELS8 = ["RFRKM-final"] + BASE
 
 fs = [f for f in sorted(glob.glob(f"{ROOT}/results/Lung_frozen_*.csv")) if "reported" not in f and "notebook" not in f]
 df = pd.concat([pd.read_csv(f) for f in fs], ignore_index=True).drop_duplicates(["backbone", "run", "model"], keep="last")
+df = df[~df.model.astype(str).str.contains("svm", case=False, na=False)].copy()
 rows = []
 for (b, r), g in df.groupby(["backbone", "run"]):
     seed = int(r.replace("split", "")); mk = np.load(f"{ROOT}/results/lung_neardup_mask_split{seed}.npy"); near = mk[1].astype(bool)

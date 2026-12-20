@@ -8,13 +8,14 @@ from scipy.stats import friedmanchisquare, wilcoxon, studentized_range, rankdata
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, HERE)
 from tuning import select_final_rfrkm
 from stats import holm
-BASE = ["SVM-RBF", "SVM-linear", "LogReg", "RandomForest", "KNN", "Ridge", "RVFL"]
+BASE = ["LogReg", "RandomForest", "KNN", "Ridge", "RVFL"]
 MODELS8 = BASE + ["RFRKM-final"]
 
 
 def load():
     fs = [f for f in sorted(glob.glob(f"{ROOT}/results/Lung_frozen_*.csv")) if "reported" not in f and "notebook" not in f]
-    df = pd.concat([pd.read_csv(f) for f in fs], ignore_index=True).drop_duplicates(["backbone", "run", "model"], keep="last"); df["src_model"] = df.model
+    df = pd.concat([pd.read_csv(f) for f in fs], ignore_index=True).drop_duplicates(["backbone", "run", "model"], keep="last")
+    df = df[~df.model.astype(str).str.contains("svm", case=False, na=False)].copy(); df["src_model"] = df.model
     fin = []
     for (b, r), g in df.groupby(["backbone", "run"]):
         a, s = g[g.model == "RFRKM"], g[g.model == "RFRKM-scaled"]

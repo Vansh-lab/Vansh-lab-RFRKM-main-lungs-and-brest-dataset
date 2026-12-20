@@ -7,13 +7,14 @@ import numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, HERE)
 from tuning import select_final_rfrkm
 MET = ["accuracy", "balanced_acc", "precision", "recall", "specificity", "f1", "gmean", "mcc", "roc_auc", "pr_auc", "train_time", "infer_time"]
-BASE = ["SVM-RBF", "SVM-linear", "LogReg", "RandomForest", "KNN", "Ridge", "RVFL"]
+BASE = ["LogReg", "RandomForest", "KNN", "Ridge", "RVFL"]
 
 
 def load():
     fs = [f for f in sorted(glob.glob(f"{ROOT}/results/Lung_frozen_*.csv")) if "reported" not in f and "notebook" not in f]
     if not fs: raise SystemExit("no results/Lung_frozen_*.csv yet")
     df = pd.concat([pd.read_csv(f) for f in fs], ignore_index=True).drop_duplicates(["backbone", "run", "model"], keep="last")
+    df = df[~df.model.astype(str).str.contains("svm", case=False, na=False)].copy()
     fin, ch = [], []
     for (b, r), g in df.groupby(["backbone", "run"]):
         a, s = g[g.model == "RFRKM"], g[g.model == "RFRKM-scaled"]
