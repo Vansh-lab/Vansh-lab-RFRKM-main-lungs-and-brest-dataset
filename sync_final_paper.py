@@ -34,13 +34,15 @@ def figure_captions(package: zipfile.ZipFile) -> list[str]:
     document = ET.fromstring(package.read("word/document.xml"))
     captions: list[str] = []
     for paragraph in document.iter(f"{{{NS['w']}}}p"):
-        style_node = paragraph.find(f"{{{NS['w']}}}pPr/{{{NS['w']}}}pStyle")
         text = "".join(
             node.text or ""
             for node in paragraph.iter()
             if node.tag in (f"{{{NS['w']}}}t", f"{{{NS['m']}}}t")
         ).strip()
-        if style_node is not None and style_node.get(f"{{{NS['w']}}}val") == "ImageCaption" and re.match(r"Fig(?:ure)?\.?\s*\d+", text):
+        # Supplied final papers may store captions as Normal rather than using
+        # the older custom ImageCaption style. Require the number's trailing
+        # period so prose such as "Fig. 1 gives ..." is not mistaken for one.
+        if re.match(r"Fig(?:ure)?\.?\s*\d+\.\s", text):
             captions.append(text)
     return captions
 
