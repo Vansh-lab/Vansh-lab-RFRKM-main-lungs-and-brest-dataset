@@ -1,6 +1,6 @@
 # RFRKM vs Distill-FusionNet: same-data lung comparison paper
 
-Final paper (19 pages in the PDF, six heads) comparing RFRKM-final on frozen ResNet-50 / EfficientNet-B0 / DenseNet-121 features with Distill-FusionNet (Tomal et al., Knowl.-Based Syst. 349 (2026) 116473) on the four pooled public lung data sets.
+Final paper (18 pages in the PDF, six heads) comparing RFRKM-final on frozen ResNet-50 / EfficientNet-B0 / DenseNet-121 features with Distill-FusionNet (Tomal et al., Knowl.-Based Syst. 349 (2026) 116473) on the four pooled public lung data sets.
 
 - `RFRKM vs Distill-FusionNet Lung Same Data Comparison.docx` – editable Word version (native equations)
 - `RFRKM vs Distill-FusionNet Lung Same Data Comparison.pdf` – PDF version

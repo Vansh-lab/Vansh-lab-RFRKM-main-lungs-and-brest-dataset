@@ -233,6 +233,7 @@ class Paper:
         for ri, row in enumerate(rows):
             tr = OxmlElement('w:tr')
             trpr = OxmlElement('w:trPr'); trpr.append(OxmlElement('w:cantSplit'))
+            if ri < header_rows and n > 4: trpr.append(OxmlElement('w:tblHeader'))
             tr.append(trpr)
             ci = 0
             for cj, cell in enumerate(row):
@@ -257,7 +258,9 @@ class Paper:
                     tcpr.append(parse_xml('<w:shd %s w:val="clear" w:color="auto" w:fill="%s"/>' % (nsdecls('w'), fills[ri])))
                 va = OxmlElement('w:vAlign'); va.set(qn('w:val'), 'center'); tcpr.append(va)
                 tc.append(tcpr)
-                p = OxmlElement('w:p'); ppr = OxmlElement('w:pPr'); ppr.append(OxmlElement('w:keepNext'))
+                p = OxmlElement('w:p'); ppr = OxmlElement('w:pPr')
+                if ri < header_rows + 1 and n > 4: ppr.append(OxmlElement('w:keepNext'))
+                elif n <= 4: ppr.append(OxmlElement('w:keepNext'))
                 sp = OxmlElement('w:spacing'); sp.set(qn('w:before'), '10'); sp.set(qn('w:after'), '10'); sp.set(qn('w:line'), '240'); sp.set(qn('w:lineRule'), 'auto'); ppr.append(sp)
                 al = 'center'
                 if aligns: al = aligns[ci]
