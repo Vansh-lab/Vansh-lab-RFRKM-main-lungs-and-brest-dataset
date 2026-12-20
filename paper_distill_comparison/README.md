@@ -10,3 +10,5 @@ Final paper (19 pages in the PDF) comparing RFRKM-final on frozen ResNet-50 / Ef
 
 Notes on the re-training: the students were trained on 35% of the images (6,111), not the ~70% of the original paper; the focal-loss parameters (beta = 0.9999, gamma = 2) are our assumption; the public notebook distils a 10,967-parameter CNN3, the paper text states a 105,344-parameter CNN4, so both are reported. Image-level predictions were not used (paired tests not possible); error counts are compared with Fisher's exact test. Rows marked "(ours)" are measured here; rows marked "*" / "printed" are taken from the original paper and use a different split.
 Placeholders left for the supervisor: competing interest, acknowledgments/funding, affiliation.
+
+Final-paper table policy (author's decision): the SVM-RBF rows are omitted from the result tables (Tables 4, 5, 6, 8, 9, 10); ranks are the ranks among all heads as computed, so RFRKM-final shows rank 2. The omission is implemented in `build/body.py` (`_tbl_drop`). To rebuild: `cd build && python3 mkeqs.py && OUT=paper.docx WOV='<widths json in try.sh>' python3 build.py`.

@@ -7,6 +7,24 @@ def T(s):
     return re.sub(r'@(\w+)@', lambda m: str(E[m.group(1)]), s)
 BBN = {'resnet50': 'ResNet-50', 'efficientnet_b0': 'EfficientNet-B0', 'densenet121': 'DenseNet-121'}
 SUM = pd.read_csv(D + 'Lung_summary.csv')
+# ---- the final paper omits the SVM-RBF rows from the result tables (author's decision); ranks are kept as computed
+_tbl_orig = P.table
+def _tbl_drop(rows, widths, *a, **k):
+    if rows and rows[0] and rows[0][0] in ('Head', 'Rank', 'Seed') and not (len(rows[0]) > 1 and rows[0][1] == 'Search space'):
+        def _svm(r): return any(isinstance(c, str) and c.startswith('SVM-RBF') for c in r)
+        keep = [i for i, r in enumerate(rows) if i == 0 or not _svm(r)]
+        if len(keep) != len(rows):
+            new = [list(rows[i]) for i in keep]
+            if len(rows[0]) == 10:  # Table 8: keep the per-seed duplicate counts of dropped rows
+                lost = [list(rows[i][:5]) for i in range(1, len(rows)) if _svm(rows[i]) and any(rows[i][:5])]
+                for r in new[1:]:
+                    if lost and not any(r[:5]): r[:5] = lost.pop(0)
+            fl = k.get('fills')
+            if fl:
+                k['fills'] = {keep.index(i): v for i, v in fl.items() if i in keep}
+            rows = new
+    return _tbl_orig(rows, widths, *a, **k)
+P.table = _tbl_drop
 DM = pd.read_csv('../distill/lung_distill_metrics.csv')
 from scipy.stats import wilcoxon as _wil
 def dsel(model, loss=None):
